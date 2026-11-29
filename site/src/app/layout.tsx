@@ -10,10 +10,11 @@ import { Footer } from '@/components/layout/Footer';
 import { StickyCallBar } from '@/components/layout/StickyCallBar';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
 import { TextReveal } from '@/components/layout/TextReveal';
+import { Analytics } from '@/components/layout/Analytics';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s · ${site.shortName}` },
+  title: { default: site.name, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
   formatDetection: { telephone: true },
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll />
         <TextReveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(restaurantJsonLd())} />
+        <Analytics />
       </body>
     </html>
   );

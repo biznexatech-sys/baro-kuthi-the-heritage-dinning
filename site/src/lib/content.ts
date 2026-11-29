@@ -23,6 +23,10 @@ export type Site = {
   shortName: string;
   url: string;
   description: string;
+  /** The home page's <title> in Google results: the full name first (never shortened), then what it is + where. */
+  seoTitle: string;
+  /** Other spellings people search the name by; emitted as schema.org `alternateName`. */
+  alternateNames: string[];
   phone: Phone;
   whatsapp: string;
   email: string;
