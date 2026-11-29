@@ -29,7 +29,7 @@ export default function HomePage() {
           alpona
           eyebrow="Est. 1823 · Paikpara, Kolkata"
           title="The Rajbari Table"
-          lead="The house receives guests for dinner from 7 pm."
+          lead="Lunch from 12 noon, dinner from 7 pm."
           primaryAction={{ label: 'Reserve by Telephone', href: site.phone.href }}
           secondaryAction={{ label: 'View the Menu', href: '/menu/' }}
         />

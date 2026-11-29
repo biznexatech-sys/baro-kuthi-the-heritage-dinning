@@ -68,7 +68,7 @@ export default function VisitPage() {
         height="64svh"
         eyebrow="Visit"
         title="Visit the House"
-        lead="Paikpara, Kolkata. The house receives guests from 7 pm; tables are arranged by telephone."
+        lead="Paikpara, Kolkata. Lunch 12 noon – 4.30 pm, dinner 7 – 10.30 pm; tables are arranged by telephone."
         primaryAction={{ label: 'Get Directions', href: site.mapHref }}
         secondaryAction={{ label: 'Telephone the Host', href: site.phone.href }}
       />

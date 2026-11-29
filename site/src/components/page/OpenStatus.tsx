@@ -12,6 +12,7 @@ const mins = (t: string) => {
 /** "23:00" → "11 pm", "12:30" → "12.30 pm" (the house writes times this way). */
 const say = (t: string) => {
   const [h, m] = t.split(':').map(Number);
+  if (h === 12 && !m) return '12 noon';
   const h12 = h % 12 || 12;
   return `${h12}${m ? '.' + String(m).padStart(2, '0') : ''} ${h >= 12 ? 'pm' : 'am'}`;
 };

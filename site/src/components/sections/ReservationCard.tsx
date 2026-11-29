@@ -20,6 +20,7 @@ export type ReservationCardProps = {
 /** "19:30" → "7.30 pm" (the house writes times this way). */
 function formatTime(t: string) {
   const [h, m] = t.split(':').map(Number);
+  if (h === 12 && !m) return '12 noon';
   const suffix = h >= 12 ? 'pm' : 'am';
   const h12 = h % 12 || 12;
   return m ? `${h12}.${String(m).padStart(2, '0')} ${suffix}` : `${h12} ${suffix}`;

@@ -1,0 +1,402 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .bk { --bk-accent: var(--color-fg); display: grid; gap: var(--cds-gap-xl); max-width: 1080px; margin: 0 auto; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .bk-head { display: grid; gap: var(--cds-gap-sm); padding-bottom: var(--cds-pad-lg); border-bottom: 1px solid var(--color-border-line); }
+  .bk-eyebrow { font-size: var(--cds-font-size-caption); letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0; }
+  .bk-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.15; margin: 0; text-wrap: balance; }
+  .bk-meta { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+  .bk-take { margin: var(--cds-gap-sm) 0 0; font-size: 1.1rem; line-height: 1.55; max-width: 68ch; }
+  .bk-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
+  .bk-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); min-width: 0; }
+  .bk-card h3 { margin: 0; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); letter-spacing: .04em; text-transform: uppercase; }
+  .bk-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .bk-chg { font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .bk-chg.good { color: var(--color-ok); } .bk-chg.bad { color: var(--color-bad); }
+  .bk-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .bk-sec { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+  .bk-sec > h2 { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.5rem; text-wrap: balance; }
+  .bk-sec > .bk-lead { margin: 0; color: var(--color-fg-muted); max-width: 68ch; line-height: 1.5; }
+  .bk-prose { display: grid; gap: var(--cds-gap-md); max-width: 72ch; line-height: 1.6; }
+  .bk-prose p { margin: 0; }
+  .bk-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+  .bk-chart { position: relative; min-height: 220px; }
+  .bk-chart svg { display: block; width: 100%; }
+  .bk-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .bk-chart .domain, .bk-chart .tick line { stroke: var(--cds-chart-axis); }
+  .bk-chart .grid line { stroke: var(--cds-chart-grid); }
+  .bk-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .bk-tip b { font-variant-numeric: tabular-nums; }
+  .bk-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .bk-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .bk-tablewrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .bk-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .bk-table th, .bk-table td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .bk-table th:first-child, .bk-table td:first-child { text-align: left; white-space: normal; min-width: 180px; }
+  .bk-table th { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); background: var(--color-panel); text-transform: uppercase; letter-spacing: .03em; }
+  .bk-table tbody tr:last-child td { border-bottom: 0; }
+  .bk-table td.up { color: var(--color-ok); } .bk-table td.down { color: var(--color-bad); }
+  .bk-actions { display: grid; gap: var(--cds-gap-sm); padding: 0; margin: 0; list-style: none; }
+  .bk-act { display: grid; grid-template-columns: auto 1fr; gap: var(--cds-gap-md); align-items: start; padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .bk-act h3 { margin: 0 0 4px; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .bk-act p { margin: 0; color: var(--color-fg-muted); line-height: 1.5; font-size: var(--cds-font-size-body); }
+  .bk-act .bk-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .bk-pill { display: inline-block; font-size: var(--cds-font-size-caption); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); white-space: nowrap; }
+  .bk-pri { min-width: 64px; text-align: center; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 4px 8px; border-radius: 999px; border: 1px solid currentColor; }
+  .bk-pri.high { color: var(--color-bad); } .bk-pri.med { color: var(--color-warn); } .bk-pri.low { color: var(--color-fg-muted); }
+  .bk-ask { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); }
+  .bk-ask h2 { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.3rem; }
+  .bk-ask ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; line-height: 1.5; }
+  .bk-foot { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .bk-foot details summary { cursor: pointer; color: var(--color-fg); font-size: var(--cds-font-size-body); }
+  .bk-foot dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: var(--cds-gap-sm) 0 0; }
+  .bk-foot dt { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .bk-foot dd { margin: 0; }
+  @media (max-width: 520px) { .bk-foot dl { grid-template-columns: 1fr; } .bk-act { grid-template-columns: 1fr; } .bk-pri { justify-self: start; } }
+</style>
+
+<div class="bk" data-read lang="en">
+  <header class="bk-head" id="report-head">
+    <p class="bk-eyebrow">Weekly SEO Report · Week 47</p>
+    <h1 class="bk-title">Baro Kuthi Raj Bari — The Heritage Dining</h1>
+    <p class="bk-meta">Prepared by Biznexa · Week of 16–22 Nov 2026, compared with 9–15 Nov · Source: Google Search Console, web search</p>
+    <p class="bk-take" id="takeaway">Google showed the website <b data-source="weeks" data-field="impressions" data-where="week=This week">4,691</b> times this week, <b data-source="changes" data-field="impressions_pct" data-row="0">+12%</b> on the week before, but it got <b data-source="weeks" data-field="clicks" data-where="week=This week">375</b> clicks, down <b data-source="changes" data-field="clicks_pct" data-row="0">-36%</b>. People searching the exact restaurant name still find you at the top. The drop comes from the post-festival dip in demand and from short searches like “baro kuthi”, where the site sits around position 5 and searchers click other listings.</p>
+  </header>
+
+  <section class="bk-kpis" id="kpis" aria-label="Headline figures">
+    <div class="bk-card" id="kpi-clicks">
+      <h3>Clicks</h3>
+      <div class="bk-big" data-source="weeks" data-field="clicks" data-where="week=This week">375</div>
+      <div class="bk-chg bad" data-source="changes" data-field="clicks_pct" data-row="0">-36%</div>
+      <p class="bk-note">vs <span data-source="weeks" data-field="clicks" data-where="week=Previous week">583</span> in 9–15 Nov</p>
+    </div>
+    <div class="bk-card" id="kpi-impr">
+      <h3>Impressions</h3>
+      <div class="bk-big" data-source="weeks" data-field="impressions" data-where="week=This week">4,691</div>
+      <div class="bk-chg good" data-source="changes" data-field="impressions_pct" data-row="0">+12%</div>
+      <p class="bk-note">vs <span data-source="weeks" data-field="impressions" data-where="week=Previous week">4,191</span> in 9–15 Nov</p>
+    </div>
+    <div class="bk-card" id="kpi-ctr">
+      <h3>Click-through rate</h3>
+      <div class="bk-big"><span data-source="weeks" data-field="ctr_pct" data-where="week=This week">8.0</span>%</div>
+      <div class="bk-chg bad"><span data-source="changes" data-field="ctr_pts" data-row="0">-5.9</span> pts</div>
+      <p class="bk-note">vs <span data-source="weeks" data-field="ctr_pct" data-where="week=Previous week">13.9</span>% in 9–15 Nov</p>
+    </div>
+    <div class="bk-card" id="kpi-pos">
+      <h3>Average position</h3>
+      <div class="bk-big" data-source="weeks" data-field="avg_position" data-where="week=This week">4.1</div>
+      <div class="bk-chg bad"><span data-source="changes" data-field="position_diff" data-row="0">+0.8</span> (lower is better)</div>
+      <p class="bk-note">vs <span data-source="weeks" data-field="avg_position" data-where="week=Previous week">3.3</span> in 9–15 Nov</p>
+    </div>
+  </section>
+
+  <section class="bk-sec" id="trend">
+    <h2>Daily clicks and click-through rate, last 29 days</h2>
+    <p class="bk-lead">The report week is shaded. The 1 Nov and 11 Nov peaks were festival days. Since mid-November more people see the site each day, but a smaller share click.</p>
+    <div class="bk-two">
+      <div class="bk-card" id="chart-clicks-card">
+        <h3>Clicks per day</h3>
+        <div class="bk-chart" data-draw="clicks-chart" data-source="daily"></div>
+      </div>
+      <div class="bk-card" id="chart-ctr-card">
+        <h3>Click-through rate per day (%)</h3>
+        <div class="bk-chart" data-draw="ctr-chart" data-source="daily"></div>
+      </div>
+    </div>
+    <p class="bk-legend"><span><i class="bk-sw" style="background: var(--cds-chart-muted)"></i>Other days</span><span><i class="bk-sw" style="background: var(--dash-color-1, currentColor)" data-draw="legend-swatch"></i>Report week, 16–22 Nov</span></p>
+  </section>
+
+  <section class="bk-sec" id="analysis">
+    <h2>What happened this week</h2>
+    <div class="bk-prose">
+      <p><strong>Your name searches are healthy.</strong> For “baro kuthi rajbari restaurant menu” the site is at position <span data-source="keywords" data-field="position" data-where="keyword=baro kuthi rajbari restaurant menu">1.7</span> with a <span data-source="keywords" data-field="ctr_pct" data-where="keyword=baro kuthi rajbari restaurant menu">37.3</span>% click rate, and “baro kuthi rajbari menu” is at <span data-source="keywords" data-field="position" data-where="keyword=baro kuthi rajbari menu">1.1</span>. People who know the full name find you first.</p>
+      <p><strong>Fewer people searched the full name.</strong> “baro kuthi - rajbari restaurant” fell from <span data-source="keywords" data-field="prev_impressions" data-where="keyword=baro kuthi - rajbari restaurant">418</span> to <span data-source="keywords" data-field="impressions" data-where="keyword=baro kuthi - rajbari restaurant">232</span> impressions, and clicks followed. This is the normal dip after the festival weeks, not a ranking loss: its position held at <span data-source="keywords" data-field="position" data-where="keyword=baro kuthi - rajbari restaurant">1.4</span>.</p>
+      <p><strong>Short searches grew, and we rank lower there.</strong> “baro kuthi” alone was shown <span data-source="keywords" data-field="impressions" data-where="keyword=baro kuthi">753</span> times (up from <span data-source="keywords" data-field="prev_impressions" data-where="keyword=baro kuthi">231</span>) at position <span data-source="keywords" data-field="position" data-where="keyword=baro kuthi">5.6</span>, with only a <span data-source="keywords" data-field="ctr_pct" data-where="keyword=baro kuthi">2.9</span>% click rate. “baro kuthi - rajbari” got <span data-source="keywords" data-field="impressions" data-where="keyword=baro kuthi - rajbari">330</span> impressions and <span data-source="keywords" data-field="clicks" data-where="keyword=baro kuthi - rajbari">3</span> clicks. For these searches Google also shows the map listing and the banquet website, so many searchers click those. This is what pulled the overall click rate down, and it is the biggest opportunity for next week.</p>
+      <p><strong>Some pages are barely seen.</strong> The Story page has not been indexed by Google yet, so it cannot appear in search. Visit, Rooms and Occasions sit between positions 6.8 and 8 and get almost no clicks.</p>
+    </div>
+  </section>
+
+  <section class="bk-sec" id="keywords">
+    <h2>Top keywords this week</h2>
+    <p class="bk-lead">The 15 searches that brought the most clicks, with last week’s figures beside them. Position is the average place in Google results; 1 is the top.</p>
+    <div class="bk-tablewrap">
+      <table class="bk-table" data-source="keywords" data-row-key="keyword">
+        <thead><tr>
+          <th data-field="keyword">Keyword</th>
+          <th data-field="clicks">Clicks</th>
+          <th data-field="prev_clicks">Last wk</th>
+          <th data-field="impressions">Impressions</th>
+          <th data-field="ctr_pct">CTR %</th>
+          <th data-field="position">Position</th>
+          <th data-field="prev_position">Last wk</th>
+        </tr></thead>
+        <tbody data-draw="kw-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bk-sec" id="opportunities">
+    <h2>Opportunity keywords</h2>
+    <p class="bk-lead">Searches with at least 100 impressions and a click rate under 5%. Moving these into the top 3 is the fastest way to win back clicks.</p>
+    <div class="bk-tablewrap">
+      <table class="bk-table" data-source="opportunities" data-row-key="keyword">
+        <thead><tr>
+          <th data-field="keyword">Keyword</th>
+          <th data-field="impressions">Impressions</th>
+          <th data-field="clicks">Clicks</th>
+          <th data-field="ctr_pct">CTR %</th>
+          <th data-field="position">Position</th>
+        </tr></thead>
+        <tbody data-draw="opp-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="bk-two">
+    <section class="bk-sec" id="pages">
+      <h2>Pages</h2>
+      <div class="bk-tablewrap">
+        <table class="bk-table" data-source="pages" data-row-key="page">
+          <thead><tr>
+            <th data-field="page">Page</th>
+            <th data-field="clicks">Clicks</th>
+            <th data-field="impressions">Impr.</th>
+            <th data-field="ctr_pct">CTR %</th>
+            <th data-field="position">Position</th>
+          </tr></thead>
+          <tbody data-draw="page-table"></tbody>
+        </table>
+      </div>
+      <p class="bk-note">The Story page shows 0 because Google has not indexed it yet.</p>
+    </section>
+    <section class="bk-sec" id="devices">
+      <h2>Devices</h2>
+      <div class="bk-tablewrap">
+        <table class="bk-table" data-source="devices" data-row-key="device">
+          <thead><tr>
+            <th data-field="device">Device</th>
+            <th data-field="clicks">Clicks</th>
+            <th data-field="prev_clicks">Last wk</th>
+            <th data-field="ctr_pct">CTR %</th>
+            <th data-field="prev_ctr_pct">Last wk</th>
+          </tr></thead>
+          <tbody data-draw="dev-table"></tbody>
+        </table>
+      </div>
+      <p class="bk-note">More than 9 in 10 searchers are on a phone, so the mobile search snippet and the call button matter most.</p>
+    </section>
+  </div>
+
+  <section class="bk-sec" id="actions">
+    <h2>Action plan for next week</h2>
+    <p class="bk-lead">What Biznexa will change on the website, in order of impact.</p>
+    <ul class="bk-actions">
+      <li class="bk-act" id="act-title">
+        <span class="bk-pri high">High</span>
+        <div><h3>Rewrite the home page title and Google description</h3>
+        <p>The search result says only “BARO KUTHI RAJ BARI — The Heritage Dining” and mentions dinner only. We will add “Bengali Restaurant in Paikpara, Kolkata”, lunch and dinner hours, and a reason to click, so the result stands out on short “baro kuthi” searches.</p>
+        <div class="bk-tags"><span class="bk-pill">Target: “baro kuthi”, “baro kuthi rajbari”</span><span class="bk-pill">Biznexa</span></div></div>
+      </li>
+      <li class="bk-act" id="act-index">
+        <span class="bk-pri high">High</span>
+        <div><h3>Get the Story page indexed</h3>
+        <p>Google has found the Story page but not added it to search. We will strengthen its links from the home page and menu, then request indexing in Search Console.</p>
+        <div class="bk-tags"><span class="bk-pill">Page: /story/</span><span class="bk-pill">Biznexa</span></div></div>
+      </li>
+      <li class="bk-act" id="act-local">
+        <span class="bk-pri high">High</span>
+        <div><h3>Connect the website to the Google Maps listing</h3>
+        <p>The map link on the site searches for “Paikpara, Kolkata” instead of opening the restaurant’s own listing, and the address has no street or PIN code. We will link the exact listing and add the full address and map coordinates to the site’s data for Google.</p>
+        <div class="bk-tags"><span class="bk-pill">Needs details from you</span><span class="bk-pill">Biznexa</span></div></div>
+      </li>
+      <li class="bk-act" id="act-variants">
+        <span class="bk-pri med">Medium</span>
+        <div><h3>Cover the other spellings of the name</h3>
+        <p>Guests also search “boro kuthi”, “bari kothi”, “boro kutir” and “belgachia rajbari”. We will tell Google these are the same restaurant and mention them naturally on the Visit and Story pages.</p>
+        <div class="bk-tags"><span class="bk-pill">Biznexa</span></div></div>
+      </li>
+      <li class="bk-act" id="act-sitemap">
+        <span class="bk-pri med">Medium</span>
+        <div><h3>Clean up the sitemap in Search Console</h3>
+        <p>The home page address was once submitted as a sitemap by mistake and shows an error. We will remove it so only the correct sitemap.xml is listed.</p>
+        <div class="bk-tags"><span class="bk-pill">Biznexa</span></div></div>
+      </li>
+      <li class="bk-act" id="act-ga">
+        <span class="bk-pri med">Medium</span>
+        <div><h3>Start measuring reservations</h3>
+        <p>The website has no visitor analytics yet, so we cannot see how many searchers go on to call or message on WhatsApp. We will install Google Analytics and count those taps from next week’s report.</p>
+        <div class="bk-tags"><span class="bk-pill">Biznexa</span></div></div>
+      </li>
+      <li class="bk-act" id="act-content">
+        <span class="bk-pri low">Planned</span>
+        <div><h3>Reach people who don’t know the name yet</h3>
+        <p>Almost all clicks today come from searches for the restaurant by name. Searches like “aiburobhat restaurant in kolkata” and “authentic bengali restaurant in kolkata” already show the site, but at positions 19 to 52. A page about the Aiburobhat thali and the Rajbari dining experience can start to win these.</p>
+        <div class="bk-tags"><span class="bk-pill">New content</span><span class="bk-pill">Biznexa</span></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="bk-ask" id="client-asks">
+    <h2>What we need from you</h2>
+    <ul>
+      <li>Access as a manager to the restaurant’s Google Business Profile (the Maps listing), or its exact link.</li>
+      <li>The full street address with PIN code, and the nearest metro station.</li>
+      <li>8–10 recent photos of the dining rooms, thalis and the house, for Google and the website.</li>
+      <li>Confirmation of the current lunch and dinner timings.</li>
+    </ul>
+  </section>
+
+  <footer class="bk-foot" id="definitions">
+    <details>
+      <summary>What the terms mean</summary>
+      <dl>
+        <dt>Impressions</dt><dd>How many times the website appeared in Google results.</dd>
+        <dt>Clicks</dt><dd>How many times someone clicked through to the website from Google.</dd>
+        <dt>CTR</dt><dd>Click-through rate: clicks divided by impressions.</dd>
+        <dt>Position</dt><dd>The average place of the website in the results; 1 is the top. It is an average across all searches, so 4.1 can mean 1st for some searches and 8th for others.</dd>
+      </dl>
+    </details>
+    <p>Figures cover Google web search only and exclude Google Maps. Search Console data for a week is final about three days after it ends. Prepared by Biznexa.</p>
+  </footer>
+</div>
+
+<script>
+dash.calc('changes', {
+  title: 'Week-on-week change',
+  description: 'This week compared with the previous week.',
+  inputs: ['weeks'],
+  fn: (weeks) => {
+    const cur = weeks.find((r) => r.week === 'This week');
+    const prev = weeks.find((r) => r.week === 'Previous week');
+    if (!cur || !prev) return [];
+    const pct = (a, b) => Math.round(((a - b) / b) * 100);
+    return [{
+      clicks_pct: pct(cur.clicks, prev.clicks),
+      impressions_pct: pct(cur.impressions, prev.impressions),
+      ctr_pts: Math.round((cur.ctr_pct - prev.ctr_pct) * 10) / 10,
+      position_diff: Math.round((cur.avg_position - prev.avg_position) * 10) / 10,
+    }];
+  },
+});
+
+dash.calc('opportunities', {
+  title: 'Opportunity keywords',
+  description: 'Keywords with 100+ impressions and under 5% click-through rate this week.',
+  inputs: ['keywords'],
+  fn: (keywords) => keywords
+    .filter((r) => r.impressions >= 100 && r.ctr_pct < 5)
+    .sort((a, b) => b.impressions - a.impressions)
+    .map((r) => ({ keyword: r.keyword, impressions: r.impressions, clicks: r.clicks, ctr_pct: r.ctr_pct, position: r.position })),
+});
+
+window.bkFmt = {
+  int: d3.format(','),
+  one: (v) => (v == null ? '—' : d3.format('.1f')(v)),
+  day: d3.utcFormat('%-d %b'),
+  parse: d3.utcParse('%Y-%m-%d'),
+  inWeek: (d) => d >= '2026-11-16' && d <= '2026-11-22',
+};
+
+window.bkRows = function (tbody, src, cols, opts = {}) {
+  const res = dash.data(src);
+  tbody.replaceChildren();
+  if (res.status !== 'ok') {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = cols.length;
+    td.textContent = res.status === 'error' ? 'This table could not load.' : '—';
+    tr.appendChild(td); tbody.appendChild(tr);
+    return;
+  }
+  const rows = opts.limit ? res.data.slice(0, opts.limit) : res.data;
+  rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    cols.forEach((c) => {
+      const td = document.createElement('td');
+      const v = r[c.f];
+      td.textContent = c.fmt ? c.fmt(v, r) : (v == null ? '—' : String(v));
+      if (c.cls) { const k = c.cls(r); if (k) td.className = k; }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+};
+
+dash.draw('kw-table', (tb) => bkRows(tb, 'keywords', [
+  { f: 'keyword' },
+  { f: 'clicks', fmt: bkFmt.int, cls: (r) => (r.prev_clicks == null ? '' : r.clicks > r.prev_clicks ? 'up' : r.clicks < r.prev_clicks ? 'down' : '') },
+  { f: 'prev_clicks', fmt: (v) => (v == null ? 'new' : bkFmt.int(v)) },
+  { f: 'impressions', fmt: bkFmt.int },
+  { f: 'ctr_pct', fmt: bkFmt.one },
+  { f: 'position', fmt: bkFmt.one, cls: (r) => (r.prev_position == null ? '' : r.position < r.prev_position - 0.2 ? 'up' : r.position > r.prev_position + 0.2 ? 'down' : '') },
+  { f: 'prev_position', fmt: bkFmt.one },
+], { limit: 15 }));
+
+dash.draw('opp-table', (tb) => bkRows(tb, 'opportunities', [
+  { f: 'keyword' }, { f: 'impressions', fmt: bkFmt.int }, { f: 'clicks', fmt: bkFmt.int }, { f: 'ctr_pct', fmt: bkFmt.one }, { f: 'position', fmt: bkFmt.one },
+]));
+
+dash.draw('page-table', (tb) => bkRows(tb, 'pages', [
+  { f: 'page' }, { f: 'clicks', fmt: bkFmt.int }, { f: 'impressions', fmt: bkFmt.int }, { f: 'ctr_pct', fmt: bkFmt.one }, { f: 'position', fmt: (v) => (v == null ? 'not indexed' : bkFmt.one(v)) },
+]));
+
+dash.draw('dev-table', (tb) => bkRows(tb, 'devices', [
+  { f: 'device' }, { f: 'clicks', fmt: bkFmt.int }, { f: 'prev_clicks', fmt: bkFmt.int }, { f: 'ctr_pct', fmt: bkFmt.one }, { f: 'prev_ctr_pct', fmt: bkFmt.one },
+]));
+
+dash.draw('legend-swatch', (el) => { el.style.background = dash.colors[0]; });
+
+window.bkChart = function (el, kind) {
+  const res = dash.data('daily');
+  el.replaceChildren();
+  if (res.status !== 'ok' || !res.data.length) {
+    el.textContent = res.status === 'error' ? 'This chart could not load.' : '—';
+    return;
+  }
+  const data = res.data.map((r) => ({ ...r, d: bkFmt.parse(r.date), v: kind === 'clicks' ? r.clicks : r.ctr_pct }));
+  const W = Math.max(260, el.clientWidth), H = 220;
+  const m = { t: 12, r: 12, b: 26, l: 40 };
+  const x = d3.scaleBand().domain(data.map((r) => r.date)).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, d3.max(data, (r) => r.v) * 1.08]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', kind === 'clicks' ? 'Bar chart of daily clicks from 30 October to 27 November 2026, peaking at 421 on 1 November.' : 'Line chart of daily click-through rate from 30 October to 27 November 2026, falling from about 15% to about 7%.');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+  svg.append('rect').attr('x', x('2026-11-16') - 2).attr('y', m.t).attr('width', x('2026-11-22') + x.bandwidth() - x('2026-11-16') + 4)
+    .attr('height', H - m.b - m.t).style('fill', 'var(--cds-chart-reference)').style('opacity', 0.18);
+  const every = Math.ceil(data.length / Math.max(2, Math.floor((W - m.l) / 70)));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(data.filter((_, i) => i % every === 0).map((r) => r.date)).tickFormat((d) => bkFmt.day(bkFmt.parse(d))).tickSizeOuter(0));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(kind === 'clicks' ? d3.format(',') : (v) => v + '%')).call((g) => g.select('.domain').remove());
+  const col = (r) => (bkFmt.inWeek(r.date) ? dash.colors[0] : 'var(--cds-chart-muted)');
+  if (kind === 'clicks') {
+    svg.append('g').selectAll('rect').data(data).join('rect')
+      .attr('x', (r) => x(r.date)).attr('width', x.bandwidth()).attr('y', (r) => y(r.v)).attr('height', (r) => y(0) - y(r.v)).style('fill', col);
+  } else {
+    const cx = (r) => x(r.date) + x.bandwidth() / 2;
+    svg.append('path').datum(data).attr('d', d3.line().x(cx).y((r) => y(r.v))).style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 1.5);
+    svg.append('g').selectAll('circle').data(data).join('circle').attr('cx', cx).attr('cy', (r) => y(r.v)).attr('r', 3).style('fill', col);
+  }
+  const tip = document.createElement('div');
+  tip.className = 'bk-tip'; tip.hidden = true; el.appendChild(tip);
+  svg.append('g').selectAll('rect').data(data).join('rect')
+    .attr('x', (r) => x(r.date) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t)
+    .style('fill', 'transparent')
+    .on('pointerenter pointermove', (ev, r) => {
+      tip.replaceChildren();
+      const t = document.createElement('div'); t.textContent = bkFmt.day(r.d) + ' 2026';
+      const v = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = kind === 'clicks' ? bkFmt.int(r.clicks) + ' clicks' : bkFmt.one(r.ctr_pct) + '% CTR';
+      v.appendChild(b); v.append(' · ' + bkFmt.int(r.impressions) + ' impressions');
+      tip.append(t, v); tip.hidden = false;
+      const [px] = d3.pointer(ev, el);
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(0, px - tw / 2), el.clientWidth - tw) + 'px';
+      tip.style.top = '0px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+};
+
+dash.draw('clicks-chart', (el) => bkChart(el, 'clicks'));
+dash.draw('ctr-chart', (el) => bkChart(el, 'ctr'));
+</script>
