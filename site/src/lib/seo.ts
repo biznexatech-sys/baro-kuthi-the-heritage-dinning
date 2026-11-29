@@ -5,13 +5,13 @@ import { menu, site } from './content';
 export function pageMetadata({ title, description, path }: { title?: string; description?: string; path: string }): Metadata {
   const desc = description || site.description;
   return {
-    title: title ?? { absolute: site.name },
+    title: title ?? { absolute: site.seoTitle },
     description: desc,
     alternates: { canonical: path },
     openGraph: {
       type: 'website',
       siteName: site.name,
-      title: title ? `${title} · ${site.shortName}` : site.name,
+      title: title ? `${title} · ${site.name}` : site.seoTitle,
       description: desc,
       url: path,
       locale: 'en_IN',
@@ -29,8 +29,11 @@ export function restaurantJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
     name: site.name,
+    alternateName: site.alternateNames,
     description: site.description,
     url: site.url,
+    image: abs('/images/slide1.webp'),
+    logo: abs('/icons/apple-touch-icon.png'),
     telephone: site.phone.e164,
     servesCuisine: site.servesCuisine,
     acceptsReservations: true,
@@ -77,6 +80,15 @@ export function menuJsonLd() {
         ...(it.price != null ? { offers: { '@type': 'Offer', price: priceOf(it.price), priceCurrency: 'INR' } } : {}),
       })),
     })),
+  };
+}
+
+/** `FAQPage` JSON-LD, built from content/faqs.json (the questions shown on the Visit page). */
+export function faqJsonLd(faqs: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 }
 

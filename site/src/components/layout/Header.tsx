@@ -15,6 +15,7 @@ export const LEFT_LINKS: NavLink[] = [
   { label: 'The Rooms', href: '/rooms/' },
 ];
 export const RIGHT_LINKS: NavLink[] = [
+  { label: 'The Story', href: '/story/' },
   { label: 'Occasions', href: '/occasions/' },
   { label: 'Visit', href: '/visit/' },
 ];

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { faqs, site } from '@/lib/content';
-import { pageMetadata } from '@/lib/seo';
+import { faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
 import { PhoneIcon } from '@/lib/utils';
 import { Hero } from '@/components/sections/Hero';
@@ -12,8 +12,8 @@ import { PageSection, Stack } from '@/components/page/PageSection';
 import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({
-  title: 'Visit',
-  description: 'How to find Baro Kuthi in Paikpara, Kolkata — hours, directions, parking, dress code and questions guests ask.',
+  title: 'Location, Hours & Directions',
+  description: 'How to find Baro Kuthi Raj Bari in Paikpara, Kolkata: lunch and dinner hours, directions, parking, dress code and how to reserve a table.',
   path: '/visit/',
 });
 
@@ -164,6 +164,7 @@ export default function VisitPage() {
       </PageSection>
 
       <Reservation />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))} />
     </div>
   );
 }
