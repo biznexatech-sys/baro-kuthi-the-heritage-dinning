@@ -14,8 +14,8 @@ import { HousePages } from '@/components/sections/HousePages';
 import { Stack } from '@/components/page/PageSection';
 
 export const metadata = pageMetadata({
-  title: 'The Rooms',
-  description: 'Ratnavali, Sharmistha, Auckland and Babumoshai — four dining rooms, each named for a chapter in the history of the Belgachia Villa.',
+  title: 'Dining Rooms & Photos',
+  description: 'See the four dining rooms of BARO KUTHI RAJ BARI in Paikpara, Kolkata: Ratnavali, Sharmistha, Auckland and Babumoshai, each named for a chapter in the history of the Belgachia Villa.',
   path: '/rooms/',
 });
 

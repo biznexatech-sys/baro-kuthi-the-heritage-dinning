@@ -12,8 +12,8 @@ import { SectionNav } from '@/components/page/SectionNav';
 import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({
-  title: 'Occasions',
-  description: 'Private dining, family celebrations and corporate lunches at Baro Kuthi, all arranged personally by telephone.',
+  title: 'Private Dining & Celebrations',
+  description: 'Birthdays, anniversaries, annaprashan, private dinners and corporate lunches at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Paikpara, Kolkata. Arranged by phone or WhatsApp.',
   path: '/occasions/',
 });
 
