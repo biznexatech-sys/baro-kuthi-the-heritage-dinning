@@ -11,8 +11,8 @@ import { SectionNav } from '@/components/page/SectionNav';
 import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({
-  title: 'The Menu',
-  description: 'The Bengali menu of Baro Kuthi Rajbari — starters, fish, ilish and prawn, chicken and mutton, the Zamindari signature collection, Rajbari thalis and desserts.',
+  title: 'Menu & Prices',
+  description: 'The full Bengali menu with prices at BARO KUTHI RAJ BARI, Paikpara, Kolkata: starters, fish, ilish and prawn, chicken and mutton, the Zamindari signature collection, Rajbari thalis and desserts.',
   path: '/menu/',
 });
 

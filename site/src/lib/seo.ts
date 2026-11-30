@@ -23,7 +23,16 @@ function abs(path: string) {
   return new URL(path, site.url).toString();
 }
 
-/** DESIGN.md §16 — `Restaurant` JSON-LD, built only from content/site.json. */
+/** Lowest and highest dish price on the menu, as schema.org `priceRange` text (e.g. "₹30–₹1490"). */
+function menuPriceRange() {
+  const prices = menu.categories
+    .flatMap((c) => c.sections.flatMap((s) => s.items))
+    .map((it) => Number(String(it.price ?? '').replace(/[^\d.]/g, '')))
+    .filter((n) => n > 0);
+  return prices.length ? `₹${Math.min(...prices)}–₹${Math.max(...prices)}` : undefined;
+}
+
+/** DESIGN.md §16 — `Restaurant` JSON-LD, built from content/site.json (price range from content/menu.json). */
 export function restaurantJsonLd() {
   return {
     '@context': 'https://schema.org',
@@ -36,6 +45,7 @@ export function restaurantJsonLd() {
     logo: abs('/icons/apple-touch-icon.png'),
     telephone: site.phone.e164,
     servesCuisine: site.servesCuisine,
+    priceRange: menuPriceRange(),
     acceptsReservations: true,
     hasMenu: abs('/menu/'),
     address: {
