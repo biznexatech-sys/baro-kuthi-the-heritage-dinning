@@ -27,7 +27,7 @@ export default function HomePage() {
             { src: v('/images/slide3.webp')!, alt: 'The rooftop terrace and courtyard from above at night' },
           ]}
           alpona
-          eyebrow="Est. 1823 · Paikpara, Kolkata"
+          eyebrow="Est. 1823 · Belgachia, Kolkata"
           title="The Rajbari Table"
           lead="Lunch from 12 noon, dinner from 7 pm."
           primaryAction={{ label: 'Reserve by Telephone', href: site.phone.href }}

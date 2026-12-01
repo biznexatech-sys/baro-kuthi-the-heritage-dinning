@@ -30,9 +30,10 @@ export type Site = {
   phone: Phone;
   whatsapp: string;
   email: string;
-  address: { lines: string[]; short: string; locality: string; region: string; country: string };
+  address: { lines: string[]; short: string; street: string; locality: string; region: string; postalCode: string; country: string };
   mapHref: string;
   mapEmbed: string;
+  geo: { latitude: number; longitude: number };
   hoursLine: string;
   hours: Hours[];
   gettingHere: LabelValue[];

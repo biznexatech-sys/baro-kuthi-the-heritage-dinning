@@ -12,7 +12,7 @@ import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({
   title: 'Menu & Prices',
-  description: 'The full Bengali menu with prices at BARO KUTHI RAJ BARI, Paikpara, Kolkata: starters, fish, ilish and prawn, chicken and mutton, the Zamindari signature collection, Rajbari thalis and desserts.',
+  description: 'The full Bengali menu with prices at BARO KUTHI RAJ BARI, Belgachia, Kolkata: starters, fish, ilish and prawn, chicken and mutton, the Zamindari signature collection, Rajbari thalis and desserts.',
   path: '/menu/',
 });
 
