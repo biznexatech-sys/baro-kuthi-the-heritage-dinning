@@ -23,7 +23,7 @@ export function GET() {
     `- Name: ${site.name}`,
     `- Also known as: ${site.alternateNames.join(', ')}`,
     `- Type: Bengali heritage restaurant (${site.servesCuisine.join(', ')} cuisine)`,
-    `- Location: ${site.address.short}, ${site.address.region}, India`,
+    `- Address: ${site.address.lines.join(", ")}, India`,
     `- Building: a zamindar’s house built in 1823`,
     `- Hours: ${site.hours.map((h) => `${h.label} ${h.value}`).join('; ')}`,
     `- Reservations: telephone ${site.phone.display} or WhatsApp the same number`,

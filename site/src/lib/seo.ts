@@ -48,11 +48,14 @@ export function restaurantJsonLd() {
     priceRange: menuPriceRange(),
     acceptsReservations: true,
     hasMenu: abs('/menu/'),
+    hasMap: site.mapHref,
+    geo: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: site.address.lines.join(', '),
+      streetAddress: site.address.street,
       addressLocality: site.address.locality,
       addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
     openingHoursSpecification: site.hours

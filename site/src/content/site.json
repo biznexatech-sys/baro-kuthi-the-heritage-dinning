@@ -2,7 +2,7 @@
   "name": "BARO KUTHI RAJ BARI — The Heritage Dining",
   "shortName": "Baro Kuthi Raj Bari",
   "url": "https://www.barokuthirajbaritheheritagedining.com",
-  "description": "Bengali heritage restaurant in a zamindar’s house of 1823 in Paikpara, Kolkata. Lunch 12–4.30 pm, dinner 7–10.30 pm. Reserve by phone or WhatsApp.",
+  "description": "Bengali heritage restaurant in a zamindar’s house of 1823 in Belgachia, Kolkata. Lunch 12–4.30 pm, dinner 7–10.30 pm. Reserve by phone or WhatsApp.",
   "seoTitle": "BARO KUTHI RAJ BARI — The Heritage Dining | Bengali Restaurant, Kolkata",
   "alternateNames": ["Baro Kuthi", "Baro Kuthi Rajbari", "Boro Kuthi Rajbari", "Boro Kuthi", "Bari Kothi Rajbari", "Boro Kothi Rajbari", "Buro Kutir Rajbari", "বারো কুঠি রাজবাড়ি"],
   "phone": { "display": "+91 82403 83737", "href": "tel:+918240383737", "e164": "+918240383737" },
@@ -13,14 +13,17 @@
     { "label": "Instagram", "href": "https://www.instagram.com/theheritagedining/" }
   ],
   "address": {
-    "lines": ["BARO KUTHI RAJ BARI", "Paikpara, Kolkata"],
-    "short": "Paikpara, Kolkata",
+    "lines": ["64/B, Khudiram Bose Sarani", "Near SBI Bank, Milk Colony, Belgachia", "Kolkata, West Bengal 700037"],
+    "short": "Khudiram Bose Sarani, Belgachia, Kolkata 700037",
+    "street": "64/B, Khudiram Bose Sarani, near SBI Bank, Milk Colony, Belgachia",
     "locality": "Kolkata",
     "region": "West Bengal",
+    "postalCode": "700037",
     "country": "IN"
   },
-  "mapHref": "https://maps.google.com/?q=Paikpara,Kolkata",
-  "mapEmbed": "https://www.google.com/maps?q=Paikpara,Kolkata&output=embed",
+  "mapHref": "https://maps.google.com/?cid=11056391733808860448",
+  "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1841.6!2d88.3904674!3d22.6056335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027766b4fde03d%3A0x997031b3df3e0d20!2sBaro%20Kuthi%20Rajbari%20-%20The%20Heritage%20Dining!5e0!3m2!1sen!2sin!4v1764590000000!5m2!1sen!2sin",
+  "geo": { "latitude": 22.6056335, "longitude": 88.3904674 },
   "hoursLine": "Lunch 12 noon – 4.30 pm · Dinner 7 – 10.30 pm",
   "hours": [
     { "label": "Lunch", "value": "12 noon – 4.30 pm", "opens": "12:00", "closes": "16:30" },

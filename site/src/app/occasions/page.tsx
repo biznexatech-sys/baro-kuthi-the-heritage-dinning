@@ -13,7 +13,7 @@ import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({
   title: 'Private Dining & Celebrations',
-  description: 'Birthdays, anniversaries, annaprashan, private dinners and corporate lunches at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Paikpara, Kolkata. Arranged by phone or WhatsApp.',
+  description: 'Birthdays, anniversaries, annaprashan, private dinners and corporate lunches at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, Kolkata. Arranged by phone or WhatsApp.',
   path: '/occasions/',
 });
 

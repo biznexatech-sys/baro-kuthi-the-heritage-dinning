@@ -10,7 +10,7 @@ import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({
   title: 'The Story',
-  description: 'Baro Kuthi, a zamindar’s house in Paikpara since 1823, and the evenings it has kept.',
+  description: 'Baro Kuthi, a zamindar’s house in Belgachia, Kolkata, since 1823, and the evenings it has kept.',
   path: '/story/',
 });
 
@@ -30,7 +30,7 @@ export default function StoryPage() {
         alpona
         height="64svh"
         eyebrow="The Story · Est. 1823"
-        title="The House at Paikpara"
+        title="The House at Belgachia"
         lead="A zamindar’s house, and the evenings it has kept."
       />
 
