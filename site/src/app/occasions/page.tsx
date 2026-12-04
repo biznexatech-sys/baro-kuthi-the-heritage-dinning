@@ -7,7 +7,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Button } from '@/components/ui/Button';
 import { TextLink } from '@/components/ui/TextLink';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { PageSection, Stack } from '@/components/page/PageSection';
+import { CentredNote, PageSection, Stack } from '@/components/page/PageSection';
 import { SectionNav } from '@/components/page/SectionNav';
 import { Reservation } from '@/components/page/Reservation';
 
@@ -88,6 +88,14 @@ export default function OccasionsPage() {
           </article>
         </PageSection>
       ))}
+
+      <PageSection tone="alt" className="py-[clamp(56px,6vw,88px)]!">
+        <CentredNote line="Planning an Aiburobhat before a wedding?">
+          <Button variant="secondary" href="/aiburobhat/">
+            See the Aiburobhat Thali
+          </Button>
+        </CentredNote>
+      </PageSection>
 
       <PageSection tone="band" id="how-it-works" className="pg-room-section">
         <Stack>
