@@ -1,5 +1,6 @@
 [
-  { "date": "Date of visit", "quote": "A guest’s words will be set here exactly as written in their Google review.", "name": "Reviewer’s name", "href": "#", "source": "Google review" },
-  { "date": "Date of visit", "quote": "Real reviews only — pulled by hand or from the Google Places API at build time.", "name": "Reviewer’s name", "href": "#", "source": "Google review" },
-  { "date": "Date of visit", "quote": "Never invented, never paraphrased; always with a link to the source.", "name": "Reviewer’s name", "href": "#", "source": "Google review" }
+  {"date": "November 2026", "rating": 5, "quote": "It's real experience of Rajbari. Amazing, delicious Authentic Beagali food. Reasonable price and quantity. Staff is very co-operative. If you want to dine at like Rajbari place visit this place. It's amazing experience.", "name": "Nitin Hedau", "href": "https://maps.google.com/?cid=11056391733808860448", "source": "Google review"},
+  {"date": "November 2026", "rating": 5, "quote": "Nice place, good ambience, place has that vibe & charm of yesteryears... Food is very tasty & service is with a smile & has that personal touch. Overall, highly recommended...", "name": "Aniruddha Dey", "href": "https://maps.google.com/?cid=11056391733808860448", "source": "Google review"},
+  {"date": "November 2026", "rating": 5, "quote": "Loved the food it's exceptional please try once you will reach to a different atmosphere there... 🥹", "name": "Sourav Dutta", "href": "https://maps.google.com/?cid=11056391733808860448", "source": "Google review"},
+  {"date": "November 2026", "rating": 5, "quote": "Awesome experience… royal feeling… very well mannered staffs.", "name": "Rishika Basak", "href": "https://maps.google.com/?cid=11056391733808860448", "source": "Google review"}
 ]
