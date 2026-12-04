@@ -101,18 +101,16 @@
   .bk-resv__hours-box { padding: var(--space-4); }
   .bk-resv__form { padding: var(--space-5) var(--space-4); }
 }
-/* Guest book: below 1200px the cards become a swipeable scroll-snap row — two cards on tablet, one and a peek on phones. */
+/* Guest book slider: three cards (design-system default), two on tablet, one on phones. */
 @media (max-width: 1199.98px) {
-  .bk-guestbook { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 2px 24px; overscroll-behavior-x: contain; }
-  .bk-guestbook::-webkit-scrollbar { display: none; }
-  .bk-guest { flex: 0 0 calc((100% - var(--card-gap)) / 2); scroll-snap-align: start; }
-  .bk-guest:hover, .bk-guestbook > .bk-guest:nth-child(3n+2), .bk-guestbook > .bk-guest:nth-child(3n+2):hover { transform: none; }
-  .bk-guestbook { padding-top: 44px; align-items: stretch; }
-  .bk-guestbook__nav { display: flex; }
+  .bk-guestbook > .bk-guest { flex-basis: calc((100% - var(--card-gap)) / 2); }
 }
 @media (max-width: 767.98px) {
   .bk-menuitem__name { font-size: 19px; }
-  .bk-guest { flex-basis: 86%; padding: 56px 22px 28px; }
+  .bk-guestbook > .bk-guest { flex-basis: 100%; padding: 56px 22px 28px; }
+  .bk-guestbook__dots { display: none; }
+  .bk-guestbook__count { display: block; }
+  .bk-guestbook__nav { gap: 14px; }
   .bk-guest__quote { font-size: 21px; }
   .bk-guest__ornament { width: 52px; }
 }
