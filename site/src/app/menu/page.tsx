@@ -59,6 +59,14 @@ export default function MenuPage() {
         </Stack>
       </PageSection>
 
+      <PageSection tone="alt" className="py-[clamp(56px,6vw,88px)]!">
+        <CentredNote line="Planning an Aiburobhat before a wedding?">
+          <Button variant="secondary" href="/aiburobhat/">
+            See the Aiburobhat Thali
+          </Button>
+        </CentredNote>
+      </PageSection>
+
       {site.menuPdf && (
         <PageSection tone="alt" className="py-[clamp(56px,6vw,88px)]!">
           <CentredNote line="Prices in rupees; GST will be charged extra. Fish is served subject to the day’s market.">

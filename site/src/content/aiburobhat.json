@@ -1,0 +1,28 @@
+{
+  "menuItemBn": "রাজবাড়ির আইবুড়ো ভাত",
+  "image": "/images/aiburobhat-thali.webp",
+  "imageAlt": "Aiburobhat thali with luchi, white rice, basanti pulao, fish, prawn, mutton, sweets and flowers, served in brass",
+  "courses": [
+    "Gondhoraj lime sherbet",
+    "Two phulko luchi with coconut cholar dal",
+    "White rice with ghee and gondhoraj lime, and basanti pulao",
+    "Pancha bhaja: potato, aubergine, pumpkin, pointed gourd and bitter gourd",
+    "Bonedi shukto, and sona moong dal tempered in ghee",
+    "Rajbari chhanar kalia",
+    "Rohu fish head, one",
+    "Katla kalia, one piece",
+    "Chingri malai curry, one large prawn",
+    "Rajbari kosha mangsho with potato, two pieces of mutton",
+    "Tomato and date chutney, and papad",
+    "Gobindobhog payesh, and mishti doi",
+    "One rosogolla and one sandesh"
+  ],
+  "faqs": [
+    { "q": "What is Aiburobhat?", "a": "Aiburobhat (আইবুড়ো ভাত) is a traditional Bengali meal given to a bride or groom before the wedding: the last feast of unmarried life, shared with family and friends." },
+    { "q": "What is the price of the Aiburobhat thali?", "a": "The Aiburobhat thali at BARO KUTHI RAJ BARI — The Heritage Dining is {price} per person. GST is charged extra." },
+    { "q": "Can two people share one Aiburobhat thali?", "a": "No. Each thali is served for one guest only and cannot be shared." },
+    { "q": "Is the Aiburobhat thali vegetarian?", "a": "No. It includes rohu, katla, prawn and mutton along with the vegetable dishes." },
+    { "q": "Do I need to book in advance?", "a": "Yes. The Aiburobhat thali is a special arrangement and must be booked in advance, by telephone on {phone} or by WhatsApp." },
+    { "q": "Where is the Aiburobhat served?", "a": "At {address}. {hours}." }
+  ]
+}

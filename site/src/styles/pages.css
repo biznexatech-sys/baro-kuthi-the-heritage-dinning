@@ -319,3 +319,11 @@
   .pg-chapter__marker { width: 48px; height: 48px; font-size: 11px; letter-spacing: 0; }
   .pg-story-cta .bk-btn { width: 100%; }
 }
+
+/* Aiburobhat */
+.pg-aib__photo { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; outline: 1px solid var(--copper); outline-offset: 8px; }
+.pg-aib__facts { max-width: 1080px; margin: 0 auto; }
+.pg-aib__courses { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0; list-style: none; border-bottom: var(--hairline); }
+.pg-aib__courses li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px var(--space-6); padding: var(--space-4) 0; border-top: var(--hairline); font: 400 var(--fs-body)/1.5 var(--font-serif); color: var(--ink); }
+.pg-aib__courses [lang="bn"] { font-family: var(--font-bengali); color: var(--terracotta); }
+@media (max-width: 767.98px) { .pg-aib__courses li { grid-template-columns: minmax(0, 1fr); } }

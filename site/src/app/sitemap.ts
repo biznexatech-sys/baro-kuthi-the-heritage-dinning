@@ -3,7 +3,7 @@ import { site } from '@/lib/content';
 
 export const dynamic = 'force-static';
 
-const ROUTES = ['/', '/story/', '/menu/', '/rooms/', '/occasions/', '/visit/'];
+const ROUTES = ['/', '/story/', '/menu/', '/rooms/', '/occasions/', '/aiburobhat/', '/visit/'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return ROUTES.map((path) => ({
