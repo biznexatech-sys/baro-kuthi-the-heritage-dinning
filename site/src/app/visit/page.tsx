@@ -157,6 +157,11 @@ export default function VisitPage() {
                   <span className="pg-faq-item__mark" aria-hidden="true" />
                 </summary>
                 <p className="pg-faq-item__a">{f.a}</p>
+                {f.link && (
+                  <TextLink href={f.link.href} className="pg-faq-item__link">
+                    {f.link.label}
+                  </TextLink>
+                )}
               </details>
             ))}
           </div>

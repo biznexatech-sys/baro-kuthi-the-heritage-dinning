@@ -83,6 +83,7 @@ export default function OccasionsPage() {
                 <TextLink href={site.whatsapp} target="_blank" rel="noopener">
                   WhatsApp
                 </TextLink>
+                <TextLink href="/rooms/">See the rooms</TextLink>
               </div>
             </div>
           </article>

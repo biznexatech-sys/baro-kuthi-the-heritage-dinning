@@ -5,6 +5,7 @@ import { cx } from '@/lib/utils';
 import { Hero } from '@/components/sections/Hero';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
+import { TextLink } from '@/components/ui/TextLink';
 import { CentredNote, PageSection, Stack } from '@/components/page/PageSection';
 import { Reservation } from '@/components/page/Reservation';
 
@@ -98,6 +99,9 @@ export default function StoryPage() {
               Reserve by Telephone
             </Button>
           </div>
+          <TextLink tone="dark" href="/rooms/">
+            See the rooms named for this history
+          </TextLink>
         </CentredNote>
       </PageSection>
 
