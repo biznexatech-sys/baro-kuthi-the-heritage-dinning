@@ -93,7 +93,10 @@ export default function AiburobhatPage() {
             ))}
           </ul>
           <div className="pg-steps__cta">
-            <TextLink href="/menu/">See the full menu</TextLink>
+            <div className="pg-inline-links">
+              <TextLink href="/menu/">See the full menu</TextLink>
+              <TextLink href="/rooms/">See the dining rooms</TextLink>
+            </div>
           </div>
         </Stack>
       </PageSection>

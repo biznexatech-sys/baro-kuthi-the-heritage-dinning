@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { courses, menuBookPage, menuItems, occasions, reviews, rooms, signatureDishes, site, story } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
@@ -54,6 +55,10 @@ export default function HomePage() {
             action={{ label: 'Read the full story', href: '/story/' }}
           >
             <p>{story.homeExcerpt}</p>
+            <p>
+              Dine in one of <Link href="/rooms/">four rooms named for the history of the house</Link>, or book the{' '}
+              <Link href="/aiburobhat/">Aiburobhat thali</Link> before a wedding.
+            </p>
           </StoryBlock>
         </PageSection>
         <PageSection tone="band">

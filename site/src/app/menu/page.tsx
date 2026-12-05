@@ -6,6 +6,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { MenuPages } from '@/components/sections/MenuPages';
 import { SignatureDishes } from '@/components/sections/SignatureDishes';
 import { Button } from '@/components/ui/Button';
+import { TextLink } from '@/components/ui/TextLink';
 import { CentredNote, PageSection, Stack } from '@/components/page/PageSection';
 import { SectionNav } from '@/components/page/SectionNav';
 import { Reservation } from '@/components/page/Reservation';
@@ -64,6 +65,10 @@ export default function MenuPage() {
           <Button variant="secondary" href="/aiburobhat/">
             See the Aiburobhat Thali
           </Button>
+          <div className="pg-inline-links">
+            <TextLink href="/rooms/">The four dining rooms</TextLink>
+            <TextLink href="/visit/">Hours and directions</TextLink>
+          </div>
         </CentredNote>
       </PageSection>
 
