@@ -40,6 +40,7 @@ export function GET() {
     `- [Dining Rooms](${url('/rooms/')}): the four dining rooms and their history`,
     `- [Private Dining & Celebrations](${url('/occasions/')}): birthdays, anniversaries, annaprashan, corporate lunches`,
     `- [Aiburobhat Thali](${url('/aiburobhat/')}): the pre-wedding thali, its price and every dish`,
+    `- [Photos](${url('/gallery/')}): photos of the house, the four dining rooms and the food`,
     `- [The Story](${url('/story/')}): the history of the house since 1823`,
     `- [Location, Hours & Directions](${url('/visit/')}): address, hours, getting here and FAQs`,
     '',

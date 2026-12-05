@@ -120,6 +120,9 @@ export function Footer({
             <TextLink tone="dark" href="/aiburobhat/">
               Aiburobhat Thali
             </TextLink>
+            <TextLink tone="dark" href="/gallery/">
+              Photos
+            </TextLink>
             <TextLink tone="dark" href={banquetHref}>
               {banquetLabel}
             </TextLink>

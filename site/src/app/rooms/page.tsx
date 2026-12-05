@@ -43,7 +43,10 @@ export default function RoomsPage() {
           <SectionHeading tone="dark" align="center" eyebrow="Baro Kuthi Rajbari" title="Our Story" lead="The house, its history, and the Bengali table it keeps." />
           <HousePages pages={housePages} />
           <div className="pg-steps__cta">
-            <TextLink tone="dark" href="/story/">Read the full story of the house</TextLink>
+            <div className="pg-inline-links">
+              <TextLink tone="dark" href="/story/">Read the full story of the house</TextLink>
+              <TextLink tone="dark" href="/gallery/">See photos of the house and rooms</TextLink>
+            </div>
           </div>
         </Stack>
       </PageSection>

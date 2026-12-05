@@ -102,6 +102,9 @@ export default function StoryPage() {
           <TextLink tone="dark" href="/rooms/">
             See the rooms named for this history
           </TextLink>
+          <TextLink tone="dark" href="/gallery/">
+            See photos of the house
+          </TextLink>
         </CentredNote>
       </PageSection>
 

@@ -1,0 +1,48 @@
+{
+  "note": "Photos on /gallery/. Each group is one section. 'src' is a file in public/images; 'w' and 'h' are its pixel size; 'caption' is shown under the photo and 'alt' describes it for screen readers and Google Images. Only show dishes that are on the current menu.",
+  "groups": [
+    {
+      "id": "house",
+      "numeral": "I",
+      "eyebrow": "Belgachia, since 1823",
+      "title": "The House",
+      "photos": [
+        { "src": "/images/slide2.webp", "w": 1600, "h": 900, "caption": "The façade at dusk", "alt": "The white façade of Baro Kuthi Rajbari at dusk, lit for the evening" },
+        { "src": "/images/courtyard.webp", "w": 1400, "h": 788, "caption": "The courtyard, laid for dinner", "alt": "The courtyard of Baro Kuthi Rajbari laid with tables for an evening, the façade strung with lights" },
+        { "src": "/images/gallery-20.webp", "w": 1024, "h": 768, "caption": "The rajbari from above", "alt": "Baro Kuthi Rajbari from above: the white mansion, its gateway and the rooftop terrace in Belgachia, Kolkata" },
+        { "src": "/images/slide3.webp", "w": 1024, "h": 767, "caption": "The rooftop and courtyard at night", "alt": "The rooftop terrace and courtyard of Baro Kuthi Rajbari from above at night" },
+        { "src": "/images/boroKuthi_bari.webp", "w": 1280, "h": 720, "caption": "The gate, dressed for a celebration", "alt": "The flower-decked gate of Baro Kuthi Rajbari and the lit façade, with a vintage car outside" }
+      ]
+    },
+    {
+      "id": "rooms",
+      "numeral": "II",
+      "eyebrow": "Where Guests Dine",
+      "title": "The Dining Rooms",
+      "photos": [
+        { "src": "/images/slide1.webp", "w": 1536, "h": 1024, "caption": "The dining hall", "alt": "The dining hall of the restaurant under crystal chandeliers, tables laid for the evening" },
+        { "src": "/images/Rooms/ratnavali.webp", "w": 1000, "h": 1250, "caption": "Ratnavali", "alt": "Ratnavali: a deep-red dining room under a crystal chandelier, a long table set with red upholstered chairs" },
+        { "src": "/images/Rooms/sharmistha.webp", "w": 1000, "h": 1250, "caption": "Sharmistha", "alt": "Sharmistha: a teal-and-white dining room with a coffered ceiling, a staircase, green velvet chairs and a grandfather clock" },
+        { "src": "/images/Rooms/auckland.webp", "w": 1000, "h": 1250, "caption": "Auckland", "alt": "Auckland: exposed-brick walls, a green cast-iron spiral staircase and a stained-glass bar under a chandelier" },
+        { "src": "/images/Rooms/babumoshai.webp", "w": 1000, "h": 1250, "caption": "Babumoshai", "alt": "Babumoshai: a sage-green dining room with carved pilasters, arched mirrors and a long red banquette" }
+      ]
+    },
+    {
+      "id": "food",
+      "numeral": "III",
+      "eyebrow": "From the Kitchen",
+      "title": "The Bengali Table",
+      "photos": [
+        { "src": "/images/menu/sig-bhapa-ilish.webp", "w": 720, "h": 720, "caption": "Bhapa Ilish", "alt": "Bhapa ilish: hilsa steamed in mustard, served on a banana leaf" },
+        { "src": "/images/menu/sig-mutton-kosha.webp", "w": 720, "h": 720, "caption": "Mutton Kosha", "alt": "Mutton kosha: slow-cooked Bengali mutton in a dark, spiced gravy" },
+        { "src": "/images/menu/sig-daab-chingri.webp", "w": 720, "h": 720, "caption": "Daab Chingri", "alt": "Daab chingri: prawns cooked and served in a tender green coconut" },
+        { "src": "/images/menu/sig-shorshe-pabda.webp", "w": 720, "h": 720, "caption": "Shorshe Pabda", "alt": "Shorshe pabda: pabda fish in mustard gravy" },
+        { "src": "/images/dishes/bhetki-paturi.webp", "w": 640, "h": 640, "caption": "Bhetki Paturi", "alt": "Bhetki paturi: bhetki fish steamed in mustard inside a banana leaf" },
+        { "src": "/images/dishes/the-rajbari-thali-aamish.webp", "w": 640, "h": 640, "caption": "A Rajbari thali", "alt": "A Rajbari thali with rice, dal, fish fry, bhetki paturi and Bengali sides on a brass plate" },
+        { "src": "/images/dishes/the-rajbari-thali-niramish.webp", "w": 640, "h": 640, "caption": "The vegetarian thali", "alt": "The vegetarian Rajbari thali with rice, dal and Bengali vegetable dishes on a brass plate" },
+        { "src": "/images/aiburobhat-thali.webp", "w": 1536, "h": 1024, "caption": "The Aiburobhat thali", "alt": "Aiburobhat thali with luchi, white rice, basanti pulao, fish, prawn, mutton, sweets and flowers, served in brass" },
+        { "src": "/images/dishes/mishti-doi.webp", "w": 640, "h": 640, "caption": "Mishti Doi", "alt": "Mishti doi: sweet Bengali yoghurt set in an earthen pot" }
+      ]
+    }
+  ]
+}
