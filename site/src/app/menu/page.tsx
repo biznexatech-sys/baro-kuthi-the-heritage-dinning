@@ -66,6 +66,7 @@ export default function MenuPage() {
             See the Aiburobhat Thali
           </Button>
           <div className="pg-inline-links">
+            <TextLink href="/bengali-thali/">The seven Bengali thalis</TextLink>
             <TextLink href="/rooms/">The four dining rooms</TextLink>
             <TextLink href="/visit/">Hours and directions</TextLink>
           </div>
