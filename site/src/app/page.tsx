@@ -28,7 +28,7 @@ export default function HomePage() {
             { src: v('/images/slide3.webp')!, alt: 'The rooftop terrace and courtyard from above at night' },
           ]}
           alpona
-          eyebrow="Est. 1823 · Belgachia, Kolkata"
+          eyebrow="Est. 1823 · Belgachia, North Kolkata"
           title="The Rajbari Table"
           lead="Lunch from 12 noon, dinner from 7 pm."
           primaryAction={{ label: 'Reserve by Telephone', href: site.phone.href }}
@@ -63,7 +63,7 @@ export default function HomePage() {
         </PageSection>
         <PageSection tone="band">
           <Stack>
-            <SectionHeading tone="dark" numeral="II" eyebrow="The Rajbari Table" title="The Zamindari Signature and the Thali" lead="The house’s own dishes, and the thali served the old way." />
+            <SectionHeading tone="dark" numeral="II" eyebrow="The Rajbari Table" title="The Zamindari Signature and the Thali" lead="The house’s own dishes, and the Bengali thali served the old way: vegetarian, fish, chicken, mutton, ilish and prawn." />
             <MenuBook pages={[menuBookPage('zamindari', 'Signature'), menuBookPage('thali', 'Thali')]} currency="₹" limit={4} footer={<TextLink href="/menu/">View the full menu</TextLink>} />
           </Stack>
         </PageSection>
