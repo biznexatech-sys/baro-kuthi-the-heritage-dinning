@@ -95,6 +95,7 @@ export default function AiburobhatPage() {
           <div className="pg-steps__cta">
             <div className="pg-inline-links">
               <TextLink href="/menu/">See the full menu</TextLink>
+              <TextLink href="/bengali-thali/">The everyday Bengali thalis</TextLink>
               <TextLink href="/rooms/">See the dining rooms</TextLink>
             </div>
           </div>

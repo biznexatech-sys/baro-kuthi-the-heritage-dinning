@@ -64,7 +64,7 @@ export default function HomePage() {
         <PageSection tone="band">
           <Stack>
             <SectionHeading tone="dark" numeral="II" eyebrow="The Rajbari Table" title="The Zamindari Signature and the Thali" lead="The house’s own dishes, and the Bengali thali served the old way: vegetarian, fish, chicken, mutton, ilish and prawn." />
-            <MenuBook pages={[menuBookPage('zamindari', 'Signature'), menuBookPage('thali', 'Thali')]} currency="₹" limit={4} footer={<TextLink href="/menu/">View the full menu</TextLink>} />
+            <MenuBook pages={[menuBookPage('zamindari', 'Signature'), menuBookPage('thali', 'Thali')]} currency="₹" limit={4} footer={<div className="pg-inline-links"><TextLink href="/menu/">View the full menu</TextLink><TextLink href="/bengali-thali/">All seven thalis</TextLink></div>} />
           </Stack>
         </PageSection>
 

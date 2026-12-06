@@ -117,6 +117,9 @@ export function Footer({
                 />
               </Link>
             )}
+            <TextLink tone="dark" href="/bengali-thali/">
+              Bengali Thali
+            </TextLink>
             <TextLink tone="dark" href="/aiburobhat/">
               Aiburobhat Thali
             </TextLink>
