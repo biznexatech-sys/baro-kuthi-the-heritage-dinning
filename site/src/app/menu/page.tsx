@@ -35,7 +35,7 @@ export default function MenuPage() {
         height="64svh"
         eyebrow="The Menu"
         title="From the Kitchens of the House"
-        lead="The Bengali table of the Rajbari — from the fish fry to the Zamindari thali."
+        lead="The full Bengali menu with prices — from the fish fry to the Zamindari thali."
         primaryAction={{ label: 'Reserve by Telephone', href: site.phone.href }}
       />
 
