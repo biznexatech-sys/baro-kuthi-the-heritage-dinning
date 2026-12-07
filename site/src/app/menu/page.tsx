@@ -36,7 +36,7 @@ export default function MenuPage() {
         eyebrow="The Menu"
         title="From the Kitchens of the House"
         lead="The full Bengali menu with prices — from the fish fry to the Zamindari thali."
-        primaryAction={{ label: 'Reserve by Telephone', href: site.phone.href }}
+        primaryAction={{ label: 'Call the House', href: site.phone.href }}
       />
 
       <SectionNav items={SECTIONS} label="Menu sections" />

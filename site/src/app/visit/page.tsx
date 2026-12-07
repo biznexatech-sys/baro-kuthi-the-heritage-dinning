@@ -13,7 +13,7 @@ import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({
   title: 'Location, Hours & Directions',
-  description: 'How to find BARO KUTHI RAJ BARI on Khudiram Bose Sarani, Belgachia, Kolkata 700037: lunch and dinner hours, directions, parking, dress code and how to reserve a table.',
+  description: 'How to find BARO KUTHI RAJ BARI on Khudiram Bose Sarani, Belgachia, Kolkata 700037: lunch and dinner hours, directions, parking, dress code and when to book.',
   path: '/visit/',
 });
 
@@ -68,7 +68,7 @@ export default function VisitPage() {
         height="64svh"
         eyebrow="Visit"
         title="Visit the House"
-        lead="64/B, Khudiram Bose Sarani, Belgachia, Kolkata 700037. Lunch 12 noon – 4.30 pm, dinner 7 – 10.30 pm; tables are arranged by telephone."
+        lead="64/B, Khudiram Bose Sarani, Belgachia, Kolkata 700037. Lunch 12 noon – 4.30 pm, dinner 7 – 10.30 pm; no booking needed, tables are first come, first served."
         primaryAction={{ label: 'Get Directions', href: site.mapHref }}
         secondaryAction={{ label: 'Telephone the Host', href: site.phone.href }}
       />

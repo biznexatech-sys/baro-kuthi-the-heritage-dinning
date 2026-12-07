@@ -96,7 +96,7 @@ export default function StoryPage() {
               View the Menu
             </Button>
             <Button variant="primary" href={site.phone.href}>
-              Reserve by Telephone
+              Call the House
             </Button>
           </div>
           <TextLink tone="dark" href="/rooms/">

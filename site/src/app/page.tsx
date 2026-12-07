@@ -31,7 +31,7 @@ export default function HomePage() {
           eyebrow="Est. 1823 · Belgachia, North Kolkata"
           title="The Rajbari Table"
           lead="Lunch from 12 noon, dinner from 7 pm."
-          primaryAction={{ label: 'Reserve by Telephone', href: site.phone.href }}
+          primaryAction={{ label: 'Call the House', href: site.phone.href }}
           secondaryAction={{ label: 'View the Menu', href: '/menu/' }}
         />
         <InfoStrip hours={site.hoursLine} address={site.address.short} mapHref={site.mapHref} phone={site.phone} whatsappHref={site.whatsapp} />

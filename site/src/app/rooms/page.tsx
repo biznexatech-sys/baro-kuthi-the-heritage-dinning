@@ -33,7 +33,7 @@ export default function RoomsPage() {
         eyebrow="The Rooms"
         title="Four Rooms, Four Evenings"
         lead="Each room is named for a chapter in the history of the Belgachia Villa."
-        primaryAction={{ label: 'Reserve by Telephone', href: site.phone.href }}
+        primaryAction={{ label: 'Call the House', href: site.phone.href }}
       />
 
       <SectionNav items={[{ id: 'the-house', label: 'Our Story' }, ...rooms.map((r) => ({ id: r.slug, label: r.name }))]} label="The rooms" />
