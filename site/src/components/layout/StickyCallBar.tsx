@@ -12,7 +12,7 @@ export function StickyCallBar({ phoneHref, whatsappHref, callLabel = 'Call', wha
   return (
     <>
       <div className="bk-callbar-spacer bk-mobile-only" aria-hidden="true" />
-      <div className="bk-callbar bk-callbar--fixed bk-mobile-only" role="region" aria-label="Reserve by telephone or WhatsApp">
+      <div className="bk-callbar bk-callbar--fixed bk-mobile-only" role="region" aria-label="Call or WhatsApp the house">
         <Button variant="primary" href={phoneHref} fullWidth>
           {callLabel}
         </Button>

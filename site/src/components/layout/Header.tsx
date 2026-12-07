@@ -128,9 +128,9 @@ export function Header({ phone, leftLinks = LEFT_LINKS, rightLinks = RIGHT_LINKS
             <nav className="bk-header__nav" aria-label="Primary">
               {all.map(navLink)}
             </nav>
-            <a className="bk-header__cta" href={phone.href} aria-label={'Call to reserve — ' + phone.display}>
+            <a className="bk-header__cta" href={phone.href} aria-label={'Call the house — ' + phone.display}>
               <PhoneIcon />
-              <span>Call to Reserve</span>
+              <span>Call the House</span>
             </a>
           </div>
         </div>
@@ -145,7 +145,7 @@ export function Header({ phone, leftLinks = LEFT_LINKS, rightLinks = RIGHT_LINKS
               <span />
             </button>
             {brand('light')}
-            <a className="bk-header__phone-btn bk-header__phone-btn--cta" href={phone.href} aria-label={'Call to reserve — ' + phone.display}>
+            <a className="bk-header__phone-btn bk-header__phone-btn--cta" href={phone.href} aria-label={'Call the house — ' + phone.display}>
               <PhoneIcon />
             </a>
           </div>
@@ -174,7 +174,7 @@ export function Header({ phone, leftLinks = LEFT_LINKS, rightLinks = RIGHT_LINKS
           </ol>
           <div className="bk-menu__foot">
             <Button variant="on-dark" href={phone.href} fullWidth tabIndex={tab}>
-              Reserve by Telephone
+              Call the House
             </Button>
             <a className="bk-menu__phone" href={phone.href} tabIndex={tab}>
               {phone.display}
