@@ -49,7 +49,7 @@ export function ReservationCard({
   eyebrow = 'Reservations',
   numeral,
   title = 'Telephone the House',
-  message = 'Tables at Baro Kuthi are arranged personally. Telephone our host, or send a request and the house will confirm.',
+  message = 'No booking is needed for lunch or dinner: tables are first come, first served. Book at least a day ahead for the Aiburobhat or Janmodin thali, and in advance for a celebration or private occasion.',
   phone,
   whatsappHref,
   whatsappLabel = 'Message on WhatsApp',
@@ -98,7 +98,7 @@ export function ReservationCard({
             <PhoneIcon />
           </span>
           <div className="bk-resv__contact-body">
-            <span className="bk-resv__label">Reserve by telephone</span>
+            <span className="bk-resv__label">Call the house</span>
             <a className="bk-resv__phone" href={phone.href}>
               {phone.display}
             </a>
@@ -126,7 +126,7 @@ export function ReservationCard({
 
       <form className="bk-resv__form" onSubmit={onSubmit} aria-labelledby="resv-form-title">
         <h3 id="resv-form-title" className="bk-resv__form-title">
-          Request a Table
+          Book Ahead
         </h3>
         <div className="bk-resv__fields">
           <label className="bk-field bk-field--wide">
@@ -192,7 +192,7 @@ export function ReservationCard({
           Send Request
         </button>
         <p className="bk-resv__fine" role="status">
-          {sent ? 'WhatsApp has opened with your request — send it there, and the house will confirm your table.' : 'Your request opens in WhatsApp, written out for the house. The host confirms every table personally.'}
+          {sent ? 'WhatsApp has opened with your request — send it there, and the house will confirm your booking.' : 'For the Aiburobhat or Janmodin thali, a celebration or a private occasion. Your request opens in WhatsApp, written out for the house, and the host will confirm.'}
         </p>
       </form>
     </div>

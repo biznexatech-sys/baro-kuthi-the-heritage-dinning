@@ -30,7 +30,7 @@ const image = v(content.image)!;
 
 const base = pageMetadata({
   title: 'Aiburobhat Thali in Kolkata',
-  description: `Aiburobhat thali at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, Kolkata. ${price} per person plus GST, served in bell metal with flowers. Book in advance.`,
+  description: `Aiburobhat thali at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, Kolkata. ${price} per person plus GST, served in bell metal with flowers. Book at least one day ahead.`,
   path: '/aiburobhat/',
 });
 export const metadata: Metadata = { ...base, openGraph: { ...base.openGraph, images: [{ url: image, alt: content.imageAlt }] } };
@@ -75,7 +75,7 @@ export default function AiburobhatPage() {
             </div>
             <div className="pg-room__fact">
               <dt>Booking</dt>
-              <dd>Required in advance</dd>
+              <dd>At least one day in advance</dd>
             </div>
           </dl>
         </Stack>

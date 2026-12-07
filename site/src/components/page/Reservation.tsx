@@ -8,7 +8,7 @@ export function Reservation({ home = false }: { home?: boolean }) {
     <PageSection aria-label="Reservations">
       <ReservationCard
         numeral={home ? 'VI' : undefined}
-        eyebrow={home ? 'Reserve a Table' : 'Reservations'}
+        eyebrow={home ? 'Walk In or Book Ahead' : 'Visiting & Booking'}
         title="Telephone the House"
         phone={site.phone}
         whatsappHref={site.whatsapp}

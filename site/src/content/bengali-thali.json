@@ -27,7 +27,7 @@
     { "q": "What is in a Bengali thali at BARO KUTHI RAJ BARI?", "a": "Every Rajbari Thali includes {includes}. The fish, chicken, mutton, ilish and prawn thalis add one main dish to this spread." },
     { "q": "What is the price of a Bengali thali here?", "a": "The Rajbari Thali costs from {min} for the Vegetarian Thali to {max} for the Ilish Thali. GST is charged extra." },
     { "q": "Is there a vegetarian Bengali thali?", "a": "Yes. The Vegetarian Thali is {veg}: luchi, chholar dal, rice, sona moong dal, begun bhaja, shukto, aloo posto, dhokar dalna, chutney, papad, mishti doi and a sweet." },
-    { "q": "Is the fish always available?", "a": "Fish is served subject to availability, so please ask when you book if you want a particular thali." },
-    { "q": "Where can I eat a Bengali thali in North Kolkata?", "a": "At BARO KUTHI RAJ BARI — The Heritage Dining, {address}. {hours}. To reserve a table, call {phone}." }
+    { "q": "Is the fish always available?", "a": "Fish is served subject to availability, so please telephone ahead if you want a particular thali." },
+    { "q": "Where can I eat a Bengali thali in North Kolkata?", "a": "At BARO KUTHI RAJ BARI — The Heritage Dining, {address}. {hours}. No booking is needed; tables are first come, first served." }
   ]
 }
