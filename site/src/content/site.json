@@ -24,14 +24,14 @@
   "mapHref": "https://maps.google.com/?cid=11056391733808860448",
   "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1841.6!2d88.3904674!3d22.6056335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027766b4fde03d%3A0x997031b3df3e0d20!2sBaro%20Kuthi%20Rajbari%20-%20The%20Heritage%20Dining!5e0!3m2!1sen!2sin!4v1764590000000!5m2!1sen!2sin",
   "geo": { "latitude": 22.6056335, "longitude": 88.3904674 },
-  "hoursLine": "Lunch 12 noon – 4.30 pm · Dinner 7 – 10.30 pm",
+  "hoursLine": "Open every day · Lunch 12 noon – 4.30 pm · Dinner 7 – 10.30 pm",
   "hours": [
     { "label": "Lunch", "value": "12 noon – 4.30 pm", "opens": "12:00", "closes": "16:30" },
     { "label": "Dinner", "value": "7 – 10.30 pm", "opens": "19:00", "closes": "22:30" }
   ],
   "gettingHere": [
-    { "label": "Metro", "value": "Nearest station to be confirmed" },
-    { "label": "Parking", "value": "Within the compound, by arrangement" },
+    { "label": "Metro", "value": "Belgachia Metro station" },
+    { "label": "Parking", "value": "Parking available at the house" },
     { "label": "Dress code", "value": "Smart; traditional dress welcome" }
   ],
   "banquetHref": "https://barokuthirajbari.com",

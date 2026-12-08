@@ -68,7 +68,7 @@ export default function VisitPage() {
         height="64svh"
         eyebrow="Visit"
         title="Visit the House"
-        lead="64/B, Khudiram Bose Sarani, Belgachia, Kolkata 700037. Lunch 12 noon – 4.30 pm, dinner 7 – 10.30 pm; no booking needed, tables are first come, first served."
+        lead="64/B, Khudiram Bose Sarani, Belgachia, Kolkata 700037, near Belgachia Metro. Open every day: lunch 12 noon – 4.30 pm, dinner 7 – 10.30 pm; no booking needed, tables are first come, first served."
         primaryAction={{ label: 'Get Directions', href: site.mapHref }}
         secondaryAction={{ label: 'Telephone the Host', href: site.phone.href }}
       />
@@ -96,6 +96,10 @@ export default function VisitPage() {
             <h2 className="pg-infocard__title">Hours</h2>
             <OpenStatus hours={site.hours} />
             <dl className="pg-infocard__hours">
+              <div>
+                <dt>Days</dt>
+                <dd>Every day</dd>
+              </div>
               {site.hours.map((h) => (
                 <div key={h.label}>
                   <dt>{h.label}</dt>
