@@ -50,7 +50,7 @@ export default function GalleryPage() {
         eyebrow="Photographs"
         title="The Rajbari in Pictures"
         lead="The house, the rooms and the table at BARO KUTHI RAJ BARI, Belgachia."
-        primaryAction={{ label: 'Book by Telephone', href: site.phone.href }}
+        primaryAction={{ label: 'Call the House', href: site.phone.href }}
         secondaryAction={{ label: 'See the Menu', href: '/menu/' }}
       />
 

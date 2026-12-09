@@ -41,8 +41,8 @@ const photos = content.photos.map((p) => ({ ...p, url: v(p.src)! }));
 const hero = v('/images/slide1.webp')!;
 
 const base = pageMetadata({
-  title: 'Bengali Thali in Kolkata: Veg, Fish, Chicken and Mutton',
-  description: `Bengali thalis at BARO KUTHI RAJ BARI, a heritage restaurant in Belgachia, North Kolkata: vegetarian, katla, pabda, chicken, mutton, ilish and prawn, from ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))} plus GST.`,
+  title: 'Bengali Thali Restaurant in Kolkata: Veg, Fish, Chicken and Mutton',
+  description: `Bengali thalis at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, near Belgachia Metro: vegetarian, katla, pabda, chicken, mutton, ilish and prawn, from ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))} plus GST.`,
   path: '/bengali-thali/',
 });
 export const metadata: Metadata = { ...base, openGraph: { ...base.openGraph, images: [{ url: photos[0].url, alt: photos[0].alt }] } };
@@ -73,8 +73,8 @@ export default function BengaliThaliPage() {
         height="64svh"
         eyebrow="রাজবাড়ির থালি"
         title="The Bengali Thali"
-        lead={`Seven Rajbari thalis, from ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))}, plus GST. Belgachia, North Kolkata.`}
-        primaryAction={{ label: 'Book by Telephone', href: site.phone.href }}
+        lead={`Seven Rajbari thalis at a heritage Bengali restaurant in Belgachia, North Kolkata, from ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))}, plus GST.`}
+        primaryAction={{ label: 'Call the House', href: site.phone.href }}
         secondaryAction={{ label: 'See the Full Menu', href: '/menu/' }}
       />
 
@@ -119,6 +119,7 @@ export default function BengaliThaliPage() {
             <div className="pg-inline-links">
               <TextLink href="/menu/">See the full menu with prices</TextLink>
               <TextLink href="/gallery/">See photos of the food</TextLink>
+              <TextLink href="/visit/">Getting here, near Belgachia Metro</TextLink>
             </div>
           </div>
         </Stack>

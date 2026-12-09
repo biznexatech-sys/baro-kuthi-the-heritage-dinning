@@ -1,4 +1,4 @@
-import { occasions, site } from '@/lib/content';
+import { menu, menuItems, occasions, site } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
 import { cx, romanNumerals } from '@/lib/utils';
@@ -11,9 +11,18 @@ import { CentredNote, PageSection, Stack } from '@/components/page/PageSection';
 import { SectionNav } from '@/components/page/SectionNav';
 import { Reservation } from '@/components/page/Reservation';
 
+// The birthday thali's price comes from the printed menu, so this page can never disagree with it.
+const janmodin = menuItems.find((m) => m.item.bn === 'রাজবাড়ির জন্মদিনের ভোজ')?.item;
+if (!janmodin?.price) throw new Error('No Janmodin thali with a price in content/menu.json');
+const janmodinPrice = `${menu.currency}${janmodin.price.toLocaleString('en-IN')}`;
+const details = occasions.details.map((o) => ({
+  ...o,
+  facts: o.facts?.map((f) => ({ ...f, value: f.value.replace('{price}', janmodinPrice) })),
+}));
+
 export const metadata = pageMetadata({
-  title: 'Private Dining & Celebrations',
-  description: 'Birthdays, anniversaries, annaprashan, private dinners and corporate lunches at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, Kolkata. Arranged by phone or WhatsApp.',
+  title: 'Birthday, Anniversary and Private Dining in Kolkata',
+  description: `Birthday and anniversary dinners, the Janmodin birthday thali (${janmodinPrice} per person plus GST), annaprashan, private dining and corporate lunches at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata.`,
   path: '/occasions/',
 });
 
@@ -23,7 +32,7 @@ export const metadata = pageMetadata({
  * → reservation.
  */
 export default function OccasionsPage() {
-  const nav = [...occasions.details.map((o) => ({ id: o.slug, label: o.title })), { id: 'how-it-works', label: 'How It Works' }];
+  const nav = [...details.map((o) => ({ id: o.slug, label: o.title })), { id: 'how-it-works', label: 'How It Works' }];
   return (
     <div className="pg-page">
       <Hero
@@ -32,14 +41,14 @@ export default function OccasionsPage() {
         height="64svh"
         eyebrow="Occasions"
         title="Occasions of the House"
-        lead="Private dinners, family gatherings and midday tables, all arranged by telephone."
+        lead="Birthdays, anniversaries, family dinners and midday tables at a heritage house in North Kolkata, all arranged by telephone."
         primaryAction={{ label: 'Telephone the Host', href: site.phone.href }}
         secondaryAction={{ label: 'Message on WhatsApp', href: site.whatsapp }}
       />
 
       <SectionNav items={nav} label="Occasions" />
 
-      {occasions.details.map((o, i) => (
+      {details.map((o, i) => (
         <PageSection key={o.slug} id={o.slug} tone={i % 2 ? 'alt' : 'light'} className="pg-room-section">
           <article className={cx('pg-room', i % 2 === 1 && 'pg-room--reverse')}>
             <div className="pg-room__media">
@@ -100,7 +109,7 @@ export default function OccasionsPage() {
 
       <PageSection tone="band" id="how-it-works" className="pg-room-section">
         <Stack>
-          <SectionHeading tone="dark" numeral="IV" eyebrow="How It Works" title="How an Occasion Is Arranged" lead="Everything is settled by telephone, with the host, in person." />
+          <SectionHeading tone="dark" numeral={romanNumerals[details.length]} eyebrow="How It Works" title="How an Occasion Is Arranged" lead="Everything is settled by telephone, with the host, in person." />
           <ol className="pg-steps">
             {occasions.steps.map((s) => (
               <li key={s.numeral} className="pg-steps__item">
