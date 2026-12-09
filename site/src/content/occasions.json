@@ -65,6 +65,27 @@
       ]
     },
     {
+      "title": "The Birthday Feast",
+      "eyebrow": "The Janmodin Thali · জন্মদিনের ভোজ",
+      "imageAlt": "The Janmodin birthday thali, served in bell metal with flowers",
+      "text": "A Bengali birthday thali served in bell-metal plates and bowls, with flowers and a birthday card bearing the guest’s name: gondhoraj sherbet, luchi with cholar dal, basanti pulao, katla kalia, kosha mangsho and a birthday payesh of gobindobhog rice.",
+      "slug": "birthday-feast",
+      "facts": [
+        {
+          "label": "Price",
+          "value": "{price} per person + GST"
+        },
+        {
+          "label": "Serves",
+          "value": "One person, not shareable"
+        },
+        {
+          "label": "Booking",
+          "value": "At least one day in advance"
+        }
+      ]
+    },
+    {
       "title": "Corporate Lunches",
       "eyebrow": "Midday, by arrangement",
       "imageAlt": "Tables laid in the courtyard before the white façade",
