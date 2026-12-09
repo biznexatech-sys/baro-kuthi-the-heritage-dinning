@@ -9,6 +9,9 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # One address only: barokuthirajbaritheheritagedining.com → www. (canonical tags point at www; one 301 hop, HTTPS included)
+  RewriteCond %{HTTP_HOST} ^barokuthirajbaritheheritagedining\.com$ [NC]
+  RewriteRule ^ https://www.barokuthirajbaritheheritagedining.com%{REQUEST_URI} [L,R=301]
   # Force HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
