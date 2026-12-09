@@ -29,8 +29,8 @@ const whatsapp = `${site.whatsapp.split('?')[0]}?text=${encodeURIComponent('I wo
 const image = v(content.image)!;
 
 const base = pageMetadata({
-  title: 'Aiburobhat Thali in Kolkata',
-  description: `Aiburobhat thali at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, Kolkata. ${price} per person plus GST, served in bell metal with flowers. Book at least one day ahead.`,
+  title: 'Aiburobhat Thali Restaurant in Kolkata',
+  description: `Aiburobhat thali at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, near Belgachia Metro. ${price} per person plus GST, served in bell metal with flowers. Book at least one day ahead.`,
   path: '/aiburobhat/',
 });
 export const metadata: Metadata = { ...base, openGraph: { ...base.openGraph, images: [{ url: image, alt: content.imageAlt }] } };
@@ -55,7 +55,7 @@ export default function AiburobhatPage() {
         height="64svh"
         eyebrow="আইবুড়ো ভাত"
         title="Aiburobhat at the Rajbari"
-        lead={`A Bengali feast before the wedding. ${price} per person, plus GST.`}
+        lead={`A Bengali feast before the wedding, at a heritage house in Belgachia, North Kolkata. ${price} per person, plus GST.`}
         primaryAction={{ label: 'Book by Telephone', href: site.phone.href }}
         secondaryAction={{ label: 'Message on WhatsApp', href: whatsapp }}
       />
@@ -97,6 +97,7 @@ export default function AiburobhatPage() {
               <TextLink href="/menu/">See the full menu</TextLink>
               <TextLink href="/bengali-thali/">The everyday Bengali thalis</TextLink>
               <TextLink href="/rooms/">See the dining rooms</TextLink>
+              <TextLink href="/visit/">Getting here, near Belgachia Metro</TextLink>
             </div>
           </div>
         </Stack>
