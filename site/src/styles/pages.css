@@ -409,3 +409,6 @@
   .pg-home-aib .bk-hero__content > .bk-hero__actions { align-self: center; width: min(560px, calc(100% - 2 * var(--aib-pad))); margin-left: auto; margin-right: auto; }
   .pg-home-aib .bk-hero__actions .bk-btn { font-size: 12px; }
 }
+
+/* Aiburobhat facts: four in a row from tablet width (price, serves, served, booking). */
+@media (min-width: 768px) { .pg-aib__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

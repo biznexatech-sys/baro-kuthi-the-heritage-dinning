@@ -12,6 +12,8 @@ ErrorDocument 404 /404.html
   # One address only: barokuthirajbaritheheritagedining.com → www. (canonical tags point at www; one 301 hop, HTTPS included)
   RewriteCond %{HTTP_HOST} ^barokuthirajbaritheheritagedining\.com$ [NC]
   RewriteRule ^ https://www.barokuthirajbaritheheritagedining.com%{REQUEST_URI} [L,R=301]
+  # Other spellings of the Aiburobhat page
+  RewriteRule ^(aiburovat|aiburo-bhat|aiburobhaat)/?$ /aiburobhat/ [L,R=301,NC]
   # Force HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
