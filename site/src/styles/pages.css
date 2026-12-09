@@ -382,3 +382,30 @@
 @media (max-width: 767.98px) {
   .bk-hero--video.bk-hero--slider .bk-hero__shade { background: linear-gradient(to top, color-mix(in srgb, var(--terracotta-deep) 88%, transparent) 0%, color-mix(in srgb, var(--terracotta-deep) 62%, transparent) 50%, color-mix(in srgb, var(--terracotta-deep) 55%, transparent) 100%); }
 }
+/* Home: on phones and tablets the Aiburobhat banner stacks: the text on a solid terracotta band (easy to read), the video as a
+   wide strip inside the copper frame, then the two buttons. The text block "opens up" (display: contents) so the
+   video can sit between the lead and the buttons. Same on portrait tablets; from 1024px the text sits over the video. */
+@media (max-width: 1023.98px) {
+  .pg-home-aib.bk-hero { --aib-pad: calc(var(--hero-inset) + var(--space-5)); min-height: 0 !important; flex-direction: column; align-items: stretch; background: var(--terracotta-deep); }
+  .pg-home-aib .bk-hero__content { display: contents; text-shadow: none; }
+  .pg-home-aib .bk-hero__content > * { position: relative; z-index: 1; order: 1; margin-left: var(--aib-pad); margin-right: var(--aib-pad); text-shadow: none; }
+  .pg-home-aib .bk-hero__content > .bk-eyebrow { margin-top: calc(var(--hero-inset) + var(--space-6)); align-self: flex-start; }
+  .pg-home-aib .bk-hero__title { margin-top: var(--space-3); font-size: clamp(28px, 8.5vw, 36px); }
+  .pg-home-aib .bk-hero__lead { margin-top: var(--space-3); margin-bottom: var(--space-5); font-size: var(--fs-body); }
+  .pg-home-aib .bk-hero__media { order: 2; position: relative; inset: auto; z-index: 0; aspect-ratio: 1920 / 804; margin: 0 calc(var(--hero-inset) + 10px); overflow: hidden; }
+  .pg-home-aib .bk-hero__content > .bk-hero__actions { order: 3; flex-direction: row; flex-wrap: nowrap; gap: var(--space-3); margin-top: var(--space-5); margin-bottom: calc(var(--hero-inset) + var(--space-5)); }
+  .pg-home-aib .bk-hero__actions .bk-btn { flex: 1 1 0; width: auto; min-width: 0; padding-inline: var(--space-3); font-size: 11px; letter-spacing: 0.12em; }
+  .pg-home-aib .bk-btn--on-dark { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .pg-home-aib .bk-hero__shade, .pg-home-aib .bk-hero__corner--bl, .pg-home-aib .bk-hero__corner--br { display: none; }
+}
+/* Tablets (480–1023px): the stacked banner's text is centred, so it does not leave the right half empty. */
+@media (min-width: 480px) and (max-width: 1023.98px) {
+  .pg-home-aib .bk-hero__content > * { text-align: center; }
+  .pg-home-aib .bk-hero__content > .bk-eyebrow { align-self: center; }
+  .pg-home-aib .bk-hero__title { max-width: none; font-size: clamp(34px, 7vw, 44px); }
+  .pg-home-aib .bk-hero__lead { max-width: 40ch; align-self: center; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .pg-home-aib .bk-hero__content > .bk-hero__actions { align-self: center; width: min(560px, calc(100% - 2 * var(--aib-pad))); margin-left: auto; margin-right: auto; }
+  .pg-home-aib .bk-hero__actions .bk-btn { font-size: 12px; }
+}
