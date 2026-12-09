@@ -10,7 +10,8 @@ import { AlponaCorner } from '@/components/ui/Alpona';
 export type HeroSlide = { src: string; alt: string };
 /** A short silent loop behind the hero text; the poster is shown until it plays (and instead of it under reduced motion). */
 export type VideoSource = { src: string; type: string };
-export type HeroVideo = { sources: VideoSource[]; poster: string };
+/** `lazy`: for a banner further down a page — nothing downloads until it scrolls into view, then it plays. */
+export type HeroVideo = { sources: VideoSource[]; poster: string; lazy?: boolean };
 
 /** Time each slide holds before the crossfade (ms). */
 const SLIDE_MS = 7000;
@@ -26,6 +27,8 @@ export type HeroProps = {
   imageAlt?: string;
   eyebrow?: string;
   title: string;
+  /** h1 for a page's own hero (default); h2 when the hero is used as a banner inside another page. */
+  headingLevel?: 'h1' | 'h2';
   lead?: string;
   primaryAction?: Action | null;
   secondaryAction?: Action | null;
@@ -38,7 +41,7 @@ export type HeroProps = {
 };
 
 /** §9.5 "The Gate" — full-bleed dusk photograph, terracotta-deep gradient, double copper frame inset 24px. */
-export function Hero({ image, slides, video, alpona = false, imageAlt = 'The Baro Kuthi façade at dusk, lamps lit', eyebrow, title, lead, primaryAction, secondaryAction, chandelier, height, className, style }: HeroProps) {
+export function Hero({ image, slides, video, alpona = false, imageAlt = 'The Baro Kuthi façade at dusk, lamps lit', eyebrow, title, headingLevel = 'h1', lead, primaryAction, secondaryAction, chandelier, height, className, style }: HeroProps) {
   const chRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   // Keep the hero loop running: browsers pause muted autoplay video on their own (off screen, tab hidden, a stall
@@ -51,7 +54,7 @@ export function Hero({ image, slides, video, alpona = false, imageAlt = 'The Bar
       return undefined;
     }
     el.muted = true;
-    let inView = true;
+    let inView = !video?.lazy;
     let retry = 0;
     const play = () => {
       if (inView && !document.hidden && el.paused) el.play().catch(() => {});
@@ -132,7 +135,7 @@ export function Hero({ image, slides, video, alpona = false, imageAlt = 'The Bar
     >
       <div className="bk-hero__media">
         {video ? (
-          <video ref={videoRef} className="bk-hero__img" poster={video.poster} autoPlay muted loop playsInline preload="auto" aria-hidden="true">
+          <video ref={videoRef} className="bk-hero__img" poster={video.poster} autoPlay={!video.lazy} muted loop playsInline preload={video.lazy ? 'none' : 'auto'} aria-hidden="true">
             {video.sources.map((s) => (
               <source key={s.src} src={s.src} type={s.type} />
             ))}
@@ -171,7 +174,7 @@ export function Hero({ image, slides, video, alpona = false, imageAlt = 'The Bar
       )}
       <div className="bk-hero__content">
         {eyebrow && <Eyebrow tone="dark">{eyebrow}</Eyebrow>}
-        <h1 className="bk-hero__title">{title}</h1>
+        {headingLevel === 'h2' ? <h2 className="bk-hero__title">{title}</h2> : <h1 className="bk-hero__title">{title}</h1>}
         {lead && <p className="bk-hero__lead">{lead}</p>}
         {(primaryAction || secondaryAction) && (
           <div className="bk-hero__actions">

@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import { courses, menuBookPage, menuItems, occasions, reviews, rooms, signatureDishes, site, story } from '@/lib/content';
+import { courses, menu, menuBookPage, menuItems, occasions, reviews, rooms, signatureDishes, site, story } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
+import { aiburobhatTeaser } from '@/lib/video';
+import aiburobhat from '@/content/aiburobhat.json';
 import { Hero } from '@/components/sections/Hero';
 import { InfoStrip } from '@/components/sections/InfoStrip';
 import { StoryBlock } from '@/components/sections/StoryBlock';
@@ -16,7 +18,12 @@ import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({ path: '/' });
 
-/** §10 Home — Gate → Courtyard (I) → Two Tables (II) → Signature Dishes (III) → Occasions (IV) → Guest Book (V) → Reserve (VI). */
+// The Aiburobhat banner's price comes from the printed menu, like the Aiburobhat page itself.
+const aibThali = menuItems.find((m) => m.item.bn === aiburobhat.menuItemBn)?.item;
+if (!aibThali?.price) throw new Error('No Aiburobhat thali with a price in content/menu.json');
+const aibPrice = `${menu.currency}${aibThali.price.toLocaleString('en-IN')}`;
+
+/** §10 Home — Gate → Courtyard (I) → Two Tables (II) → Aiburobhat film banner → Signature Dishes (III) → Occasions (IV) → Guest Book (V) → Reserve (VI). */
 export default function HomePage() {
   return (
     <>
@@ -67,6 +74,19 @@ export default function HomePage() {
             <MenuBook pages={[menuBookPage('zamindari', 'Signature'), menuBookPage('thali', 'Thali')]} currency="₹" limit={4} footer={<div className="pg-inline-links"><TextLink href="/menu/">View the full menu</TextLink><TextLink href="/bengali-thali/">All seven thalis</TextLink></div>} />
           </Stack>
         </PageSection>
+
+        <Hero
+          className="pg-home-aib"
+          video={{ ...aiburobhatTeaser(), lazy: true }}
+          alpona
+          height="78svh"
+          headingLevel="h2"
+          eyebrow="আইবুড়ো ভাত · Before the Wedding"
+          title="The Royal Aiburobhat"
+          lead={`A Bengali feast for the bride or groom, served in bell metal with flowers. ${aibPrice} per person, plus GST. Book a day ahead.`}
+          primaryAction={{ label: 'See the Aiburobhat', href: '/aiburobhat/' }}
+          secondaryAction={{ label: 'Watch the Film', href: '/aiburobhat/#film' }}
+        />
 
         <PageSection
           decor={

@@ -3,6 +3,7 @@ import content from '@/content/aiburobhat.json';
 import { menu, menuItems, site } from '@/lib/content';
 import { faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
+import { aiburobhatTeaser, videoSources } from '@/lib/video';
 import { Hero } from '@/components/sections/Hero';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -28,14 +29,8 @@ const faqs = content.faqs.map((f) => ({
 }));
 const whatsapp = `${site.whatsapp.split('?')[0]}?text=${encodeURIComponent('I would like to book the Aiburobhat thali')}`;
 const image = v(content.image)!;
-// Each video in three encodings, best first: AV1 (Chrome, Edge, Firefox, newer iPhones), HEVC (Safari), H.264 (anything else).
-const sources = (name: string) => [
-  { src: v(`/videos/${name}-av1.mp4`)!, type: 'video/mp4; codecs="av01.0.08M.10"' },
-  { src: v(`/videos/${name}-hevc.mp4`)!, type: 'video/mp4; codecs="hvc1.1.6.L120.90"' },
-  { src: v(`/videos/${name}-h264.mp4`)!, type: 'video/mp4; codecs="avc1.64002A"' },
-];
-const video = { sources: sources('aiburobhat-film'), poster: v('/images/aiburobhat-video-poster.webp')! };
-const teaser = { sources: sources('aiburobhat-teaser'), poster: v('/images/aiburobhat-hero-poster.webp')! };
+const video = { sources: videoSources('aiburobhat-film'), poster: v('/images/aiburobhat-video-poster.webp')! };
+const teaser = aiburobhatTeaser();
 
 const base = pageMetadata({
   title: 'Aiburobhat Thali Restaurant in Kolkata',
