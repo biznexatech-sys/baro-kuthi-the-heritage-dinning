@@ -322,6 +322,29 @@
 
 /* Aiburobhat */
 .pg-aib__photo { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; outline: 1px solid var(--copper); outline-offset: 8px; }
+.pg-film { position: relative; width: 100%; max-width: 1280px; margin: 0 auto; }
+.pg-film__video { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 804; background: #000; box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.6); }
+.pg-film__sound { position: absolute; left: 50%; bottom: clamp(12px, 3vw, 28px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border: 1px solid var(--copper); background: color-mix(in srgb, var(--terracotta-deep) 82%, transparent); color: var(--parchment); font: 500 13px/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px); transition: background 0.2s; }
+.pg-film__sound:hover, .pg-film__sound:focus-visible { background: var(--terracotta-deep); }
+@media (max-width: 767.98px) {
+  .pg-film { width: 100vw; margin-left: calc(50% - 50vw); }
+  .pg-film__video { box-shadow: none; }
+  .pg-film { display: flex; flex-direction: column; align-items: center; }
+  /* The film is only ~160px tall on a phone: the button sits below it instead of over it. */
+  .pg-film__sound { position: static; transform: none; margin-top: var(--space-5); padding: 12px 20px; font-size: 12px; white-space: nowrap; }
+}
+.pg-aib__intro { max-width: 760px; margin: 0 auto; text-align: center; font: 400 var(--fs-body)/1.8 var(--font-bengali); color: var(--ink); text-wrap: pretty; }
+.pg-aib__intro p { margin: 0 0 var(--space-4); }
+.pg-aib__intro-en { margin-top: var(--space-6) !important; font: italic 400 var(--fs-lead)/var(--lh-lead) var(--font-serif); color: var(--ink-soft, var(--ink)); }
+.pg-aib__intro p:first-child { font-size: var(--fs-lead); line-height: 1.6; color: var(--terracotta); }
+.pg-aib__booking { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); max-width: 760px; margin: 0 auto; text-align: center; color: var(--parchment); }
+.pg-aib__booking p { margin: 0; }
+.pg-aib__closing { font: 400 var(--fs-lead)/1.6 var(--font-bengali); text-wrap: balance; }
+.pg-aib__cta { font: 400 var(--fs-body)/1.7 var(--font-bengali); opacity: 0.9; text-wrap: balance; }
+.pg-aib__booking-label { margin-top: var(--space-4) !important; font: 500 13px/1 var(--font-display); letter-spacing: 0.18em; text-transform: uppercase; color: var(--copper-light, var(--copper)); }
+.pg-aib__booking-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+.pg-aib__address { font: italic 400 var(--fs-body)/1.6 var(--font-serif); opacity: 0.85; text-wrap: balance; }
+@media (max-width: 767.98px) { .pg-aib__booking-actions { flex-direction: column; align-self: stretch; } .pg-aib__booking-actions .bk-btn { width: 100%; } }
 .pg-aib__facts { max-width: 1080px; margin: 0 auto; }
 .pg-aib__courses { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0; list-style: none; border-bottom: var(--hairline); }
 .pg-aib__courses li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px var(--space-6); padding: var(--space-4) 0; border-top: var(--hairline); font: 400 var(--fs-body)/1.5 var(--font-serif); color: var(--ink); }
@@ -355,3 +378,7 @@
 @media (max-width: 899.98px) { .pg-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(160px, 34vw, 260px); } }
 @media (max-width: 539.98px) { .pg-gallery { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .pg-gallery__item--tall { grid-row: auto; } .pg-gallery__link { aspect-ratio: 4 / 3; } .pg-gallery__item--tall .pg-gallery__link { aspect-ratio: 4 / 5; } }
 @media (prefers-reduced-motion: reduce) { .pg-gallery__link img { transition: none; } }
+/* Hero video: moving footage behind the title needs an even veil on phones, not only the bottom gradient. */
+@media (max-width: 767.98px) {
+  .bk-hero--video.bk-hero--slider .bk-hero__shade { background: linear-gradient(to top, color-mix(in srgb, var(--terracotta-deep) 88%, transparent) 0%, color-mix(in srgb, var(--terracotta-deep) 62%, transparent) 50%, color-mix(in srgb, var(--terracotta-deep) 55%, transparent) 100%); }
+}

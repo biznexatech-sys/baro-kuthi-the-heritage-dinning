@@ -1,5 +1,16 @@
 {
   "menuItemBn": "রাজবাড়ির আইবুড়ো ভাত",
+  "intro": {
+    "bn": [
+      "আপনার প্রিয়জনের জীবনের বিশেষ দিনটিকে করে তুলুন আরও আনন্দময়, আরও স্মরণীয়!",
+      "BARO KUTHI RAJ BARI — The Heritage Dining নিয়ে এসেছে এক অসাধারণ Royal Aiburobhat Experience! বাঙালির চিরাচরিত ঐতিহ্য, বনেদিয়ানা আর রাজকীয় আতিথেয়তার ছোঁয়ায় উদযাপন করুন আপনার প্রিয়জনের আইবুড়োভাতের বিশেষ মুহূর্ত।"
+    ],
+    "en": "Celebrate the beautiful Bengali tradition of Aiburobhat with an exquisite traditional feast, served in elegant bell-metal plates and bowls, accompanied by floral decorations and a personalised greeting card."
+  },
+  "closing": {
+    "bn": "ঐতিহ্যের স্বাদ, রাজকীয় পরিবেশ আর প্রিয়জনদের সঙ্গে কাটানো কিছু সুন্দর মুহূর্ত—সব মিলিয়ে আপনার Aiburobhat Celebration হয়ে উঠুক এক Royal Affair!",
+    "cta": "এই বিশেষ আয়োজনের অংশ হতে আজই আপনার প্রিয়জনের জন্য বুক করুন রাজকীয় আইবুড়োভাতের আসর।"
+  },
   "image": "/images/aiburobhat-thali.webp",
   "imageAlt": "Aiburobhat thali with luchi, white rice, basanti pulao, fish, prawn, mutton, sweets and flowers, served in brass",
   "courses": [
