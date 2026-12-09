@@ -28,6 +28,6 @@
     { "q": "What is the price of a Bengali thali here?", "a": "The Rajbari Thali costs from {min} for the Vegetarian Thali to {max} for the Ilish Thali. GST is charged extra." },
     { "q": "Is there a vegetarian Bengali thali?", "a": "Yes. The Vegetarian Thali is {veg}: luchi, chholar dal, rice, sona moong dal, begun bhaja, shukto, aloo posto, dhokar dalna, chutney, papad, mishti doi and a sweet." },
     { "q": "Is the fish always available?", "a": "Fish is served subject to availability, so please telephone ahead if you want a particular thali." },
-    { "q": "Where can I eat a Bengali thali in North Kolkata?", "a": "At BARO KUTHI RAJ BARI — The Heritage Dining, {address}. {hours}. No booking is needed; tables are first come, first served." }
+    { "q": "Where can I eat a Bengali thali in North Kolkata?", "a": "At BARO KUTHI RAJ BARI — The Heritage Dining, {address}, near Belgachia Metro station. It is easy to reach from Shyambazar, Sovabazar, Paikpara and Dum Dum, and parking is available. {hours}. No booking is needed; tables are first come, first served." }
   ]
 }
