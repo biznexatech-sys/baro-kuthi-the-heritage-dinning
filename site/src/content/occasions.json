@@ -124,5 +124,31 @@
       "title": "Arrive and be received",
       "text": "The house is prepared, and your guests are received at the gate."
     }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I celebrate a birthday dinner at a heritage restaurant in Kolkata?",
+      "a": "At BARO KUTHI RAJ BARI — The Heritage Dining, a heritage Bengali restaurant in Belgachia, North Kolkata, near Belgachia Metro. Birthdays are hosted in the courtyard or the Jalsaghar for up to 60 guests, and the Janmodin birthday thali ({price} per person plus GST) is served in bell metal with flowers and a card bearing the guest’s name."
+    },
+    {
+      "q": "What is the Janmodin birthday thali?",
+      "a": "A Bengali birthday feast for one: gondhoraj sherbet, luchi with cholar dal, basanti pulao, katla kalia, kosha mangsho and a birthday payesh of gobindobhog rice, served in bell-metal plates and bowls. It costs {price} per person plus GST, cannot be shared, and must be booked at least one day in advance."
+    },
+    {
+      "q": "Can you host an anniversary dinner or an annaprashan?",
+      "a": "Yes. Anniversaries, annaprashan and other family celebrations are hosted in the courtyard or the Jalsaghar for up to 60 guests. A quieter anniversary dinner for up to 10 can be arranged in the Zamindar’s Study."
+    },
+    {
+      "q": "How many guests can the house seat for an occasion?",
+      "a": "Up to 10 guests for a private evening in the Zamindar’s Study, and up to 60 guests for a family celebration in the courtyard or the Jalsaghar."
+    },
+    {
+      "q": "Do I need to book an occasion in advance?",
+      "a": "Yes. Celebrations, private evenings and corporate lunches are arranged in advance by telephone on {phone} or by WhatsApp; the Janmodin thali needs at least one day’s notice. Everyday lunch and dinner tables need no booking. {hours}."
+    },
+    {
+      "q": "Is there a place for a family lunch in North Kolkata?",
+      "a": "Yes. The house serves lunch every day in Belgachia, near Belgachia Metro, a short drive from Shyambazar, Hatibagan, Sovabazar, Paikpara and Dum Dum. Parking is available at the house. Bengali thalis and the full Bengali menu are served at lunch and dinner."
+    }
   ]
 }
