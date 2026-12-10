@@ -33,8 +33,8 @@ const video = { sources: videoSources('aiburobhat-film'), poster: v('/images/aib
 const teaser = aiburobhatTeaser();
 
 const base = pageMetadata({
-  title: 'Aiburobhat Thali Restaurant in Kolkata',
-  description: `Aiburobhat thali at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, near Belgachia Metro. ${price} per person plus GST, served in bell metal with flowers. Book at least one day ahead.`,
+  title: 'Aiburobhat (Aiburovat) Thali Restaurant in Kolkata',
+  description: `Aiburobhat (aiburovat) thali for lunch or dinner at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, near Belgachia Metro. ${price} per person plus GST. Book a day ahead.`,
   path: '/aiburobhat/',
 });
 export const metadata: Metadata = { ...base, openGraph: { ...base.openGraph, images: [{ url: image, alt: content.imageAlt }] } };
@@ -43,7 +43,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'MenuItem',
   name: 'Aiburobhat Thali',
-  alternateName: content.menuItemBn,
+  alternateName: [content.menuItemBn, 'Aiburovat Thali', 'Aiburo Bhat Thali', 'আইবুড়ো ভাত'],
   description: content.courses.join('; '),
   image: new URL(content.image, site.url).toString(),
   offers: { '@type': 'Offer', price: String(thali.price), priceCurrency: 'INR' },
@@ -53,7 +53,7 @@ const videoJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
   name: 'A Royal Aiburobhat at BARO KUTHI RAJ BARI — The Heritage Dining',
-  description: `A family celebrates a bride’s Aiburobhat at the Rajbari in Belgachia, North Kolkata: the Aiburobhat thali served in bell metal with flowers. ${price} per person plus GST.`,
+  description: `A family celebrates a bride’s Aiburobhat (aiburovat) at the Rajbari in Belgachia, North Kolkata: the Aiburobhat thali served in bell metal with flowers. ${price} per person plus GST.`,
   thumbnailUrl: new URL('/images/aiburobhat-video-poster.webp', site.url).toString(),
   contentUrl: new URL('/videos/aiburobhat-film-h264.mp4', site.url).toString(),
   uploadDate: '2026-12-09',
@@ -98,6 +98,10 @@ export default function AiburobhatPage() {
               <dd>One person, not shareable</dd>
             </div>
             <div className="pg-room__fact">
+              <dt>Served</dt>
+              <dd>Lunch and dinner</dd>
+            </div>
+            <div className="pg-room__fact">
               <dt>Booking</dt>
               <dd>At least one day in advance</dd>
             </div>
@@ -114,7 +118,7 @@ export default function AiburobhatPage() {
 
       <PageSection id="courses">
         <Stack>
-          <SectionHeading align="center" numeral="III" eyebrow="Aiburobhat Special Thali" title="The Royal Menu" />
+          <SectionHeading align="center" numeral="III" eyebrow="Aiburobhat Special Thali" title="The Royal Menu" lead="আইবুড়ো ভাতের মেনু" />
           <ul className="pg-aib__courses">
             {content.courses.map((en, i) => (
               <li key={en}>
