@@ -1,5 +1,5 @@
 import { menu, menuItems, occasions, site } from '@/lib/content';
-import { pageMetadata } from '@/lib/seo';
+import { faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
 import { cx, romanNumerals } from '@/lib/utils';
 import { Hero } from '@/components/sections/Hero';
@@ -19,6 +19,10 @@ const details = occasions.details.map((o) => ({
   ...o,
   facts: o.facts?.map((f) => ({ ...f, value: f.value.replace('{price}', janmodinPrice) })),
 }));
+const faqs = occasions.faqs.map((f) => ({
+  q: f.q,
+  a: f.a.replace('{price}', janmodinPrice).replace('{phone}', site.phone.display).replace('{hours}', site.hoursLine),
+}));
 
 export const metadata = pageMetadata({
   title: 'Birthday, Anniversary and Private Dining in Kolkata',
@@ -29,10 +33,10 @@ export const metadata = pageMetadata({
 /**
  * §10 Occasions — photo hero → sticky section bar → one split section per occasion (arch-framed photograph, figures,
  * enquire buttons; same layout as the Rooms page) → how an occasion is arranged (three steps on the terracotta band)
- * → reservation.
+ * → questions (FAQPage schema) → reservation.
  */
 export default function OccasionsPage() {
-  const nav = [...details.map((o) => ({ id: o.slug, label: o.title })), { id: 'how-it-works', label: 'How It Works' }];
+  const nav = [...details.map((o) => ({ id: o.slug, label: o.title })), { id: 'how-it-works', label: 'How It Works' }, { id: 'questions', label: 'Questions' }];
   return (
     <div className="pg-page">
       <Hero
@@ -129,7 +133,25 @@ export default function OccasionsPage() {
         </Stack>
       </PageSection>
 
+      <PageSection id="questions">
+        <Stack>
+          <SectionHeading align="center" numeral={romanNumerals[details.length + 1]} eyebrow="Occasions" title="Questions Guests Ask" />
+          <div className="pg-faq-list">
+            {faqs.map((f, i) => (
+              <details key={f.q} className="pg-faq-item" open={i === 0}>
+                <summary className="pg-faq-item__q">
+                  <span>{f.q}</span>
+                  <span className="pg-faq-item__mark" aria-hidden="true" />
+                </summary>
+                <p className="pg-faq-item__a">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Stack>
+      </PageSection>
+
       <Reservation />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))} />
     </div>
   );
 }

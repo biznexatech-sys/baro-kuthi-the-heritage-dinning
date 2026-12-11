@@ -41,8 +41,8 @@ const photos = content.photos.map((p) => ({ ...p, url: v(p.src)! }));
 const hero = v('/images/slide1.webp')!;
 
 const base = pageMetadata({
-  title: 'Bengali Thali Restaurant in Kolkata: Veg, Fish, Chicken and Mutton',
-  description: `Bengali thalis at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, near Belgachia Metro: vegetarian, katla, pabda, chicken, mutton, ilish and prawn, from ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))} plus GST.`,
+  title: 'Bengali Thali Restaurant in North Kolkata: Veg, Fish, Chicken, Mutton',
+  description: `Bengali thalis at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, a short drive from Shyambazar and Hatibagan: vegetarian, katla, pabda, chicken, mutton, ilish and prawn, from ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))} plus GST.`,
   path: '/bengali-thali/',
 });
 export const metadata: Metadata = { ...base, openGraph: { ...base.openGraph, images: [{ url: photos[0].url, alt: photos[0].alt }] } };
@@ -127,7 +127,7 @@ export default function BengaliThaliPage() {
 
       <PageSection>
         <Stack>
-          <SectionHeading align="center" numeral="III" eyebrow="The Thali" title="Questions Guests Ask" />
+          <SectionHeading align="center" numeral="III" eyebrow="The Thali in North Kolkata" title="Questions Guests Ask" />
           <div className="pg-faq-list">
             {faqs.map((f, i) => (
               <details key={f.q} className="pg-faq-item" open={i === 0}>

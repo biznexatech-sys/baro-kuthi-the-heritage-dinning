@@ -101,7 +101,7 @@ export type Story = { homeExcerpt: string; chapters: Chapter[] };
 export type OccasionItem = { title: string; text: string; icon?: string; image?: string; imageAlt?: string };
 export type OccasionDetail = { title: string; slug: string; eyebrow: string; image?: string; imageAlt: string; text: string; facts?: LabelValue[] };
 export type Step = { numeral: string; title: string; text: string };
-export type Occasions = { band: OccasionItem[]; details: OccasionDetail[]; steps: Step[] };
+export type Occasions = { band: OccasionItem[]; details: OccasionDetail[]; steps: Step[]; faqs: Faq[] };
 
 /** `link` (optional): a page of the site that answers the question in full, shown under the answer on the Visit page. */
 export type Faq = { q: string; a: string; link?: Action };
