@@ -67,7 +67,8 @@ export function restaurantJsonLd() {
         opens: h.opens,
         closes: h.closes,
       })),
-    sameAs: [site.banquetHref, ...(site.social ?? []).map((l) => l.href)],
+    // The banquet venue is a separate business, so it is not listed here: sameAs means "the same entity".
+    sameAs: [site.mapHref, ...(site.social ?? []).map((l) => l.href)],
   };
 }
 
