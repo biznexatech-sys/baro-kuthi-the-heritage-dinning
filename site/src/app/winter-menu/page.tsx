@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { winterMenu, site } from '@/lib/content';
 import { jsonLdScript, menuJsonLd, pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
-import { videoSources } from '@/lib/video';
+import { videoSources, winterTeaser } from '@/lib/video';
 import { Hero } from '@/components/sections/Hero';
 import { MenuPages } from '@/components/sections/MenuPages';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -17,7 +17,7 @@ const from = `${winterMenu.currency}${Math.min(...prices)}`;
 const start = new Date(`${winterMenu.startsOn}T00:00:00+05:30`);
 const startLabel = start.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' });
 
-const teaser = { sources: videoSources('winter-teaser'), poster: v('/images/winter-hero-poster.webp')! };
+const teaser = winterTeaser();
 const film = { sources: videoSources('winter-film'), poster: v('/images/winter-video-poster.webp')! };
 
 const base = pageMetadata({
