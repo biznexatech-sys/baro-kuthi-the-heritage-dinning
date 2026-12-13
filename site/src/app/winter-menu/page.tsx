@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { winterMenu, site } from '@/lib/content';
-import { jsonLdScript, menuJsonLd, pageMetadata } from '@/lib/seo';
+import { faqJsonLd, jsonLdScript, menuJsonLd, pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
 import { videoSources, winterTeaser } from '@/lib/video';
 import { Hero } from '@/components/sections/Hero';
@@ -13,17 +13,31 @@ import { FilmPlayer } from '@/components/page/FilmPlayer';
 
 const start = new Date(`${winterMenu.startsOn}T00:00:00+05:30`);
 const startLabel = start.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' });
+const startLabelYear = start.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+
+const prices = winterMenu.categories.flatMap((c) => c.sections.flatMap((s) => s.items)).map((it) => it.price ?? 0).filter((n) => n > 0);
+const faqs = winterMenu.faqs.map((f) => ({
+  q: f.q,
+  a: f.a
+    .replace('{min}', `₹${Math.min(...prices)}`)
+    .replace('{max}', `₹${Math.max(...prices)}`)
+    .replace('{start}', startLabelYear)
+    .replace('{hours}', site.hoursLine.replaceAll(' · ', '; '))
+    .replace('{phone}', site.phone.display),
+}));
 
 const teaser = winterTeaser();
 const film = { sources: videoSources('winter-film'), poster: v('/images/winter-video-poster.webp')! };
 
 const base = pageMetadata({
-  title: 'Winter Special Menu: Bharta, Fritters, Winter Fish & Nalen Gur',
-  description: `The winter special menu at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, from ${startLabel}: duck egg bharta, pumpkin flower fritters, shol, tangra and parshe, crab kosha, nalen gur payes and patishapta, and winter mocktails.`,
+  title: 'Winter Special Menu in Kolkata: Nolen Gur, Bharta & Fish',
+  description: `Winter menu from ${startLabel} at Baro Kuthi Rajbari, Belgachia, North Kolkata: nolen gur payesh, patishapta, kumro phool bora, shol, parshe and crab kosha.`,
   path: '/winter-menu/',
 });
 export const metadata: Metadata = {
   ...base,
+  // Kept short on purpose: the layout's full name suffix would push the title past what Google shows.
+  title: { absolute: 'Winter Special Menu in Kolkata: Nolen Gur, Bharta & Fish | Baro Kuthi' },
   openGraph: { ...base.openGraph, images: [{ url: '/images/winter-video-poster.webp', alt: 'Pumpkin flower fritters on a banana leaf, from the Rajbari winter menu' }] },
 };
 
@@ -40,7 +54,7 @@ const videoJsonLd = {
 };
 
 /** Winter special menu — video hero → what it is and when → the printed winter menu (two pages) → the film → the verse
- *  from the menu's back page → reservation. Items and prices are exactly as printed (content/winter-menu.json). */
+ *  from the menu's back page → questions (FAQPage schema) → reservation. Items and prices are exactly as printed (content/winter-menu.json). */
 export default function WinterMenuPage() {
   return (
     <div className="pg-page">
@@ -49,7 +63,7 @@ export default function WinterMenuPage() {
         alpona
         height="64svh"
         eyebrow="রাজবাড়ির শীতকালীন ভোজ"
-        title="The Rajbari Winter Feast"
+        title="The Rajbari Winter Special Menu"
         lead={`A winter menu of bharta, flower fritters, winter fish and nalen gur sweets, served from ${startLabel} through the winter.`}
         primaryAction={{ label: 'See the Winter Menu', href: '#winter-menu' }}
         secondaryAction={{ label: 'Watch the Film', href: '#film' }}
@@ -68,7 +82,7 @@ export default function WinterMenuPage() {
           <dl className="pg-room__facts pg-aib__facts pg-winter__facts">
             <div className="pg-room__fact">
               <dt>Served</dt>
-              <dd>From {startLabel}, all winter</dd>
+              <dd>From {startLabelYear}, all winter</dd>
             </div>
             <div className="pg-room__fact">
               <dt>When</dt>
@@ -123,8 +137,26 @@ export default function WinterMenuPage() {
         </Stack>
       </PageSection>
 
+      <PageSection id="questions">
+        <Stack>
+          <SectionHeading align="center" numeral="IV" eyebrow="The Winter Menu" title="Questions Guests Ask" />
+          <div className="pg-faq-list">
+            {faqs.map((f, i) => (
+              <details key={f.q} className="pg-faq-item" open={i === 0}>
+                <summary className="pg-faq-item__q">
+                  <span>{f.q}</span>
+                  <span className="pg-faq-item__mark" aria-hidden="true" />
+                </summary>
+                <p className="pg-faq-item__a">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Stack>
+      </PageSection>
+
       <Reservation />
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(menuJsonLd(winterMenu.categories, 'Winter Special Menu', '/winter-menu/'))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(menuJsonLd(winterMenu.categories, 'Winter Special Menu', '/winter-menu/', winterMenu.startsOn))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(videoJsonLd)} />
     </div>
   );

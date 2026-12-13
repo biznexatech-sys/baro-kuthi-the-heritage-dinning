@@ -47,7 +47,7 @@ export function restaurantJsonLd() {
     servesCuisine: site.servesCuisine,
     priceRange: menuPriceRange(),
     acceptsReservations: true,
-    hasMenu: abs('/menu/'),
+    hasMenu: [abs('/menu/'), abs('/winter-menu/')],
     hasMap: site.mapHref,
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude },
     address: {
@@ -75,7 +75,7 @@ export function restaurantJsonLd() {
 const priceOf = (p?: number | string) => (p == null ? undefined : String(p).replace(/[^\d.]/g, ''));
 
 /** DESIGN.md §16 — `Menu` JSON-LD, built from content/menu.json (prices never live in code). */
-export function menuJsonLd(categories: MenuCategory[] = menu.categories, name = 'The Menu', path = '/menu/') {
+export function menuJsonLd(categories: MenuCategory[] = menu.categories, name = 'The Menu', path = '/menu/', validFrom?: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Menu',
@@ -89,9 +89,9 @@ export function menuJsonLd(categories: MenuCategory[] = menu.categories, name = 
       hasMenuItem: c.sections.flatMap((s) => s.items).map((it) => ({
         '@type': 'MenuItem',
         name: it.en || it.bn,
-        alternateName: it.bn,
+        alternateName: it.aka?.length ? [it.bn, ...it.aka] : it.bn,
         ...(it.note || it.desc ? { description: it.note || it.desc } : {}),
-        ...(it.price != null ? { offers: { '@type': 'Offer', price: priceOf(it.price), priceCurrency: 'INR' } } : {}),
+        ...(it.price != null ? { offers: { '@type': 'Offer', price: priceOf(it.price), priceCurrency: 'INR', ...(validFrom ? { validFrom } : {}) } } : {}),
       })),
     })),
   };

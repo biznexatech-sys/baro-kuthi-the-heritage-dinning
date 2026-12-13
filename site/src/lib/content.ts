@@ -45,8 +45,9 @@ export type Site = {
 
 /** One line of the printed menu: Bengali name, portion (as printed, e.g. "২ পিস"), English name, price.
  *  Thalis add a Bengali `note`; the special thalis add a `priceLabel` (as printed) and their `courses`. */
-export type MenuItem = { bn: string; qty?: string; en?: string; price?: number; priceLabel?: string; note?: string; courses?: string[]; sub?: string; desc?: string };
-/** `sub`: a second Bengali line printed in brackets under the name ("মুলো দিয়ে"); `desc`: an English line of ingredients. */
+export type MenuItem = { bn: string; qty?: string; en?: string; price?: number; priceLabel?: string; note?: string; courses?: string[]; sub?: string; desc?: string; aka?: string[] };
+/** `sub`: a second Bengali line printed in brackets under the name ("মুলো দিয়ে"); `desc`: an English line of ingredients;
+ *  `aka`: other spellings people search the dish by ("Kumro Phool Bora") — schema only, not shown. */
 export type MenuSection = { bn?: string; en?: string; columns?: number; items: MenuItem[] };
 export type MenuCategory = {
   id: string;
@@ -111,7 +112,7 @@ export type Faq = { q: string; a: string; link?: Action };
 export const site: Site = siteJson;
 export const menu: Menu = menuJson;
 /** The winter special menu (from 15 December, alongside the full menu), with the verse printed on its back page. */
-export const winterMenu: Menu & { startsOn: string; verse: { lines: string[]; by: string } } = winterMenuJson;
+export const winterMenu: Menu & { startsOn: string; verse: { lines: string[]; by: string }; faqs: Faq[] } = winterMenuJson;
 export const housePages: HousePage[] = houseJson.pages;
 export const courses: Course[] = coursesJson;
 export const rooms: Room[] = roomsJson.map((r: Room) => ({ ...r, image: v(r.image) }));
