@@ -123,6 +123,9 @@ export function Footer({
             <TextLink tone="dark" href="/aiburobhat/">
               Aiburobhat Thali
             </TextLink>
+            <TextLink tone="dark" href="/winter-menu/">
+              Winter Menu
+            </TextLink>
             <TextLink tone="dark" href="/gallery/">
               Photos
             </TextLink>

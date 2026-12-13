@@ -8,6 +8,8 @@ export type MenuPagesProps = {
   gstNote?: string;
   /** URL for a category's sketch (lets the page pass cache-busted URLs). */
   illustrationSrc?: (name: string) => string | undefined;
+  /** Accessible name of the slider. */
+  label?: string;
 };
 
 /** Small swirl for the frame corners, after the printed menu's corner flourishes. */
@@ -60,7 +62,13 @@ function Item({ item, currency }: { item: MenuItem; currency: string }) {
           {item.qty && <span className="bk-mp__qty"> ({item.qty})</span>}
           {isThali && item.en && <span className="bk-mp__en-inline"> ({item.en})</span>}
         </span>
+        {item.sub && (
+          <span className="bk-mp__sub" lang="bn">
+            ({item.sub})
+          </span>
+        )}
         {!isThali && item.en && <span className="bk-mp__en">{item.en}</span>}
+        {item.desc && <span className="bk-mp__desc">{item.desc}</span>}
         {isThali && (
           <span className="bk-mp__note" lang="bn">
             {item.note}
@@ -82,9 +90,9 @@ function Item({ item, currency }: { item: MenuItem; currency: string }) {
  * "বাংলা (ENGLISH)", items as Bengali + portion over the English name with the price at the right, the category's
  * sketch at the foot and the GST note. Text is exactly as in content/menu.json (transcribed from the printed menu).
  */
-export function MenuPages({ categories, currency = '₹', gstNote, illustrationSrc = (n) => `/images/menu/${n}.webp` }: MenuPagesProps) {
+export function MenuPages({ categories, currency = '₹', gstNote, illustrationSrc = (n) => `/images/menu/${n}.webp`, label }: MenuPagesProps) {
   return (
-    <MenuSlider tabs={categories.map((c) => ({ id: c.id, label: c.label }))}>
+    <MenuSlider tabs={categories.map((c) => ({ id: c.id, label: c.label }))} label={label}>
       {categories.map((c) => (
         <article key={c.id} id={c.id} className={cx('bk-mp__page', c.en && 'bk-mp__page--titled')} aria-labelledby={`${c.id}-title`}>
           <div className="bk-mp__frame">

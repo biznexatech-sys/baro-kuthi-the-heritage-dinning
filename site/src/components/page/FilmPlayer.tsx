@@ -4,14 +4,14 @@ import { prefersReducedMotion } from '@/lib/hooks';
 import type { VideoSource } from '@/components/sections/Hero';
 
 /** Sources best first (AV1, HEVC, H.264): the browser plays the first one it supports. */
-type Props = { sources: VideoSource[]; poster: string; title: string };
+type Props = { sources: VideoSource[]; poster: string; title: string; width?: number; height?: number };
 
 /**
  * A wide film that plays on its own, silent, while at least half of it is on screen, and pauses when scrolled away
  * (browsers allow autoplay only when muted). "Watch with sound" starts it again from the beginning with sound and
  * native controls. Under reduced motion it waits for that button.
  */
-export function FilmPlayer({ sources, poster, title }: Props) {
+export function FilmPlayer({ sources, poster, title, width = 1920, height = 804 }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [sound, setSound] = useState(false);
   const soundRef = useRef(false);
@@ -44,7 +44,7 @@ export function FilmPlayer({ sources, poster, title }: Props) {
 
   return (
     <figure className="pg-film">
-      <video ref={ref} className="pg-film__video" poster={poster} muted={!sound} loop={!sound} playsInline preload="metadata" controls={sound} width={1920} height={804} aria-label={title}>
+      <video ref={ref} className="pg-film__video" poster={poster} muted={!sound} loop={!sound} playsInline preload="metadata" controls={sound} width={width} height={height} style={{ aspectRatio: `${width} / ${height}` }} aria-label={title}>
         {sources.map((s) => (
           <source key={s.src} src={s.src} type={s.type} />
         ))}

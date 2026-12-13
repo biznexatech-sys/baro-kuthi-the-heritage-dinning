@@ -412,3 +412,10 @@
 
 /* Aiburobhat facts: four in a row from tablet width (price, serves, served, booking). */
 @media (min-width: 768px) { .pg-aib__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Winter menu: the fish from the printed cover, and the verse from its back page. */
+.pg-winter__fish { display: block; width: min(320px, 70%); height: auto; margin: 0 auto; opacity: .9; }
+.pg-winter__verse { margin: 0 auto; padding: clamp(28px, 4vw, 44px) clamp(24px, 5vw, 64px); max-width: 520px; text-align: center; border: 1px solid var(--copper); outline: 1px solid color-mix(in srgb, var(--copper) 45%, transparent); outline-offset: 6px; }
+.pg-winter__verse blockquote { margin: 0; font: 400 clamp(19px, 1.5vw, 23px)/1.75 var(--font-bengali); color: var(--terracotta-deep); }
+.pg-winter__verse p { margin: 0; }
+.pg-winter__verse figcaption { margin-top: var(--space-5); font: 400 clamp(17px, 1.2vw, 19px)/1.4 var(--font-bengali); color: var(--terracotta); }
