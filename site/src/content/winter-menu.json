@@ -1,5 +1,5 @@
 {
-  "source": "Transcribed from 'shiter menu.pdf' (Winter Special Menu, 4 pages). Items, portions and prices exactly as printed.",
+  "source": "Transcribed from 'shiter menu.pdf' (Winter Special Menu, 4 pages). Items, portions and prices exactly as printed. On the website the sweets sit with the mocktails so the two pages are even; nothing else is changed.",
   "startsOn": "2026-12-15",
   "currency": "₹",
   "gstNote": "*GST will be applicable",
@@ -16,7 +16,7 @@
   "categories": [
     {
       "id": "winter-feast",
-      "label": "Winter Feast",
+      "label": "Bharta, Fries & Fish",
       "bn": "রাজবাড়ির শীতকালীন ভোজ",
       "en": "Winter Special Menu",
       "illustration": "winter-feast",
@@ -133,7 +133,19 @@
               "price": 499
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "winter-sweets-mocktails",
+      "label": "Sweets & Mocktails",
+      "bn": "রাজবাড়ির শীতকালীন ভোজ",
+      "en": "Sweets & Winter Mocktails",
+      "illustration": "winter-mocktails",
+      "footnotes": [
+        "প্রতিটি পেয়ালায় মিশে থাক রাজকীয় ঐতিহ্যের স্বাদ"
+      ],
+      "sections": [
         {
           "bn": "শীতের মিষ্টিমুখ",
           "items": [
@@ -161,20 +173,9 @@
               "en": "Nalen Gurer Sondesh (2 pcs)",
               "price": 120
             }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "winter-mocktails",
-      "label": "Winter Mocktails",
-      "bn": "রাজবাড়ির শীতকালীন পানীয়",
-      "en": "Rajbari Special Winter Mocktails",
-      "illustration": "winter-mocktails",
-      "footnotes": [
-        "প্রতিটি পেয়ালায় মিশে থাক রাজকীয় ঐতিহ্যের স্বাদ"
-      ],
-      "sections": [
+          ],
+          "en": "Sweets"
+        },
         {
           "items": [
             {
@@ -213,7 +214,9 @@
               "desc": "Lychee Juice, Rose Syrup, Lemon Juice, Soda",
               "price": 199
             }
-          ]
+          ],
+          "bn": "রাজবাড়ির শীতকালীন পানীয়",
+          "en": "Winter Mocktails"
         }
       ]
     }

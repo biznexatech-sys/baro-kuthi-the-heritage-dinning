@@ -116,3 +116,13 @@
 .bk-mp__items--2col{grid-template-columns:minmax(0,1fr)}
 .bk-mp__corner{width:34px}
 }
+
+/* All pages in view at once (e.g. the two winter pages on desktop): one height for both, the sketch and GST note at the
+   foot of each page as on the printed menu, and no arrows. */
+.bk-ms--all .bk-ms__track{align-items:stretch}
+.bk-ms--all .bk-ms__track > .bk-mp__page{display:flex;flex-direction:column}
+.bk-ms--all .bk-mp__frame{flex:1;display:flex;flex-direction:column}
+/* Flex items keep their margins apart: let the section titles' own margin give the gap, as it does in block flow. */
+.bk-ms--all .bk-mp__section + .bk-mp__section{margin-top:0}
+.bk-ms--all .bk-mp__sketch{margin-top:auto;padding-top:clamp(20px,2vw,32px)}
+.bk-ms--all .bk-ms__arrow{visibility:hidden}

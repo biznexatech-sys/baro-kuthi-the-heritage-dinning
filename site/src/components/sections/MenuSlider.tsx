@@ -30,12 +30,17 @@ export function MenuSlider({ tabs, children, label = 'The menu' }: { tabs: MenuS
   const fit = useCallback((i: number, pv: number) => {
     const el = track.current;
     if (!el) return;
+    // Every page in view: the pages stand side by side at one height (CSS), so the track needs no set height.
+    if (count <= pv) {
+      el.style.height = '';
+      return;
+    }
     const inView = pages().slice(i, i + pv);
     if (!inView.length) return;
     const cs = getComputedStyle(el);
     const h = Math.max(...inView.map((p) => p.offsetHeight)) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     el.style.height = `${Math.ceil(h)}px`;
-  }, []);
+  }, [count]);
 
   const goTo = useCallback(
     (i: number, smooth = true) => {
@@ -124,7 +129,7 @@ export function MenuSlider({ tabs, children, label = 'The menu' }: { tabs: MenuS
   const counter = perView > 1 && shown + 1 < count ? `${shown + 1}–${shown + 2}` : `${shown + 1}`;
 
   return (
-    <div ref={root} className="bk-ms" role="region" aria-roledescription="carousel" aria-label={label}>
+    <div ref={root} className={cx('bk-ms', count <= perView && 'bk-ms--all')} role="region" aria-roledescription="carousel" aria-label={label}>
       <div ref={tabList} className="bk-ms__tabs" role="tablist" aria-label="Menu categories">
         {tabs.map((t, i) => {
           const on = i >= shown && i < shown + perView;
