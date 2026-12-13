@@ -419,3 +419,4 @@
 .pg-winter__verse blockquote { margin: 0; font: 400 clamp(19px, 1.5vw, 23px)/1.75 var(--font-bengali); color: var(--terracotta-deep); }
 .pg-winter__verse p { margin: 0; }
 .pg-winter__verse figcaption { margin-top: var(--space-5); font: 400 clamp(17px, 1.2vw, 19px)/1.4 var(--font-bengali); color: var(--terracotta); }
+@media (min-width: 768px) { .pg-winter__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -11,9 +11,6 @@ import { PageSection, Stack } from '@/components/page/PageSection';
 import { Reservation } from '@/components/page/Reservation';
 import { FilmPlayer } from '@/components/page/FilmPlayer';
 
-const items = winterMenu.categories.flatMap((c) => c.sections.flatMap((s) => s.items));
-const prices = items.map((i) => i.price!).filter(Boolean);
-const from = `${winterMenu.currency}${Math.min(...prices)}`;
 const start = new Date(`${winterMenu.startsOn}T00:00:00+05:30`);
 const startLabel = start.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' });
 
@@ -22,7 +19,7 @@ const film = { sources: videoSources('winter-film'), poster: v('/images/winter-v
 
 const base = pageMetadata({
   title: 'Winter Special Menu: Bharta, Fritters, Winter Fish & Nalen Gur',
-  description: `The winter special menu at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, from ${startLabel}: duck egg bharta, pumpkin flower fritters, shol, tangra and parshe, crab kosha, nalen gur payes and patishapta, and winter mocktails. From ${from}, plus GST.`,
+  description: `The winter special menu at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, from ${startLabel}: duck egg bharta, pumpkin flower fritters, shol, tangra and parshe, crab kosha, nalen gur payes and patishapta, and winter mocktails.`,
   path: '/winter-menu/',
 });
 export const metadata: Metadata = {
@@ -68,7 +65,7 @@ export default function WinterMenuPage() {
             lead="For the cold months the kitchen adds a winter menu to the house menu: duck egg and dal bhartas, fritters of pumpkin flower and agati flower, shol, tangra, parshe and amudi, crab kosha, patishapta and malpoa, and payes and sondesh made with nalen gur."
           />
           <img className="pg-winter__fish" src={v('/images/menu/winter-fish.webp')} alt="" aria-hidden="true" width={700} height={475} loading="lazy" decoding="async" />
-          <dl className="pg-room__facts pg-aib__facts">
+          <dl className="pg-room__facts pg-aib__facts pg-winter__facts">
             <div className="pg-room__fact">
               <dt>Served</dt>
               <dd>From {startLabel}, all winter</dd>
@@ -76,10 +73,6 @@ export default function WinterMenuPage() {
             <div className="pg-room__fact">
               <dt>When</dt>
               <dd>Lunch and dinner</dd>
-            </div>
-            <div className="pg-room__fact">
-              <dt>Prices</dt>
-              <dd>From {from}, plus GST</dd>
             </div>
             <div className="pg-room__fact">
               <dt>Booking</dt>
