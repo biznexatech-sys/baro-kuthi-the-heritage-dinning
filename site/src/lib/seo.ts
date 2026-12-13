@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { menu, site } from './content';
+import { menu, site, type MenuCategory } from './content';
 
 /** Per-page metadata: title, description, canonical URL and Open Graph. Paths end in '/' (trailingSlash export). */
 export function pageMetadata({ title, description, path }: { title?: string; description?: string; path: string }): Metadata {
@@ -75,14 +75,14 @@ export function restaurantJsonLd() {
 const priceOf = (p?: number | string) => (p == null ? undefined : String(p).replace(/[^\d.]/g, ''));
 
 /** DESIGN.md §16 — `Menu` JSON-LD, built from content/menu.json (prices never live in code). */
-export function menuJsonLd() {
+export function menuJsonLd(categories: MenuCategory[] = menu.categories, name = 'The Menu', path = '/menu/') {
   return {
     '@context': 'https://schema.org',
     '@type': 'Menu',
-    name: `${site.shortName} — The Menu`,
-    url: abs('/menu/'),
+    name: `${site.shortName} — ${name}`,
+    url: abs(path),
     inLanguage: ['en', 'bn'],
-    hasMenuSection: menu.categories.map((c) => ({
+    hasMenuSection: categories.map((c) => ({
       '@type': 'MenuSection',
       name: c.en || c.label,
       alternateName: c.bn,
@@ -90,7 +90,7 @@ export function menuJsonLd() {
         '@type': 'MenuItem',
         name: it.en || it.bn,
         alternateName: it.bn,
-        ...(it.note ? { description: it.note } : {}),
+        ...(it.note || it.desc ? { description: it.note || it.desc } : {}),
         ...(it.price != null ? { offers: { '@type': 'Offer', price: priceOf(it.price), priceCurrency: 'INR' } } : {}),
       })),
     })),

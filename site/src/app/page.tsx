@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { courses, menu, menuBookPage, menuItems, occasions, reviews, rooms, signatureDishes, site, story } from '@/lib/content';
+import { courses, menu, menuBookPage, menuItems, occasions, reviews, rooms, signatureDishes, site, story, winterMenu } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
-import { aiburobhatTeaser } from '@/lib/video';
+import { aiburobhatTeaser, winterTeaser } from '@/lib/video';
 import aiburobhat from '@/content/aiburobhat.json';
 import { Hero } from '@/components/sections/Hero';
 import { InfoStrip } from '@/components/sections/InfoStrip';
@@ -18,12 +18,15 @@ import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({ path: '/' });
 
+// The winter banner's start date comes from the printed winter menu.
+const winterStart = new Date(`${winterMenu.startsOn}T00:00:00+05:30`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' });
+
 // The Aiburobhat banner's price comes from the printed menu, like the Aiburobhat page itself.
 const aibThali = menuItems.find((m) => m.item.bn === aiburobhat.menuItemBn)?.item;
 if (!aibThali?.price) throw new Error('No Aiburobhat thali with a price in content/menu.json');
 const aibPrice = `${menu.currency}${aibThali.price.toLocaleString('en-IN')}`;
 
-/** §10 Home — Gate → Courtyard (I) → Two Tables (II) → Aiburobhat film banner → Signature Dishes (III) → Occasions (IV) → Guest Book (V) → Reserve (VI). */
+/** §10 Home — Gate → Courtyard (I) → Winter menu film banner → Two Tables (II) → Aiburobhat film banner → Signature Dishes (III) → Occasions (IV) → Guest Book (V) → Reserve (VI). */
 export default function HomePage() {
   return (
     <>
@@ -68,6 +71,19 @@ export default function HomePage() {
             </p>
           </StoryBlock>
         </PageSection>
+
+        <Hero
+          className="pg-home-aib pg-home-winter"
+          video={{ ...winterTeaser(), lazy: true }}
+          alpona
+          height="78svh"
+          headingLevel="h2"
+          eyebrow="রাজবাড়ির শীতকালীন ভোজ · Winter Special"
+          title="The Rajbari Winter Feast"
+          lead={`Bharta, flower fritters, winter fish and nalen gur sweets, from ${winterStart} through the winter.`}
+          primaryAction={{ label: 'See the Winter Menu', href: '/winter-menu/' }}
+          secondaryAction={{ label: 'Watch the Film', href: '/winter-menu/#film' }}
+        />
         <PageSection tone="band">
           <Stack>
             <SectionHeading tone="dark" numeral="II" eyebrow="The Rajbari Table" title="The Zamindari Signature and the Thali" lead="The house’s own dishes, and the Bengali thali served the old way: vegetarian, fish, chicken, mutton, ilish and prawn." />

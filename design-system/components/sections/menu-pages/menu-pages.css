@@ -71,6 +71,8 @@
 .bk-mp__bn{font:400 clamp(17px,1.15vw,21px)/1.45 var(--font-bengali);color:#3d2219}
 .bk-mp__qty{white-space:nowrap}
 .bk-mp__en{font:500 clamp(16px,1.02vw,19px)/1.3 var(--font-serif);color:color-mix(in srgb,#3d2219 82%,transparent)}
+.bk-mp__sub{font:400 clamp(16px,1.05vw,19px)/1.45 var(--font-bengali);color:#3d2219}
+.bk-mp__desc{margin-top:2px;font:italic 400 clamp(15px,.95vw,17px)/1.4 var(--font-serif);color:color-mix(in srgb,#3d2219 72%,transparent)}
 .bk-mp__price{flex:none;font:500 clamp(19px,1.2vw,23px)/1.4 var(--font-serif);font-variant-numeric:lining-nums tabular-nums;color:#3d2219;white-space:nowrap}
 
 .bk-mp__item--thali{padding:clamp(10px,.9vw,14px) 0}
@@ -114,3 +116,13 @@
 .bk-mp__items--2col{grid-template-columns:minmax(0,1fr)}
 .bk-mp__corner{width:34px}
 }
+
+/* All pages in view at once (e.g. the two winter pages on desktop): one height for both, the sketch and GST note at the
+   foot of each page as on the printed menu, and no arrows. */
+.bk-ms--all .bk-ms__track{align-items:stretch}
+.bk-ms--all .bk-ms__track > .bk-mp__page{display:flex;flex-direction:column}
+.bk-ms--all .bk-mp__frame{flex:1;display:flex;flex-direction:column}
+/* Flex items keep their margins apart: let the section titles' own margin give the gap, as it does in block flow. */
+.bk-ms--all .bk-mp__section + .bk-mp__section{margin-top:0}
+.bk-ms--all .bk-mp__sketch{margin-top:auto;padding-top:clamp(20px,2vw,32px)}
+.bk-ms--all .bk-ms__arrow{visibility:hidden}

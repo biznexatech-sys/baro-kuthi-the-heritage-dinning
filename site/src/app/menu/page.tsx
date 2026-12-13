@@ -61,6 +61,14 @@ export default function MenuPage() {
       </PageSection>
 
       <PageSection tone="alt" className="py-[clamp(56px,6vw,88px)]!">
+        <CentredNote line="From 15 December, the winter special menu is served alongside: bhartas, flower fritters, winter fish and nalen gur sweets.">
+          <Button variant="secondary" href="/winter-menu/">
+            See the Winter Menu
+          </Button>
+        </CentredNote>
+      </PageSection>
+
+      <PageSection tone="alt" className="py-[clamp(56px,6vw,88px)]!">
         <CentredNote line="Planning an Aiburobhat before a wedding?">
           <Button variant="secondary" href="/aiburobhat/">
             See the Aiburobhat Thali

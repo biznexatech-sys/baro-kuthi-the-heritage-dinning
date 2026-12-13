@@ -412,3 +412,29 @@
 
 /* Aiburobhat facts: four in a row from tablet width (price, serves, served, booking). */
 @media (min-width: 768px) { .pg-aib__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Winter menu: the fish from the printed cover, and the verse from its back page. */
+.pg-winter__fish { display: block; width: min(320px, 70%); height: auto; margin: 0 auto; opacity: .9; }
+.pg-winter__verse { margin: 0 auto; padding: clamp(28px, 4vw, 44px) clamp(24px, 5vw, 64px); max-width: 520px; text-align: center; border: 1px solid var(--copper); outline: 1px solid color-mix(in srgb, var(--copper) 45%, transparent); outline-offset: 6px; }
+.pg-winter__verse blockquote { margin: 0; font: 400 clamp(19px, 1.5vw, 23px)/1.75 var(--font-bengali); color: var(--terracotta-deep); }
+.pg-winter__verse p { margin: 0; }
+.pg-winter__verse figcaption { margin-top: var(--space-5); font: 400 clamp(17px, 1.2vw, 19px)/1.4 var(--font-bengali); color: var(--terracotta); }
+@media (min-width: 768px) { .pg-winter__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Home winter banner on phones and tablets: unlike the Aiburobhat banner (terracotta band, framed strip between text and
+   buttons), the film runs the full width at the top, then the text centred in terracotta on parchment, then the two
+   buttons one above the other. From 1024px both banners share the full-width video layout. */
+@media (max-width: 1023.98px) {
+  .pg-home-winter.bk-hero { background: var(--parchment-dark); }
+  .pg-home-winter .bk-hero__media { order: 0; position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; margin: 0; border-bottom: 3px solid var(--copper); overflow: hidden; }
+  .pg-home-winter .bk-hero__frame, .pg-home-winter .bk-hero__alpona { display: none; }
+  .pg-home-winter .bk-hero__content > .bk-hero__actions { margin-bottom: calc(var(--space-8, 48px)); }
+  .pg-home-winter .bk-hero__content > * { text-align: center; }
+  .pg-home-winter .bk-hero__content > .bk-eyebrow { align-self: center; margin-top: var(--space-6); color: var(--terracotta); }
+  .pg-home-winter .bk-hero__title { max-width: none; color: var(--terracotta-deep); font-size: clamp(30px, 8.5vw, 44px); }
+  .pg-home-winter .bk-hero__lead { max-width: 36ch; align-self: center; margin-left: auto; margin-right: auto; color: var(--ink); }
+  .pg-home-winter .bk-hero__content > .bk-hero__actions { flex-direction: column; align-self: center; width: min(360px, calc(100% - 2 * var(--aib-pad))); margin-left: auto; margin-right: auto; gap: var(--space-3); }
+  .pg-home-winter .bk-hero__actions .bk-btn { flex: none; width: 100%; padding-block: 14px; font-size: 12px; }
+  .pg-home-winter .bk-btn--on-dark { color: var(--terracotta); border-color: var(--terracotta); }
+  .pg-home-winter .bk-btn--on-dark:hover, .pg-home-winter .bk-btn--on-dark:focus-visible { background: var(--terracotta); color: var(--parchment); }
+}

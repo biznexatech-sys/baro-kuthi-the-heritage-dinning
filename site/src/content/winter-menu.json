@@ -1,0 +1,224 @@
+{
+  "source": "Transcribed from 'shiter menu.pdf' (Winter Special Menu, 4 pages). Items, portions and prices exactly as printed. On the website the sweets sit with the mocktails so the two pages are even; nothing else is changed.",
+  "startsOn": "2026-12-15",
+  "currency": "₹",
+  "gstNote": "*GST will be applicable",
+  "verse": {
+    "lines": [
+      "বেলগাছিয়ার বাগানে হয়",
+      "চুরি কাঁঠার ঝনঝনি,",
+      "খানা খাওয়ার কত মজা,",
+      "আমরা তার কি জানি?",
+      "জানেন ঠাকুর কোম্পানি।"
+    ],
+    "by": "রূপচাঁদ পক্ষী"
+  },
+  "categories": [
+    {
+      "id": "winter-feast",
+      "label": "Bharta, Fries & Fish",
+      "bn": "রাজবাড়ির শীতকালীন ভোজ",
+      "en": "Winter Special Menu",
+      "illustration": "winter-feast",
+      "sections": [
+        {
+          "bn": "শীতের ভর্তার সম্ভার",
+          "en": "Bharta",
+          "items": [
+            {
+              "bn": "হাঁসের ডিমের ভর্তা",
+              "en": "Duck Egg Bharta",
+              "price": 199
+            },
+            {
+              "bn": "হাঁসের ডিম ও চিংড়ির ভর্তা",
+              "en": "Duck Egg & Prawn Bharta",
+              "price": 249
+            },
+            {
+              "bn": "গন্ধরাজ ডাল ভর্তা",
+              "en": "Gondhoraj Dal Bharta",
+              "price": 169
+            },
+            {
+              "bn": "ডাল ও চিংড়ির ভর্তা",
+              "en": "Dal & Prawn Bharta",
+              "price": 249
+            }
+          ]
+        },
+        {
+          "bn": "শীতের ভাজাভুজির আসর",
+          "en": "Fries",
+          "items": [
+            {
+              "bn": "কুমড়ো ফুলের বড়া",
+              "qty": "৪ পিস",
+              "en": "Pumpkin Flower Fritters (4 Pcs)",
+              "price": 169
+            },
+            {
+              "bn": "ফুলকপির বড়া",
+              "qty": "৪ পিস",
+              "en": "Cauliflower Fritters (4 Pcs)",
+              "price": 149
+            },
+            {
+              "bn": "বকফুলের বড়া",
+              "qty": "৪ পিস",
+              "en": "Agati Flower Fritters (4 Pcs)",
+              "price": 169
+            },
+            {
+              "bn": "ডালের বড়া",
+              "qty": "৪ পিস",
+              "en": "Lentil Fritters (4 Pcs)",
+              "price": 149
+            }
+          ]
+        },
+        {
+          "bn": "শীতের মাছের হেঁশেল",
+          "en": "Fish & Crab",
+          "items": [
+            {
+              "bn": "শোল মাছের ঝোল",
+              "qty": "২ পিস",
+              "sub": "মুলো দিয়ে",
+              "en": "Snakehead Fish Curry (2 Pcs)",
+              "price": 499
+            },
+            {
+              "bn": "ট্যাংরা মাছের ঝোল",
+              "qty": "২ পিস",
+              "sub": "ফুলকপি, টমেটো ও আলু দিয়ে",
+              "en": "Tangra Fish Curry (2 Pcs)",
+              "price": 499
+            },
+            {
+              "bn": "রুই মাছের রাজ বাহার",
+              "qty": "১ পিস",
+              "en": "Rui Macher Bahar (1 Pcs)",
+              "price": 299
+            },
+            {
+              "bn": "পার্শে মাছের ঝোল",
+              "qty": "২ পিস",
+              "sub": "ফুলকপি, আলু ও বড়ি দিয়ে",
+              "en": "Parshe Fish Curry (2 Pcs)",
+              "price": 549
+            },
+            {
+              "bn": "ভেটকি মাছের ঝাল",
+              "qty": "১ পিস, কাঁটাবিহীন",
+              "sub": "টমেটো, ফুলকপি ও বড়ি দিয়ে",
+              "en": "Boneless Bhetki Fish Curry (1 Pc)",
+              "price": 399
+            },
+            {
+              "bn": "আমুদি মাছের সর্ষে ঝাল",
+              "qty": "১ পরিবেশন",
+              "en": "Amudi Fish in Mustard Gravy",
+              "price": 499
+            },
+            {
+              "bn": "আমুদি মাছের টক",
+              "qty": "১ পরিবেশন",
+              "en": "Sweet & Sour Amudi Fish Curry",
+              "price": 499
+            },
+            {
+              "bn": "কাঁকড়ার কষা",
+              "en": "Crab Kosha",
+              "price": 499
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winter-sweets-mocktails",
+      "label": "Sweets & Mocktails",
+      "bn": "রাজবাড়ির শীতকালীন ভোজ",
+      "en": "Sweets & Winter Mocktails",
+      "illustration": "winter-mocktails",
+      "footnotes": [
+        "প্রতিটি পেয়ালায় মিশে থাক রাজকীয় ঐতিহ্যের স্বাদ"
+      ],
+      "sections": [
+        {
+          "bn": "শীতের মিষ্টিমুখ",
+          "items": [
+            {
+              "bn": "নলেন গুড়ের পায়েস",
+              "qty": "১ বাটি",
+              "en": "Nalen Gurer Payes (1 plate)",
+              "price": 249
+            },
+            {
+              "bn": "পাটিসাপটা",
+              "qty": "৪ পিস",
+              "en": "Patishapta (4 pcs)",
+              "price": 320
+            },
+            {
+              "bn": "মালপোয়া",
+              "qty": "৪ পিস",
+              "en": "Malpoa (4 pcs)",
+              "price": 260
+            },
+            {
+              "bn": "নলেন গুড়ের সন্দেশ",
+              "qty": "২ পিস",
+              "en": "Nalen Gurer Sondesh (2 pcs)",
+              "price": 120
+            }
+          ],
+          "en": "Sweets"
+        },
+        {
+          "items": [
+            {
+              "bn": "রাজকীয় দারুচিনি আপেল",
+              "en": "Royal Cinnamon Apple",
+              "desc": "Apple Juice, Honey, Lemon Juice, Cinnamon, Soda",
+              "price": 199
+            },
+            {
+              "bn": "নবরত্ন কমলা শরবত",
+              "en": "Navratna Orange Sharbat",
+              "desc": "Orange Juice, Honey, Lemon Juice, Cinnamon & Clove Infusion, Soda",
+              "price": 199
+            },
+            {
+              "bn": "সোনালি আনারস পুদিনা",
+              "en": "Golden Pineapple Mint",
+              "desc": "Pineapple Juice, Mint Leaves, Lemon Juice, Sugar Syrup, Soda",
+              "price": 199
+            },
+            {
+              "bn": "কেওড়া সুগন্ধি শরবত",
+              "en": "Kewra Fragrant Sharbat",
+              "desc": "Kewra Water, Lemon Juice, Sugar Syrup, Chilled Water, Soda",
+              "price": 250
+            },
+            {
+              "bn": "লিচু জাফরান ফিরনি",
+              "en": "Lychee Zafran Phirni",
+              "desc": "Lychee Pulp, Milk, Saffron Infusion, Sugar Syrup",
+              "price": 250
+            },
+            {
+              "bn": "গুলাব-এ-লিচু",
+              "en": "Gulab-e-Lychee",
+              "desc": "Lychee Juice, Rose Syrup, Lemon Juice, Soda",
+              "price": 199
+            }
+          ],
+          "bn": "রাজবাড়ির শীতকালীন পানীয়",
+          "en": "Winter Mocktails"
+        }
+      ]
+    }
+  ]
+}

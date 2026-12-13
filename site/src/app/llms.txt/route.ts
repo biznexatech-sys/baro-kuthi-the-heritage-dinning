@@ -40,6 +40,7 @@ export function GET() {
     `- [Menu & Prices](${url('/menu/')}): the full printed menu with prices`,
     `- [Dining Rooms](${url('/rooms/')}): the four dining rooms and their history`,
     `- [Birthday, Anniversary and Private Dining](${url('/occasions/')}): birthday and anniversary dinners, the Janmodin birthday thali, annaprashan, private dining, corporate lunches`,
+    `- [Winter Special Menu](${url('/winter-menu/')}): the winter menu from 15 December, alongside the full menu: bhartas, flower fritters, winter fish and crab, nalen gur sweets and winter mocktails, with prices`,
     `- [Bengali Thali](${url('/bengali-thali/')}): the seven Rajbari thalis, what each includes and its price`,
     `- [Aiburobhat Thali](${url('/aiburobhat/')}): the pre-wedding thali (also spelled aiburovat or aiburo bhat; আইবুড়ো ভাত), served at lunch and dinner, its price and every dish`,
     `- [Photos](${url('/gallery/')}): photos of the house, the four dining rooms and the food`,
