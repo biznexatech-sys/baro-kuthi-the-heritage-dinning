@@ -16,5 +16,5 @@ export function videoSources(name: string): VideoSource[] {
 /** The 15-second silent loop cut from the client's Royal Aiburobhat film. */
 export const aiburobhatTeaser = () => ({ sources: videoSources('aiburobhat-teaser'), poster: v('/images/aiburobhat-hero-poster.webp')! });
 
-/** The 14-second silent loop of dish shots cut from the winter menu film (no shot repeats). */
+/** The 12-second silent loop of dish shots cut from the winter menu film (no shot repeats). */
 export const winterTeaser = () => ({ sources: videoSources('winter-teaser'), poster: v('/images/winter-hero-poster.webp')! });

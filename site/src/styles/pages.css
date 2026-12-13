@@ -420,3 +420,21 @@
 .pg-winter__verse p { margin: 0; }
 .pg-winter__verse figcaption { margin-top: var(--space-5); font: 400 clamp(17px, 1.2vw, 19px)/1.4 var(--font-bengali); color: var(--terracotta); }
 @media (min-width: 768px) { .pg-winter__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Home winter banner on phones and tablets: unlike the Aiburobhat banner (terracotta band, wide strip between text and
+   buttons), it is a parchment page: the film first in an arched window, then the text centred in terracotta, then the
+   two buttons one above the other. From 1024px both banners share the full-width video layout. */
+@media (max-width: 1023.98px) {
+  .pg-home-winter.bk-hero { background: var(--parchment-dark); }
+  .pg-home-winter .bk-hero__media { order: 0; aspect-ratio: 4 / 5; width: auto; max-width: 440px; align-self: center; margin: calc(var(--hero-inset) + var(--space-7)) auto 0; padding: 0; border-radius: 50% 50% 0 0 / 30% 30% 0 0; outline: 1px solid var(--copper); outline-offset: 6px; box-shadow: 0 24px 44px -26px color-mix(in srgb, var(--terracotta-deep) 70%, transparent); }
+  .pg-home-winter .bk-hero__media { width: calc(100% - 2 * var(--aib-pad)); }
+  .pg-home-winter .bk-hero__content > * { text-align: center; }
+  .pg-home-winter .bk-hero__content > .bk-eyebrow { align-self: center; margin-top: var(--space-6); color: var(--terracotta); }
+  .pg-home-winter .bk-hero__title { max-width: none; color: var(--terracotta-deep); font-size: clamp(30px, 8.5vw, 44px); }
+  .pg-home-winter .bk-hero__lead { max-width: 36ch; align-self: center; margin-left: auto; margin-right: auto; color: var(--ink); }
+  .pg-home-winter .bk-hero__content > .bk-hero__actions { flex-direction: column; align-self: center; width: min(360px, calc(100% - 2 * var(--aib-pad))); margin-left: auto; margin-right: auto; gap: var(--space-3); }
+  .pg-home-winter .bk-hero__actions .bk-btn { flex: none; width: 100%; padding-block: 14px; font-size: 12px; }
+  .pg-home-winter .bk-btn--on-dark { color: var(--terracotta); border-color: var(--terracotta); }
+  .pg-home-winter .bk-btn--on-dark:hover, .pg-home-winter .bk-btn--on-dark:focus-visible { background: var(--terracotta); color: var(--parchment); }
+  .pg-home-winter .bk-hero__alpona { color: var(--terracotta); opacity: .55; }
+}
