@@ -18,9 +18,8 @@ import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({ path: '/' });
 
-// The winter banner's start date and lowest price come from the printed winter menu.
+// The winter banner's start date comes from the printed winter menu.
 const winterStart = new Date(`${winterMenu.startsOn}T00:00:00+05:30`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' });
-const winterFrom = Math.min(...winterMenu.categories.flatMap((c) => c.sections.flatMap((s) => s.items.map((i) => i.price ?? Infinity))));
 
 // The Aiburobhat banner's price comes from the printed menu, like the Aiburobhat page itself.
 const aibThali = menuItems.find((m) => m.item.bn === aiburobhat.menuItemBn)?.item;
@@ -81,7 +80,7 @@ export default function HomePage() {
           headingLevel="h2"
           eyebrow="রাজবাড়ির শীতকালীন ভোজ · Winter Special"
           title="The Rajbari Winter Feast"
-          lead={`Bharta, flower fritters, winter fish and nalen gur sweets, from ${winterStart} through the winter. From ${winterMenu.currency}${winterFrom}, plus GST.`}
+          lead={`Bharta, flower fritters, winter fish and nalen gur sweets, from ${winterStart} through the winter.`}
           primaryAction={{ label: 'See the Winter Menu', href: '/winter-menu/' }}
           secondaryAction={{ label: 'Watch the Film', href: '/winter-menu/#film' }}
         />
