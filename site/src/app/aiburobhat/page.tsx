@@ -33,11 +33,11 @@ const video = { sources: videoSources('aiburobhat-film'), poster: v('/images/aib
 const teaser = aiburobhatTeaser();
 
 const base = pageMetadata({
-  title: 'Aiburobhat (Aiburovat) Thali Restaurant in Kolkata',
-  description: `Aiburobhat (aiburovat) thali for lunch or dinner at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, near Belgachia Metro. ${price} per person plus GST. Book a day ahead.`,
+  title: 'Aiburobhat Thali Restaurant in Kolkata: Menu & Price',
+  description: `Aiburobhat (aiburovat) thali at Baro Kuthi Rajbari, Belgachia, North Kolkata: ${content.courses.length} courses, ${price} per person plus GST, at lunch or dinner. Book a day ahead.`,
   path: '/aiburobhat/',
 });
-export const metadata: Metadata = { ...base, openGraph: { ...base.openGraph, images: [{ url: image, alt: content.imageAlt }] } };
+export const metadata: Metadata = { ...base, title: { absolute: 'Aiburobhat Thali Restaurant in Kolkata: Menu & Price | Baro Kuthi' }, openGraph: { ...base.openGraph, images: [{ url: image, alt: content.imageAlt }] } };
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -61,7 +61,7 @@ const videoJsonLd = {
   inLanguage: 'bn',
 };
 
-/** Aiburobhat — photo hero → the thali (photograph, what it costs) → every course in English and Bengali → questions → reservation. */
+/** Aiburobhat — film hero → the thali (photograph, price, every course in English and Bengali) → the occasion → film → questions → reservation. */
 export default function AiburobhatPage() {
   return (
     <div className="pg-page">
@@ -70,23 +70,15 @@ export default function AiburobhatPage() {
         alpona
         height="64svh"
         eyebrow="আইবুড়ো ভাত"
-        title="Aiburobhat at the Rajbari"
+        title="Aiburobhat Thali at the Rajbari"
         lead={`A Bengali feast before the wedding, at a heritage house in Belgachia, North Kolkata. ${price} per person, plus GST.`}
         primaryAction={{ label: 'Book by Telephone', href: site.phone.href }}
-        secondaryAction={{ label: 'Watch the Film', href: '#film' }}
+        secondaryAction={{ label: 'Menu and Price', href: '#menu' }}
       />
 
-      <PageSection>
+      <PageSection id="menu">
         <Stack>
-          <SectionHeading align="center" numeral="I" eyebrow="Before the Wedding" title="The Royal Aiburobhat Experience" />
-          <div className="pg-aib__intro">
-            {content.intro.bn.map((p) => (
-              <p key={p} lang="bn">
-                {p}
-              </p>
-            ))}
-            <p className="pg-aib__intro-en">{content.intro.en}</p>
-          </div>
+          <SectionHeading align="center" numeral="I" eyebrow="আইবুড়ো ভাতের মেনু" title="Aiburobhat Thali Menu and Price" lead={`${content.courses.length} courses for one guest, ${price} plus GST, at lunch or dinner.`} />
           <img className="pg-aib__photo" src={image} alt={content.imageAlt} width={1536} height={1024} loading="lazy" decoding="async" />
           <dl className="pg-room__facts pg-aib__facts">
             <div className="pg-room__fact">
@@ -106,19 +98,6 @@ export default function AiburobhatPage() {
               <dd>At least one day in advance</dd>
             </div>
           </dl>
-        </Stack>
-      </PageSection>
-
-      <PageSection tone="band" id="film" className="pg-film-section">
-        <Stack>
-          <SectionHeading tone="dark" align="center" numeral="II" eyebrow="The Film" title="A Royal Aiburobhat" lead="A family celebrates a bride’s Aiburobhat at the Rajbari: the thali, the flowers and the blessings." />
-          <FilmPlayer sources={video.sources} poster={video.poster} title="A Royal Aiburobhat at BARO KUTHI RAJ BARI" />
-        </Stack>
-      </PageSection>
-
-      <PageSection id="courses">
-        <Stack>
-          <SectionHeading align="center" numeral="III" eyebrow="Aiburobhat Special Thali" title="The Royal Menu" lead="আইবুড়ো ভাতের মেনু" />
           <ul className="pg-aib__courses">
             {content.courses.map((en, i) => (
               <li key={en}>
@@ -136,6 +115,27 @@ export default function AiburobhatPage() {
               <TextLink href="/occasions/">Family celebrations</TextLink>
             </div>
           </div>
+        </Stack>
+      </PageSection>
+
+      <PageSection tone="alt">
+        <Stack>
+          <SectionHeading align="center" numeral="II" eyebrow="Before the Wedding" title="The Royal Aiburobhat Experience" />
+          <div className="pg-aib__intro">
+            {content.intro.bn.map((p) => (
+              <p key={p} lang="bn">
+                {p}
+              </p>
+            ))}
+            <p className="pg-aib__intro-en">{content.intro.en}</p>
+          </div>
+        </Stack>
+      </PageSection>
+
+      <PageSection tone="band" id="film" className="pg-film-section">
+        <Stack>
+          <SectionHeading tone="dark" align="center" numeral="III" eyebrow="The Film" title="A Royal Aiburobhat" lead="A family celebrates a bride’s Aiburobhat at the Rajbari: the thali, the flowers and the blessings." />
+          <FilmPlayer sources={video.sources} poster={video.poster} title="A Royal Aiburobhat at BARO KUTHI RAJ BARI" />
         </Stack>
       </PageSection>
 

@@ -71,7 +71,7 @@ export default function MenuPage() {
       <PageSection tone="alt" className="py-[clamp(56px,6vw,88px)]!">
         <CentredNote line="Planning an Aiburobhat before a wedding?">
           <Button variant="secondary" href="/aiburobhat/">
-            See the Aiburobhat Thali
+            Aiburobhat Thali Menu and Price
           </Button>
           <div className="pg-inline-links">
             <TextLink href="/bengali-thali/">The seven Bengali thalis</TextLink>
