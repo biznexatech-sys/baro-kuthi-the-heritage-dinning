@@ -98,9 +98,9 @@ export default function HomePage() {
           height="78svh"
           headingLevel="h2"
           eyebrow="আইবুড়ো ভাত · Before the Wedding"
-          title="The Royal Aiburobhat"
+          title="The Royal Aiburobhat Thali"
           lead={`A Bengali feast for the bride or groom, served in bell metal with flowers. ${aibPrice} per person, plus GST. Book a day ahead.`}
-          primaryAction={{ label: 'See the Aiburobhat', href: '/aiburobhat/' }}
+          primaryAction={{ label: 'Aiburobhat Menu and Price', href: '/aiburobhat/' }}
           secondaryAction={{ label: 'Watch the Film', href: '/aiburobhat/#film' }}
         />
 
