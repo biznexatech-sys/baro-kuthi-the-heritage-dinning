@@ -300,7 +300,6 @@
 .pg-chapter__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: clamp(24px, 2.4vw, 40px); }
 .pg-chapter__year { margin: 0; font: var(--fw-semibold) 18px/1 var(--font-serif); font-variant: all-small-caps; letter-spacing: .2em; color: var(--copper); }
 .pg-chapter__title { margin: 0; font: var(--fw-regular) clamp(26px, 2vw, 36px)/1.2 var(--font-display); letter-spacing: .03em; text-transform: uppercase; color: var(--terracotta); text-wrap: balance; }
-.pg-chapter__draft { padding: 3px 12px; border: 1px dashed color-mix(in srgb, var(--copper) 80%, transparent); font: var(--fw-semibold) 15px/1.3 var(--font-serif); font-variant: all-small-caps; letter-spacing: .12em; color: var(--terracotta); }
 .pg-chapter__text { margin: 0; font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-serif); color: var(--ink); text-wrap: pretty; }
 .pg-chapter__quote { margin: var(--space-3) 0 0; padding-left: var(--space-5); border-left: 2px solid var(--copper); font: italic var(--fw-medium) clamp(22px, 1.6vw, 28px)/1.4 var(--font-serif); color: var(--terracotta); }
 .pg-story-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
