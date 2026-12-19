@@ -50,7 +50,7 @@ export default function HomePage() {
           <StoryBlock
             numeral="I"
             eyebrow="The Courtyard"
-            title="A House of 1823"
+            title="A Rajbari Restaurant in a House of 1823"
             image={v('/images/courtyard.webp')}
             imageShape="landscape"
             imageAlt="The Baro Kuthi courtyard at night: the white façade strung with lights, lantern-lit tables under umbrellas"

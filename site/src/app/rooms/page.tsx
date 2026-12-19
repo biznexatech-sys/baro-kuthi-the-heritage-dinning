@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { housePages, rooms, site } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
@@ -13,11 +14,12 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { HousePages } from '@/components/sections/HousePages';
 import { Stack } from '@/components/page/PageSection';
 
-export const metadata = pageMetadata({
-  title: 'Dining Rooms & Photos',
-  description: 'See the four dining rooms of BARO KUTHI RAJ BARI in Belgachia, Kolkata: Ratnavali, Sharmistha, Auckland and Babumoshai, each named for a chapter in the history of the Belgachia Villa.',
+const title = 'Rajbari Restaurant in Kolkata: Dining Rooms & Photos | Baro Kuthi';
+const base = pageMetadata({
+  description: 'Four dining rooms in a rajbari restaurant at Belgachia, North Kolkata: Ratnavali, Sharmistha, Auckland and Babumoshai. See photos and the story behind each name.',
   path: '/rooms/',
 });
+export const metadata: Metadata = { ...base, title: { absolute: title }, openGraph: { ...base.openGraph, title } };
 
 /**
  * §10 The Rooms — photo hero → sticky room bar → one split section per room (arch-framed photograph or lotus panel,
@@ -31,8 +33,8 @@ export default function RoomsPage() {
         alpona
         height="64svh"
         eyebrow="The Rooms"
-        title="Four Rooms, Four Evenings"
-        lead="Each room is named for a chapter in the history of the Belgachia Villa."
+        title="The Rajbari Dining Rooms"
+        lead="Four rooms in a heritage restaurant in North Kolkata, each named for a chapter in the history of the Belgachia Villa."
         primaryAction={{ label: 'Call the House', href: site.phone.href }}
       />
 
@@ -88,6 +90,7 @@ export default function RoomsPage() {
                   r.name
                 )}
               </h2>
+              {r.paragraphs && <p className="pg-room__text">{r.description}</p>}
               {(r.paragraphs ?? (r.text ? [r.text] : [])).map((t) => (
                 <p key={t} className="pg-room__text" lang={r.paragraphs ? 'bn' : undefined}>
                   {t}

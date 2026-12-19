@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { site, story } from '@/lib/content';
 import { pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
@@ -9,19 +10,23 @@ import { TextLink } from '@/components/ui/TextLink';
 import { CentredNote, PageSection, Stack } from '@/components/page/PageSection';
 import { Reservation } from '@/components/page/Reservation';
 
-export const metadata = pageMetadata({
-  title: 'The Story',
-  description: 'Baro Kuthi, a zamindar’s house in Belgachia, Kolkata, since 1823, and the evenings it has kept.',
+const title = 'Heritage Restaurant in a Kolkata Rajbari: Our Story | Baro Kuthi';
+const base = pageMetadata({
+  description: 'The story behind Baro Kuthi, a heritage restaurant in Belgachia, North Kolkata: Dwarkanath Tagore’s villa, the plays of 1858 and 1859, and the Bengali table today.',
   path: '/story/',
 });
+export const metadata: Metadata = { ...base, title: { absolute: title }, openGraph: { ...base.openGraph, title } };
+
+/** Chapters still marked as drafts stay off the page. */
+const chapters = story.chapters.filter((c) => !c.draft);
 
 /** Present-day photographs for chapters that describe the house as it is now (never used for historic chapters). */
 const TODAY_IMAGE = '/images/slide1.webp';
 
 /**
  * §10 The Story — photo hero → the house in brief (seal + chandelier watermark) → a timeline down a copper line,
- * one card per chapter alternating sides (year marker, title, text, pull quote; "in preparation" tag on drafts) →
- * closing band → reservation. Chapter text is the family's own and is shown exactly as written in story.json.
+ * one card per chapter alternating sides (year marker, title, text, pull quote) →
+ * closing band → reservation. Chapter text in story.json is an English telling of the room stories printed in the menu (rooms.json).
  */
 export default function StoryPage() {
   return (
@@ -31,8 +36,8 @@ export default function StoryPage() {
         alpona
         height="64svh"
         eyebrow="The Story · Est. 1823"
-        title="The House at Belgachia"
-        lead="A zamindar’s house, and the evenings it has kept."
+        title="The Story of the Rajbari"
+        lead="A heritage restaurant in Belgachia, North Kolkata, and the history its rooms are named for."
       />
 
       <PageSection className="pg-story-intro-section">
@@ -50,7 +55,7 @@ export default function StoryPage() {
         <Stack>
           <SectionHeading align="center" eyebrow="Through the Years" title="The Chapters of the House" />
           <ol className="pg-timeline">
-            {story.chapters.map((c, i) => {
+            {chapters.map((c, i) => {
               const image = c.image ? v(c.image) : c.year === 'Today' ? v(TODAY_IMAGE) : undefined;
               return (
                 <li key={c.year + c.title} className={cx('pg-chapter', i % 2 === 1 && 'pg-chapter--right')}>
@@ -73,7 +78,6 @@ export default function StoryPage() {
                     <div className="pg-chapter__body">
                       <p className="pg-chapter__year">{c.year}</p>
                       <h2 className="pg-chapter__title">{c.title}</h2>
-                      {c.draft && <span className="pg-chapter__draft">In preparation</span>}
                       {c.body.map((p) => (
                         <p key={p} className="pg-chapter__text">
                           {p}
