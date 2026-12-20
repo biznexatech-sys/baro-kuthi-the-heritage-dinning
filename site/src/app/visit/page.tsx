@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { faqs, site } from '@/lib/content';
 import { faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
@@ -11,11 +12,12 @@ import { OpenStatus } from '@/components/page/OpenStatus';
 import { PageSection, Stack } from '@/components/page/PageSection';
 import { Reservation } from '@/components/page/Reservation';
 
-export const metadata = pageMetadata({
-  title: 'Location, Hours & Directions',
-  description: 'How to find BARO KUTHI RAJ BARI on Khudiram Bose Sarani, Belgachia, Kolkata 700037: lunch and dinner hours, directions, parking, dress code and when to book.',
+const title = 'Baro Kuthi Rajbari Restaurant: Location, Hours & Parking';
+const base = pageMetadata({
+  description: 'Find the Baro Kuthi Rajbari restaurant on Khudiram Bose Sarani, Belgachia, near Belgachia Metro: lunch and dinner hours, directions, parking and when to book.',
   path: '/visit/',
 });
+export const metadata: Metadata = { ...base, title: { absolute: title }, openGraph: { ...base.openGraph, title } };
 
 /** Line icons (Lucide-style, brand stroke) for the info cards and the getting-here rows. */
 function Icon({ name }: { name: 'pin' | 'clock' | 'train' | 'car' | 'shirt' }) {
