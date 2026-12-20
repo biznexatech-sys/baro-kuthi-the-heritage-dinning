@@ -18,11 +18,19 @@ if (!thali?.price || thali.courses?.length !== content.courses.length) {
   throw new Error('content/aiburobhat.json no longer matches the Aiburobhat thali in content/menu.json');
 }
 const price = `${menu.currency}${thali.price.toLocaleString('en-IN')}`;
+const vegThali = menuItems.find((m) => m.item.en === 'Vegetarian Thali')?.item;
+if (!vegThali?.price) throw new Error('content/menu.json no longer has the Vegetarian Thali the Aiburobhat questions mention');
+const vegPrice = `${menu.currency}${vegThali.price.toLocaleString('en-IN')}`;
+const courseList = content.courses.map((c) => c.charAt(0).toLowerCase() + c.slice(1)).join('; ');
 const bengali = thali.courses;
 const faqs = content.faqs.map((f) => ({
   q: f.q,
+  lang: 'lang' in f ? f.lang : undefined,
   a: f.a
     .replace('{price}', price)
+    .replace('{vegPrice}', vegPrice)
+    .replace('{count}', String(content.courses.length))
+    .replace('{courses}', courseList)
     .replace('{phone}', site.phone.display)
     .replace('{address}', site.address.lines.join(', '))
     .replace('{hours}', site.hoursLine),
@@ -61,7 +69,7 @@ const videoJsonLd = {
   inLanguage: 'bn',
 };
 
-/** Aiburobhat — film hero → the thali (photograph, price, every course in English and Bengali) → the occasion → film → questions → reservation. */
+/** Aiburobhat — film hero → the thali (photograph, price, every course in English and Bengali) → how to book → the occasion → film → questions → reservation. */
 export default function AiburobhatPage() {
   return (
     <div className="pg-page">
@@ -118,9 +126,31 @@ export default function AiburobhatPage() {
         </Stack>
       </PageSection>
 
+      <PageSection tone="band" id="how-to-book" className="pg-room-section">
+        <Stack>
+          <SectionHeading tone="dark" align="center" numeral="II" eyebrow="How to Book" title="How to Book an Aiburobhat at the Rajbari" lead="Booked by telephone or WhatsApp, at least one day in advance." />
+          <ol className="pg-steps">
+            {content.steps.map((s) => (
+              <li key={s.numeral} className="pg-steps__item">
+                <span className="pg-steps__seal" aria-hidden="true">
+                  {s.numeral}
+                </span>
+                <h3 className="pg-steps__title">{s.title}</h3>
+                <p className="pg-steps__text">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="pg-steps__cta">
+            <Button variant="on-dark" href={whatsapp}>
+              Book the Aiburobhat on WhatsApp
+            </Button>
+          </div>
+        </Stack>
+      </PageSection>
+
       <PageSection tone="alt">
         <Stack>
-          <SectionHeading align="center" numeral="II" eyebrow="Before the Wedding" title="The Royal Aiburobhat Experience" />
+          <SectionHeading align="center" numeral="III" eyebrow="Before the Wedding" title="The Royal Aiburobhat Experience" />
           <div className="pg-aib__intro">
             {content.intro.bn.map((p) => (
               <p key={p} lang="bn">
@@ -128,23 +158,29 @@ export default function AiburobhatPage() {
               </p>
             ))}
             <p className="pg-aib__intro-en">{content.intro.en}</p>
+            <h3 className="pg-aib__why-title">Why Families Choose the Rajbari for an Aiburobhat</h3>
+            {content.intro.why.map((p) => (
+              <p key={p} className="pg-aib__why">
+                {p}
+              </p>
+            ))}
           </div>
         </Stack>
       </PageSection>
 
       <PageSection tone="band" id="film" className="pg-film-section">
         <Stack>
-          <SectionHeading tone="dark" align="center" numeral="III" eyebrow="The Film" title="A Royal Aiburobhat" lead="A family celebrates a bride’s Aiburobhat at the Rajbari: the thali, the flowers and the blessings." />
+          <SectionHeading tone="dark" align="center" numeral="IV" eyebrow="The Film" title="A Royal Aiburobhat" lead="A family celebrates a bride’s Aiburobhat at the Rajbari: the thali, the flowers and the blessings." />
           <FilmPlayer sources={video.sources} poster={video.poster} title="A Royal Aiburobhat at BARO KUTHI RAJ BARI" />
         </Stack>
       </PageSection>
 
       <PageSection tone="alt">
         <Stack>
-          <SectionHeading align="center" numeral="IV" eyebrow="Aiburobhat" title="Questions Guests Ask" />
+          <SectionHeading align="center" numeral="V" eyebrow="Aiburobhat" title="Questions Guests Ask" />
           <div className="pg-faq-list">
             {faqs.map((f, i) => (
-              <details key={f.q} className="pg-faq-item" open={i === 0}>
+              <details key={f.q} className="pg-faq-item" open={i === 0} lang={f.lang}>
                 <summary className="pg-faq-item__q">
                   <span>{f.q}</span>
                   <span className="pg-faq-item__mark" aria-hidden="true" />

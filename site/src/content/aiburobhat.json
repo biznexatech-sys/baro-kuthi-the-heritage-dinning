@@ -5,7 +5,11 @@
       "আপনার প্রিয়জনের জীবনের বিশেষ দিনটিকে করে তুলুন আরও আনন্দময়, আরও স্মরণীয়!",
       "BARO KUTHI RAJ BARI — The Heritage Dining নিয়ে এসেছে এক অসাধারণ Royal Aiburobhat Experience! বাঙালির চিরাচরিত ঐতিহ্য, বনেদিয়ানা আর রাজকীয় আতিথেয়তার ছোঁয়ায় উদযাপন করুন আপনার প্রিয়জনের আইবুড়োভাতের বিশেষ মুহূর্ত।"
     ],
-    "en": "Celebrate the beautiful Bengali tradition of Aiburobhat with an exquisite traditional feast, served in elegant bell-metal plates and bowls, accompanied by floral decorations and a personalised greeting card."
+    "en": "Celebrate the beautiful Bengali tradition of Aiburobhat with an exquisite traditional feast, served in elegant bell-metal plates and bowls, accompanied by floral decorations and a personalised greeting card.",
+    "why": [
+      "Many families now hold the Aiburobhat at a restaurant instead of cooking it at home. At the Rajbari it is served the old way: in a zamindar's house of 1823 in Belgachia, North Kolkata, with every course in bell metal, flowers on the table and a greeting card with the bride's or groom's name.",
+      "The house has four dining rooms, so the family can sit together. Parking is available at the house, and Belgachia Metro station is close by."
+    ]
   },
   "closing": {
     "bn": "ঐতিহ্যের স্বাদ, রাজকীয় পরিবেশ আর প্রিয়জনদের সঙ্গে কাটানো কিছু সুন্দর মুহূর্ত—সব মিলিয়ে আপনার Aiburobhat Celebration হয়ে উঠুক এক Royal Affair!",
@@ -29,15 +33,75 @@
     "One rosogolla and one sandesh"
   ],
   "faqs": [
-    { "q": "What is Aiburobhat?", "a": "Aiburobhat (আইবুড়ো ভাত), also written aiburovat or aiburo bhat, is a traditional Bengali meal given to a bride or groom before the wedding: the last feast of unmarried life, shared with family and friends." },
-    { "q": "Is aiburovat the same as Aiburobhat?", "a": "Yes. Aiburobhat, aiburovat, aiburo bhat and আইবুড়ো ভাত are different spellings of the same Bengali pre-wedding meal. At BARO KUTHI RAJ BARI — The Heritage Dining it is served as the Rajbari Aiburobhat thali." },
-    { "q": "What is the price of the Aiburobhat thali?", "a": "The Aiburobhat thali at BARO KUTHI RAJ BARI — The Heritage Dining is {price} per person. GST is charged extra." },
-    { "q": "Where can I have an Aiburobhat thali near me in Kolkata?", "a": "At BARO KUTHI RAJ BARI — The Heritage Dining in Belgachia, North Kolkata, near Belgachia Metro station. It is easy to reach from Shyambazar, Sovabazar, Paikpara and Dum Dum, and parking is available at the house." },
-    { "q": "Is the Aiburobhat thali served at lunch or dinner?", "a": "Both. The Aiburobhat thali is served at lunch and at dinner, every day. {hours}. Book at least one day in advance." },
-    { "q": "Can two people share one Aiburobhat thali?", "a": "No. Each thali is served for one guest only and cannot be shared." },
-    { "q": "Can family and friends join the bride or groom?", "a": "Yes. Each guest who wants the Aiburobhat thali has one of their own, booked a day ahead. Others at the table can order from the full Bengali menu." },
-    { "q": "Is the Aiburobhat thali vegetarian?", "a": "No. It includes rohu, katla, prawn and mutton along with the vegetable dishes." },
-    { "q": "Do I need to book in advance?", "a": "Yes. The Aiburobhat thali is a special arrangement and must be booked at least one day in advance, by telephone on {phone} or by WhatsApp." },
-    { "q": "Where is the Aiburobhat served?", "a": "At {address}. {hours}." }
+    {
+      "q": "What is Aiburobhat?",
+      "a": "Aiburobhat (আইবুড়ো ভাত), also written aiburovat or aiburo bhat, is a traditional Bengali meal given to a bride or groom before the wedding: the last feast of unmarried life, shared with family and friends."
+    },
+    {
+      "q": "Is aiburovat the same as Aiburobhat?",
+      "a": "Yes. Aiburobhat, aiburovat, aiburo bhat and আইবুড়ো ভাত are different spellings of the same Bengali pre-wedding meal. At BARO KUTHI RAJ BARI — The Heritage Dining it is served as the Rajbari Aiburobhat thali."
+    },
+    {
+      "q": "What is the price of the Aiburobhat thali?",
+      "a": "The Aiburobhat thali at BARO KUTHI RAJ BARI — The Heritage Dining is {price} per person. GST is charged extra."
+    },
+    {
+      "q": "What does the Aiburobhat thali include?",
+      "a": "{count} courses for one guest: {courses}."
+    },
+    {
+      "q": "আইবুড়ো ভাত থালির দাম কত?",
+      "a": "BARO KUTHI RAJ BARI — The Heritage Dining-এ রাজবাড়ির আইবুড়ো ভাত থালির দাম জনপ্রতি {price}, সঙ্গে GST। দুপুরে ও রাতে, প্রতিদিন পরিবেশন করা হয়। অন্তত এক দিন আগে ফোন বা WhatsApp-এ বুক করুন।",
+      "lang": "bn"
+    },
+    {
+      "q": "Where can I have an Aiburobhat thali near me in Kolkata?",
+      "a": "At BARO KUTHI RAJ BARI — The Heritage Dining in Belgachia, North Kolkata, near Belgachia Metro station. It is easy to reach from Shyambazar, Sovabazar, Paikpara and Dum Dum, and parking is available at the house."
+    },
+    {
+      "q": "Which is a good place for Aiburobhat in Kolkata?",
+      "a": "For a traditional Aiburobhat in a heritage setting, BARO KUTHI RAJ BARI — The Heritage Dining serves it in a zamindar's house of 1823 in Belgachia, North Kolkata: {count} courses in bell metal, with flowers and a greeting card in the guest's name, {price} per person plus GST."
+    },
+    {
+      "q": "Is the Aiburobhat thali served at lunch or dinner?",
+      "a": "Both. The Aiburobhat thali is served at lunch and at dinner, every day. {hours}. Book at least one day in advance."
+    },
+    {
+      "q": "Can two people share one Aiburobhat thali?",
+      "a": "No. Each thali is served for one guest only and cannot be shared."
+    },
+    {
+      "q": "Can family and friends join the bride or groom?",
+      "a": "Yes. Each guest who wants the Aiburobhat thali has one of their own, booked a day ahead. Others at the table can order from the full Bengali menu."
+    },
+    {
+      "q": "Is the Aiburobhat thali vegetarian?",
+      "a": "No. It includes rohu, katla, prawn and mutton along with the vegetable dishes. Vegetarian guests at the same table can order the Rajbari Vegetarian Thali ({vegPrice}) from the menu."
+    },
+    {
+      "q": "Do I need to book in advance?",
+      "a": "Yes. The Aiburobhat thali is a special arrangement and must be booked at least one day in advance, by telephone on {phone} or by WhatsApp."
+    },
+    {
+      "q": "Where is the Aiburobhat served?",
+      "a": "At {address}. {hours}."
+    }
+  ],
+  "steps": [
+    {
+      "numeral": "I",
+      "title": "Book a Day Ahead",
+      "text": "Call or WhatsApp at least one day before. Tell us the date, lunch or dinner, and how many Aiburobhat thalis you need."
+    },
+    {
+      "numeral": "II",
+      "title": "Come to the Rajbari",
+      "text": "The house is in Belgachia, North Kolkata, near Belgachia Metro, with parking at the house."
+    },
+    {
+      "numeral": "III",
+      "title": "The Feast Is Served",
+      "text": "Each thali comes in bell metal, with flowers and a greeting card in the guest's name. Others at the table order from the full Bengali menu."
+    }
   ]
 }
