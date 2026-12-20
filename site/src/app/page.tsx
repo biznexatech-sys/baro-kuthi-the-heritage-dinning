@@ -16,7 +16,10 @@ import { TextLink } from '@/components/ui/TextLink';
 import { PageSection, Stack } from '@/components/page/PageSection';
 import { Reservation } from '@/components/page/Reservation';
 
-export const metadata = pageMetadata({ path: '/' });
+export const metadata = pageMetadata({
+  description: 'The restaurant at Baro Kuthi Rajbari, Belgachia: Bengali thalis, fish and mutton in a zamindar’s house of 1823. Open daily for lunch and dinner. See the menu.',
+  path: '/',
+});
 
 // The winter banner's start date comes from the printed winter menu.
 const winterStart = new Date(`${winterMenu.startsOn}T00:00:00+05:30`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' });

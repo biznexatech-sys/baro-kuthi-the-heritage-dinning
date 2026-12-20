@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { menu, signatureDishes, site } from '@/lib/content';
 import { jsonLdScript, menuJsonLd, pageMetadata } from '@/lib/seo';
 import { v } from '@/lib/asset';
@@ -11,11 +12,12 @@ import { CentredNote, PageSection, Stack } from '@/components/page/PageSection';
 import { SectionNav } from '@/components/page/SectionNav';
 import { Reservation } from '@/components/page/Reservation';
 
-export const metadata = pageMetadata({
-  title: 'Menu & Prices',
-  description: 'The full Bengali menu with prices at BARO KUTHI RAJ BARI, Belgachia, Kolkata: starters, fish, ilish and prawn, chicken and mutton, the Zamindari signature collection, Rajbari thalis and desserts.',
+const title = 'Baro Kuthi Rajbari Restaurant Menu with Prices | Kolkata';
+const base = pageMetadata({
+  description: 'The full Baro Kuthi Rajbari restaurant menu with prices: Bengali thalis, starters, fish, ilish, prawn, chicken, mutton, Zamindari signature dishes and desserts.',
   path: '/menu/',
 });
+export const metadata: Metadata = { ...base, title: { absolute: title }, openGraph: { ...base.openGraph, title } };
 
 const SECTIONS = [
   { id: 'the-menu', label: 'The Menu' },

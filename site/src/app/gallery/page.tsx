@@ -14,12 +14,12 @@ const groups = content.groups.map((g) => ({ ...g, photos: g.photos.map((p) => ({
 const cover = groups[0].photos[0];
 
 const base = pageMetadata({
-  title: 'Photos of the Rajbari, Dining Rooms and Food',
   description:
-    'Photos of BARO KUTHI RAJ BARI — The Heritage Dining in Belgachia, Kolkata: the 1823 rajbari and its courtyard, the four dining rooms, and the Bengali dishes and thalis served there.',
+    'Photos of the Baro Kuthi Rajbari restaurant in Belgachia, Kolkata: the 1823 rajbari and courtyard, the four dining rooms, and the Bengali dishes and thalis.',
   path: '/gallery/',
 });
-export const metadata: Metadata = { ...base, openGraph: { ...base.openGraph, images: [{ url: cover.url, alt: cover.alt }] } };
+const title = 'Baro Kuthi Rajbari Photos: The Rajbari, Dining Rooms & Food';
+export const metadata: Metadata = { ...base, title: { absolute: title }, openGraph: { ...base.openGraph, title, images: [{ url: cover.url, alt: cover.alt }] } };
 
 const jsonLd = {
   '@context': 'https://schema.org',
