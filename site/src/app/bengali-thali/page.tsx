@@ -40,12 +40,12 @@ const faqs = content.faqs.map((f) => ({
 const photos = content.photos.map((p) => ({ ...p, url: v(p.src)! }));
 const hero = v('/images/slide1.webp')!;
 
+const title = 'Bengali Thali Restaurant in Kolkata: Menu & Price | Baro Kuthi';
 const base = pageMetadata({
-  title: 'Bengali Thali Restaurant in North Kolkata: Veg, Fish, Chicken, Mutton',
-  description: `Bengali thalis at BARO KUTHI RAJ BARI, a heritage Bengali restaurant in Belgachia, North Kolkata, a short drive from Shyambazar and Hatibagan: vegetarian, katla, pabda, chicken, mutton, ilish and prawn, from ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))} plus GST.`,
+  description: `Seven Bengali thalis at Baro Kuthi Rajbari, Belgachia, North Kolkata: vegetarian, katla, pabda, chicken, mutton, ilish and prawn, from ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))} plus GST.`,
   path: '/bengali-thali/',
 });
-export const metadata: Metadata = { ...base, openGraph: { ...base.openGraph, images: [{ url: photos[0].url, alt: photos[0].alt }] } };
+export const metadata: Metadata = { ...base, title: { absolute: title }, openGraph: { ...base.openGraph, title, images: [{ url: photos[0].url, alt: photos[0].alt }] } };
 
 const jsonLd = {
   '@context': 'https://schema.org',
