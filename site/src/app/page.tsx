@@ -17,7 +17,7 @@ import { PageSection, Stack } from '@/components/page/PageSection';
 import { Reservation } from '@/components/page/Reservation';
 
 export const metadata = pageMetadata({
-  description: 'The restaurant at Baro Kuthi Rajbari, Belgachia: Bengali thalis, fish and mutton in a zamindar’s house of 1823. Open daily for lunch and dinner. See the menu.',
+  description: 'The Bengali restaurant at Baro Kuthi Rajbari, Belgachia, North Kolkata: thalis, fish and mutton in a zamindar’s house of 1823. Open daily, lunch and dinner.',
   path: '/',
 });
 
@@ -52,8 +52,8 @@ export default function HomePage() {
         <PageSection className="overflow-x-clip">
           <StoryBlock
             numeral="I"
-            eyebrow="The Courtyard"
-            title="A Rajbari Restaurant in a House of 1823"
+            eyebrow="বড়কুঠি রাজবাড়ি · The Courtyard"
+            title="A Bengali Restaurant in a Rajbari of 1823"
             image={v('/images/courtyard.webp')}
             imageShape="landscape"
             imageAlt="The Baro Kuthi courtyard at night: the white façade strung with lights, lantern-lit tables under umbrellas"
@@ -68,6 +68,10 @@ export default function HomePage() {
             action={{ label: 'Read the full story', href: '/story/' }}
           >
             <p>{story.homeExcerpt}</p>
+            <p>
+              The kitchen cooks traditional Bengali food: ilish, pabda and prawn, mutton kosha, and <Link href="/bengali-thali/">seven Bengali thalis</Link>. The house is
+              in Belgachia, North Kolkata, <Link href="/visit/">near Belgachia Metro</Link> and a short drive from Shyambazar and Hatibagan.
+            </p>
             <p>
               Dine in one of <Link href="/rooms/">four rooms named for the history of the house</Link>, or book the{' '}
               <Link href="/aiburobhat/">Aiburobhat thali</Link> before a wedding.
