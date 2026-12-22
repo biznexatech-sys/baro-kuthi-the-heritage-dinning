@@ -1,5 +1,6 @@
 import { menu, menuItems, occasions, site } from '@/lib/content';
-import { faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { cx, romanNumerals } from '@/lib/utils';
 import { Hero } from '@/components/sections/Hero';
@@ -97,6 +98,11 @@ export default function OccasionsPage() {
                   WhatsApp
                 </TextLink>
                 <TextLink href="/rooms/">See the rooms</TextLink>
+                {o.links?.map((l) => (
+                  <TextLink key={l.href} href={l.href}>
+                    {l.label}
+                  </TextLink>
+                ))}
               </div>
             </div>
           </article>
@@ -129,6 +135,9 @@ export default function OccasionsPage() {
             <Button variant="on-dark" href={site.phone.href}>
               Telephone the Host · {site.phone.display}
             </Button>
+            <TextLink tone="dark" href="/visit/">
+              Directions and parking
+            </TextLink>
           </div>
         </Stack>
       </PageSection>
@@ -152,6 +161,7 @@ export default function OccasionsPage() {
 
       <Reservation />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.occasions))} />
     </div>
   );
 }

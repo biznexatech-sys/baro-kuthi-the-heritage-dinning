@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import content from '@/content/bengali-thali.json';
 import { menu, site } from '@/lib/content';
-import { faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { Hero } from '@/components/sections/Hero';
 import { Button } from '@/components/ui/Button';
@@ -96,6 +98,10 @@ export default function BengaliThaliPage() {
           <p className="pg-thali__bn" lang="bn">
             {category.intro?.bn}
           </p>
+          <p className="pg-link-line">
+            Baro Kuthi is a <Link href="/">Bengali restaurant in Belgachia</Link>, and every thali is served at the table in one of the{' '}
+            <Link href="/rooms/">rajbari dining rooms</Link>.
+          </p>
         </Stack>
       </PageSection>
 
@@ -118,7 +124,9 @@ export default function BengaliThaliPage() {
           <div className="pg-steps__cta">
             <div className="pg-inline-links">
               <TextLink href="/menu/">See the full menu with prices</TextLink>
-              <TextLink href="/gallery/">See photos of the food</TextLink>
+              <TextLink href="/gallery/">Photos of our Bengali thalis</TextLink>
+              <TextLink href="/occasions/#birthday-feast">The Janmodin birthday thali</TextLink>
+              <TextLink href="/winter-menu/">The winter menu, with nolen gur</TextLink>
               <TextLink href="/visit/">Getting here, near Belgachia Metro</TextLink>
             </div>
           </div>
@@ -153,6 +161,7 @@ export default function BengaliThaliPage() {
       <Reservation />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.thali))} />
     </div>
   );
 }

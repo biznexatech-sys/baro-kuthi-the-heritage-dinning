@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { faqs, site } from '@/lib/content';
-import { faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { PhoneIcon } from '@/lib/utils';
 import { Hero } from '@/components/sections/Hero';
@@ -128,7 +130,7 @@ export default function VisitPage() {
         </ul>
       </PageSection>
 
-      <PageSection tone="alt">
+      <PageSection tone="alt" id="getting-here">
         <div className="pg-findus">
           <div className="pg-findus__map">
             <MapEmbed src={site.mapEmbed} address={site.address.lines.join(', ')} />
@@ -148,6 +150,14 @@ export default function VisitPage() {
                 </li>
               ))}
             </ul>
+            <p className="pg-link-line pg-link-line--start">
+              Baro Kuthi is a <Link href="/rooms/">rajbari restaurant</Link> in Belgachia: a <Link href="/">Bengali restaurant near Belgachia Metro</Link>, a
+              short drive from Shyambazar, Hatibagan and Lake Town. Come for a <Link href="/bengali-thali/">Bengali thali</Link> at lunch or dinner.
+            </p>
+            <div className="pg-inline-links pg-inline-links--start">
+              <TextLink href="/gallery/">Photos of the gate and courtyard</TextLink>
+              <TextLink href="/menu/">Menu with prices</TextLink>
+            </div>
           </div>
         </div>
       </PageSection>
@@ -163,7 +173,7 @@ export default function VisitPage() {
                   <span className="pg-faq-item__mark" aria-hidden="true" />
                 </summary>
                 <p className="pg-faq-item__a">{f.a}</p>
-                {f.link && (
+                {f.link && f.link.href !== '/visit/' && (
                   <TextLink href={f.link.href} className="pg-faq-item__link">
                     {f.link.label}
                   </TextLink>
@@ -176,6 +186,7 @@ export default function VisitPage() {
 
       <Reservation />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.visit))} />
     </div>
   );
 }

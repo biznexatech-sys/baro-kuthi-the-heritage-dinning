@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import content from '@/content/aiburobhat.json';
 import { menu, menuItems, site } from '@/lib/content';
-import { faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, faqJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { aiburobhatTeaser, videoSources } from '@/lib/video';
 import { Hero } from '@/components/sections/Hero';
@@ -119,6 +120,8 @@ export default function AiburobhatPage() {
               <TextLink href="/menu/">See the full menu</TextLink>
               <TextLink href="/bengali-thali/">The everyday Bengali thalis</TextLink>
               <TextLink href="/rooms/">See the dining rooms</TextLink>
+              <TextLink href="/gallery/">Photos of the rajbari</TextLink>
+              <TextLink href="/story/">The history of the house</TextLink>
               <TextLink href="/visit/">Getting here, near Belgachia Metro</TextLink>
               <TextLink href="/occasions/">Family celebrations</TextLink>
             </div>
@@ -213,6 +216,7 @@ export default function AiburobhatPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(videoJsonLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.aiburobhat))} />
     </div>
   );
 }

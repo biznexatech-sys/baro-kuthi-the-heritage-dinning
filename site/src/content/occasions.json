@@ -40,6 +40,16 @@
           "label": "When",
           "value": "Evenings, by arrangement"
         }
+      ],
+      "links": [
+        {
+          "label": "Menu with prices",
+          "href": "/menu/"
+        },
+        {
+          "label": "Photos of the rooms",
+          "href": "/gallery/"
+        }
       ]
     },
     {
@@ -61,6 +71,16 @@
         {
           "label": "For",
           "value": "Birthdays, anniversaries, annaprashan"
+        }
+      ],
+      "links": [
+        {
+          "label": "A family restaurant in North Kolkata",
+          "href": "/"
+        },
+        {
+          "label": "The Bengali thali",
+          "href": "/bengali-thali/"
         }
       ]
     },

@@ -69,12 +69,13 @@ export default function HomePage() {
           >
             <p>{story.homeExcerpt}</p>
             <p>
-              The kitchen cooks traditional Bengali food: ilish, pabda and prawn, mutton kosha, and <Link href="/bengali-thali/">seven Bengali thalis</Link>. The house is
-              in Belgachia, North Kolkata, <Link href="/visit/">near Belgachia Metro</Link> and a short drive from Shyambazar and Hatibagan.
+              The kitchen cooks traditional Bengali food: ilish, pabda and prawn, <Link href="/menu/#signature">mutton kosha</Link>, and <Link href="/bengali-thali/">seven Bengali thalis</Link>. The house is
+              in Belgachia, North Kolkata, near Belgachia Metro and{' '}
+              <Link href="/visit/#getting-here">a short drive from Shyambazar and Hatibagan</Link>.
             </p>
             <p>
-              Dine in one of <Link href="/rooms/">four rooms named for the history of the house</Link>, or book the{' '}
-              <Link href="/aiburobhat/">Aiburobhat thali</Link> before a wedding.
+              Dine in one of the <Link href="/rooms/">four rajbari dining rooms</Link>, named for the history of the house, or book the{' '}
+              <Link href="/aiburobhat/">Aiburobhat thali</Link> before a wedding. See <Link href="/gallery/">photos of the rajbari</Link> before you come.
             </p>
           </StoryBlock>
         </PageSection>

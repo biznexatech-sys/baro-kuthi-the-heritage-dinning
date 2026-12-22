@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { winterMenu, site } from '@/lib/content';
-import { faqJsonLd, jsonLdScript, menuJsonLd, pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, faqJsonLd, jsonLdScript, menuJsonLd, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { videoSources, winterTeaser } from '@/lib/video';
 import { Hero } from '@/components/sections/Hero';
@@ -132,6 +133,7 @@ export default function WinterMenuPage() {
               <TextLink href="/bengali-thali/">The Bengali thalis</TextLink>
               <TextLink href="/rooms/">The dining rooms</TextLink>
               <TextLink href="/visit/">Getting here, near Belgachia Metro</TextLink>
+              <TextLink href="/">Baro Kuthi Rajbari, Belgachia</TextLink>
             </div>
           </div>
         </Stack>
@@ -158,6 +160,7 @@ export default function WinterMenuPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(menuJsonLd(winterMenu.categories, 'Winter Special Menu', '/winter-menu/', winterMenu.startsOn))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faqs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(videoJsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.winter))} />
     </div>
   );
 }

@@ -367,6 +367,18 @@
 .pg-inline-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4) var(--space-6); }
 .pg-faq-item__link { margin-top: var(--space-3); }
 .bk-story p a { color: var(--terracotta); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--copper); }
+/* A sentence that carries links between pages: body type, centred under a section (left-aligned beside the map). */
+.pg-link-line { margin: 0 auto; max-width: var(--reading, 68ch); font: 400 var(--fs-body)/var(--lh-body) var(--font-serif); letter-spacing: var(--ls-body); color: var(--ink); text-align: center; text-wrap: pretty; }
+.pg-link-line--start { margin: var(--space-6) 0 0; text-align: left; }
+.pg-link-line--dark { color: var(--parchment); }
+.pg-link-line a, .pg-rooms-note a { color: var(--terracotta); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--copper); }
+.pg-link-line--dark a, .pg-rooms-note a { color: inherit; }
+.pg-inline-links--start { justify-content: flex-start; margin-top: var(--space-4); }
+/* Footer "Explore the House" — one link to every page, in a wrapping row above the copyright line. */
+.bk-footer__explore { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid color-mix(in srgb, var(--copper) 35%, transparent); }
+.bk-footer__explore-list { display: flex; flex-wrap: wrap; gap: 10px var(--space-6); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.bk-footer__explore-list a { font: 400 17px/1.5 var(--font-serif); color: var(--parchment); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--copper) 45%, transparent); transition: color var(--dur-fast) var(--ease-heritage), border-color var(--dur-fast) var(--ease-heritage); }
+.bk-footer__explore-list a:hover { color: var(--copper); border-color: var(--copper); }
 
 /* Gallery (/gallery/) — a grid of photos; portrait photos span two rows so the grid keeps its rhythm. */
 .pg-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(180px, 20vw, 280px); grid-auto-flow: dense; gap: var(--space-5); width: 100%; max-width: 1200px; margin: 0 auto; padding: 0; list-style: none; }

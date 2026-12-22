@@ -12,6 +12,7 @@ export type NavLink = { label: string; href: string };
 export const LEFT_LINKS: NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'The Menu', href: '/menu/' },
+  { label: 'Bengali Thali', href: '/bengali-thali/' },
   { label: 'The Rooms', href: '/rooms/' },
 ];
 export const RIGHT_LINKS: NavLink[] = [
