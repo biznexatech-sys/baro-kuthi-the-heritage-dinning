@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import content from '@/content/gallery.json';
 import { site } from '@/lib/content';
-import { jsonLdScript, pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { Hero } from '@/components/sections/Hero';
 import { Button } from '@/components/ui/Button';
@@ -72,13 +73,17 @@ export default function GalleryPage() {
             </ul>
             {g.id === 'rooms' && (
               <div className="pg-steps__cta">
-                <TextLink href="/rooms/">Read about each room</TextLink>
+                <div className="pg-inline-links">
+                  <TextLink href="/rooms/">The rajbari’s four dining rooms</TextLink>
+                  <TextLink href="/occasions/">Private dining and birthdays</TextLink>
+                </div>
               </div>
             )}
             {g.id === 'food' && (
               <div className="pg-steps__cta">
                 <div className="pg-inline-links">
                   <TextLink href="/menu/">See the menu with prices</TextLink>
+                  <TextLink href="/bengali-thali/">The Bengali thalis</TextLink>
                   <TextLink href="/aiburobhat/">The Aiburobhat thali</TextLink>
                 </div>
               </div>
@@ -92,11 +97,15 @@ export default function GalleryPage() {
           <Button variant="on-dark" href="/story/">
             Read the Story of the House
           </Button>
+          <TextLink tone="dark" href="/visit/">
+            How to find the rajbari
+          </TextLink>
         </CentredNote>
       </PageSection>
 
       <Reservation />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(jsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.gallery))} />
     </div>
   );
 }

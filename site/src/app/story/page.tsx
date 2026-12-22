@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site, story } from '@/lib/content';
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { cx } from '@/lib/utils';
 import { Hero } from '@/components/sections/Hero';
@@ -94,7 +96,13 @@ export default function StoryPage() {
       </PageSection>
 
       <PageSection tone="band" className="py-[clamp(72px,8vw,120px)]!">
-        <CentredNote line={<span className="pg-rooms-note">The story continues at the table.</span>}>
+        <CentredNote
+          line={
+            <span className="pg-rooms-note">
+              The story continues at the table, in a <Link href="/">Bengali restaurant in North Kolkata</Link>.
+            </span>
+          }
+        >
           <div className="pg-story-cta">
             <Button variant="on-dark" href="/menu/">
               View the Menu
@@ -104,18 +112,25 @@ export default function StoryPage() {
             </Button>
           </div>
           <TextLink tone="dark" href="/rooms/">
-            See the rooms named for this history
+            Dine in the rajbari’s rooms
+          </TextLink>
+          <TextLink tone="dark" href="/bengali-thali/">
+            Bengali thalis, served the old way
           </TextLink>
           <TextLink tone="dark" href="/aiburobhat/">
             Aiburobhat thali, the feast before a wedding
           </TextLink>
           <TextLink tone="dark" href="/gallery/">
-            See photos of the house
+            Photos of the rajbari
+          </TextLink>
+          <TextLink tone="dark" href="/visit/">
+            How to reach the rajbari
           </TextLink>
         </CentredNote>
       </PageSection>
 
       <Reservation />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.story))} />
     </div>
   );
 }

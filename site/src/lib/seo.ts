@@ -106,6 +106,18 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
   };
 }
 
+/** `BreadcrumbList` JSON-LD for an inner page: Home › the page. Lets Google show "Baro Kuthi › Bengali Thali" in results. */
+export function breadcrumbJsonLd(page: { crumb: string; href: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: page.crumb, item: abs(page.href) },
+    ],
+  };
+}
+
 /** Serialises JSON-LD safely for an inline <script>. */
 export function jsonLdScript(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, '\\u003c') };

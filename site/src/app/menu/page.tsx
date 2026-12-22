@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { menu, signatureDishes, site } from '@/lib/content';
-import { jsonLdScript, menuJsonLd, pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, jsonLdScript, menuJsonLd, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { Hero } from '@/components/sections/Hero';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -59,6 +61,10 @@ export default function MenuPage() {
         <Stack>
           <SectionHeading align="center" numeral="II" eyebrow="From the Kitchens" title="Signature Dishes" lead="The dishes the house is known for." />
           <SignatureDishes dishes={signatureDishes} currency="₹" />
+          <p className="pg-link-line">
+            Every dish is cooked in the house kitchen at Baro Kuthi, a <Link href="/">Bengali restaurant in North Kolkata</Link>. See{' '}
+            <Link href="/gallery/">photos of the dishes</Link> and the rooms they are served in.
+          </p>
         </Stack>
       </PageSection>
 
@@ -78,7 +84,7 @@ export default function MenuPage() {
           <div className="pg-inline-links">
             <TextLink href="/bengali-thali/">The seven Bengali thalis</TextLink>
             <TextLink href="/occasions/#birthday-feast">The Janmodin birthday thali</TextLink>
-            <TextLink href="/rooms/">The four dining rooms</TextLink>
+            <TextLink href="/rooms/">The rajbari’s dining rooms</TextLink>
             <TextLink href="/visit/">Hours and directions</TextLink>
           </div>
         </CentredNote>
@@ -95,6 +101,7 @@ export default function MenuPage() {
       )}
       <Reservation />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(menuJsonLd())} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.menu))} />
     </div>
   );
 }

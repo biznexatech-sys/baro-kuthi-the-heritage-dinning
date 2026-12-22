@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { housePages, rooms, site } from '@/lib/content';
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from '@/lib/seo';
+import { pages } from '@/lib/links';
 import { v } from '@/lib/asset';
 import { cx, romanNumerals } from '@/lib/utils';
 import { Hero } from '@/components/sections/Hero';
@@ -44,10 +46,14 @@ export default function RoomsPage() {
         <Stack>
           <SectionHeading tone="dark" align="center" eyebrow="Baro Kuthi Rajbari" title="Our Story" lead="The house, its history, and the Bengali table it keeps." />
           <HousePages pages={housePages} />
+          <p className="pg-link-line pg-link-line--dark">
+            <Link href="/">Baro Kuthi Rajbari</Link> is in Belgachia, North Kolkata, <Link href="/visit/">near Belgachia Metro</Link>. At the table, order a{' '}
+            <Link href="/bengali-thali/">Bengali thali</Link>, or the <Link href="/aiburobhat/">Aiburobhat thali</Link> booked a day ahead.
+          </p>
           <div className="pg-steps__cta">
             <div className="pg-inline-links">
               <TextLink tone="dark" href="/story/">Read the full story of the house</TextLink>
-              <TextLink tone="dark" href="/gallery/">See photos of the house and rooms</TextLink>
+              <TextLink tone="dark" href="/gallery/">Baro Kuthi Rajbari photos</TextLink>
             </div>
           </div>
         </Stack>
@@ -132,6 +138,7 @@ export default function RoomsPage() {
       </PageSection>
 
       <Reservation />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(pages.rooms))} />
     </div>
   );
 }

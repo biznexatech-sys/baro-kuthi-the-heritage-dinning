@@ -3,6 +3,7 @@ import { cx, lalpaarStyle, renderMotif } from '@/lib/utils';
 import type { LabelValue } from '@/lib/content';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { TextLink } from '@/components/ui/TextLink';
+import { exploreLinks } from '@/lib/links';
 
 export type FooterProps = {
   address: string[];
@@ -117,18 +118,6 @@ export function Footer({
                 />
               </Link>
             )}
-            <TextLink tone="dark" href="/bengali-thali/">
-              Bengali Thali
-            </TextLink>
-            <TextLink tone="dark" href="/aiburobhat/">
-              Aiburobhat Thali
-            </TextLink>
-            <TextLink tone="dark" href="/winter-menu/">
-              Winter Menu
-            </TextLink>
-            <TextLink tone="dark" href="/gallery/">
-              Photos
-            </TextLink>
             <TextLink tone="dark" href={banquetHref}>
               {banquetLabel}
             </TextLink>
@@ -154,6 +143,18 @@ export function Footer({
             )}
           </section>
         </div>
+        <nav className="bk-footer__explore" aria-label="Explore the house">
+          <Eyebrow tone="dark" as="h2">
+            Explore the House
+          </Eyebrow>
+          <ul className="bk-footer__explore-list">
+            {exploreLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="bk-footer__legal">
           <p className="bk-footer__copy">© {year} · BARO KUTHI RAJ BARI · The Heritage Dining</p>
           <p className="bk-footer__credit">
