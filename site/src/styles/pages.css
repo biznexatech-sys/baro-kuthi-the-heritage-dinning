@@ -451,3 +451,30 @@
   .pg-home-winter .bk-btn--on-dark { color: var(--terracotta); border-color: var(--terracotta); }
   .pg-home-winter .bk-btn--on-dark:hover, .pg-home-winter .bk-btn--on-dark:focus-visible { background: var(--terracotta); color: var(--parchment); }
 }
+
+/* ── Header: "The Menu" dropdown (desktop) and its nested list in the full-screen menu (mobile) ──────── */
+/* The sub-links are always in the HTML (hidden with CSS), so search engines read them on every page. */
+.bk-header__drop { position: relative; display: inline-flex; align-items: center; }
+.bk-header__drop-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; min-height: var(--touch-min); margin: 0 -8px 0 2px; padding: 0; border: 0; background: none; color: var(--terracotta); cursor: pointer; transition: color var(--dur-fast) var(--ease-heritage); }
+.bk-header__drop-btn svg { transition: transform var(--dur-fast) var(--ease-heritage); }
+.bk-header__drop.is-open .bk-header__drop-btn svg { transform: rotate(180deg); }
+.bk-header.is-inverted .bk-header__drop-btn { color: var(--parchment); }
+.bk-header__sub { position: absolute; top: calc(100% + 6px); left: -22px; z-index: 60; min-width: 240px; margin: 0; padding: 8px 0; list-style: none; background: var(--parchment); border: 1px solid color-mix(in srgb, var(--copper) 45%, transparent); border-top: 2px solid var(--copper); box-shadow: 0 18px 36px -18px rgba(60, 22, 12, .45); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--dur-fast) var(--ease-heritage), transform var(--dur-fast) var(--ease-heritage), visibility 0s linear var(--dur-fast); }
+.bk-header__sub::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10px; }
+.bk-header__drop.is-open .bk-header__sub { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-fast) var(--ease-heritage), transform var(--dur-fast) var(--ease-heritage), visibility 0s; }
+@media (hover: hover) {
+  .bk-header__drop:hover .bk-header__sub { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-fast) var(--ease-heritage), transform var(--dur-fast) var(--ease-heritage), visibility 0s; }
+  .bk-header__drop:hover .bk-header__drop-btn svg { transform: rotate(180deg); }
+}
+.bk-header__sublink { display: block; padding: 11px 22px; font: var(--fw-medium) 15px/1.3 var(--font-nav); letter-spacing: .02em; color: var(--terracotta); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease-heritage), color var(--dur-fast) var(--ease-heritage); }
+.bk-header__sublink:hover, .bk-header__sublink:focus-visible { color: var(--terracotta); background: color-mix(in srgb, var(--copper) 18%, transparent); }
+.bk-header__sublink.is-active { text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: 5px; }
+.bk-header.is-inverted .bk-header__sub { background: var(--terracotta-deep); }
+.bk-header.is-inverted .bk-header__sublink, .bk-header.is-inverted .bk-header__sublink:hover { color: var(--parchment); }
+@media (min-width: 1600px) {
+  .bk-header__sublink { font-size: clamp(15px, .8vw, 19px); }
+}
+
+.bk-menu__sub { display: flex; flex-direction: column; margin: -6px 0 10px; padding: 0 0 0 62px; list-style: none; }
+.bk-menu__sublink { display: flex; align-items: center; min-height: 44px; font: var(--fw-medium) clamp(17px, 4.6vw, 21px)/1.2 var(--font-nav); letter-spacing: .01em; color: color-mix(in srgb, var(--parchment) 82%, transparent); text-decoration: none; }
+.bk-menu__sublink:hover, .bk-menu__sublink.is-active { color: var(--copper); }

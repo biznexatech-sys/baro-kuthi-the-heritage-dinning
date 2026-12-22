@@ -6,13 +6,18 @@ import { cx, lalpaarStyle, PhoneIcon, romanNumerals, BREAKPOINTS } from '@/lib/u
 import { useMediaQuery } from '@/lib/hooks';
 import type { Phone } from '@/lib/content';
 import { Button } from '@/components/ui/Button';
+import { pages } from '@/lib/links';
 
-export type NavLink = { label: string; href: string };
+/** `children` opens a dropdown under the link (desktop) and a nested list in the full-screen menu (mobile). */
+export type NavLink = { label: string; href: string; children?: NavLink[] };
 
 export const LEFT_LINKS: NavLink[] = [
   { label: 'Home', href: '/' },
-  { label: 'The Menu', href: '/menu/' },
-  { label: 'Bengali Thali', href: '/bengali-thali/' },
+  {
+    label: 'The Menu',
+    href: '/menu/',
+    children: [pages.menu, pages.thali, pages.aiburobhat, pages.winter].map(({ label, href }) => ({ label, href })),
+  },
   { label: 'The Rooms', href: '/rooms/' },
 ];
 export const RIGHT_LINKS: NavLink[] = [
@@ -32,6 +37,7 @@ export type HeaderProps = {
 };
 
 const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
+const subId = (href: string) => 'nav-sub-' + (href.replace(/\W+/g, '') || 'home');
 
 /**
  * §9.2 — sticky, 88px → 64px after 120px of scroll. Both the desktop bar and the mobile bar are rendered;
@@ -47,6 +53,9 @@ export function Header({ phone, leftLinks = LEFT_LINKS, rightLinks = RIGHT_LINKS
   const desktop = useMediaQuery(`(min-width: ${BREAKPOINTS.header}px)`);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  // Which desktop dropdown is open by click or keyboard (hover opens it in CSS).
+  const [sub, setSub] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 120);
@@ -71,7 +80,28 @@ export function Header({ phone, leftLinks = LEFT_LINKS, rightLinks = RIGHT_LINKS
   }, [pathname]);
 
   // Close the menu on navigation and when the viewport grows into the desktop header.
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setSub(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!sub) return undefined;
+    const onDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setSub(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      navRef.current?.querySelector<HTMLButtonElement>(`[aria-controls="${subId(sub)}"]`)?.focus();
+      setSub(null);
+    };
+    document.addEventListener('pointerdown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [sub]);
   useEffect(() => {
     if (desktop) setOpen(false);
   }, [desktop]);
@@ -98,11 +128,43 @@ export function Header({ phone, leftLinks = LEFT_LINKS, rightLinks = RIGHT_LINKS
   const tab = open ? 0 : -1;
   const all = [...leftLinks, ...rightLinks];
 
-  const navLink = (l: NavLink) => (
-    <Link key={l.href} href={l.href} className={cx('bk-header__link', isActive(l.href) && 'is-active')} aria-current={isActive(l.href) ? 'page' : undefined}>
-      {l.label}
-    </Link>
-  );
+  const inSection = (l: NavLink) => isActive(l.href) || !!l.children?.some((c) => isActive(c.href));
+
+  const navLink = (l: NavLink) => {
+    const link = (
+      <Link key={l.href} href={l.href} className={cx('bk-header__link', inSection(l) && 'is-active')} aria-current={isActive(l.href) ? 'page' : undefined}>
+        {l.label}
+      </Link>
+    );
+    if (!l.children?.length) return link;
+    const id = subId(l.href);
+    const shown = sub === l.href;
+    return (
+      <div
+        key={l.href}
+        className={cx('bk-header__drop', shown && 'is-open')}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSub(null);
+        }}
+      >
+        {link}
+        <button type="button" className="bk-header__drop-btn" aria-expanded={shown} aria-controls={id} aria-label={`More in ${l.label}`} onClick={() => setSub(shown ? null : l.href)}>
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <ul id={id} className="bk-header__sub">
+          {l.children.map((c) => (
+            <li key={c.href}>
+              <Link className={cx('bk-header__sublink', isActive(c.href) && 'is-active')} href={c.href} aria-current={isActive(c.href) ? 'page' : undefined}>
+                {c.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
   const logo = (src: string, extra?: string) => (
     <img className={cx('bk-header__logo', extra)} src={src} alt={extra ? '' : 'BARO KUTHI RAJ BARI — The Heritage Dining'} width={365} height={220} decoding="async" />
   );
@@ -126,7 +188,7 @@ export function Header({ phone, leftLinks = LEFT_LINKS, rightLinks = RIGHT_LINKS
         <div className="bk-header__bar">
           <div className="bk-header__inner">
             {brand('light')}
-            <nav className="bk-header__nav" aria-label="Primary">
+            <nav ref={navRef} className="bk-header__nav" aria-label="Primary">
               {all.map(navLink)}
             </nav>
             <a className="bk-header__cta" href={phone.href} aria-label={'Call the house — ' + phone.display}>
@@ -170,6 +232,19 @@ export function Header({ phone, leftLinks = LEFT_LINKS, rightLinks = RIGHT_LINKS
                   <span className="bk-menu__num">{romanNumerals[i]}</span>
                   <span>{l.label}</span>
                 </Link>
+                {l.children && (
+                  <ul className="bk-menu__sub">
+                    {l.children
+                      .filter((c) => c.href !== l.href)
+                      .map((c) => (
+                        <li key={c.href}>
+                          <Link className={cx('bk-menu__sublink', isActive(c.href) && 'is-active')} href={c.href} tabIndex={tab} onClick={() => setOpen(false)}>
+                            {c.label}
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>
