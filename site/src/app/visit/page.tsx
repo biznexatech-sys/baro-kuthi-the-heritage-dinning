@@ -14,9 +14,10 @@ import { OpenStatus } from '@/components/page/OpenStatus';
 import { PageSection, Stack } from '@/components/page/PageSection';
 import { Reservation } from '@/components/page/Reservation';
 
-const title = 'Baro Kuthi Rajbari Restaurant: Location, Hours & Parking';
+// Starts with the topic, not the restaurant's name: Home is the page for name searches.
+const title = 'Location, Hours & Parking | Baro Kuthi';
 const base = pageMetadata({
-  description: 'Find the Baro Kuthi Rajbari restaurant on Khudiram Bose Sarani, Belgachia, near Belgachia Metro: lunch and dinner hours, directions, parking and when to book.',
+  description: 'How to reach Baro Kuthi on Khudiram Bose Sarani, Belgachia, near Belgachia Metro: lunch and dinner hours, directions, parking and when to book.',
   path: '/visit/',
 });
 export const metadata: Metadata = { ...base, title: { absolute: title }, openGraph: { ...base.openGraph, title } };
@@ -151,7 +152,7 @@ export default function VisitPage() {
               ))}
             </ul>
             <p className="pg-link-line pg-link-line--start">
-              Baro Kuthi is a <Link href="/rooms/">rajbari restaurant</Link> in Belgachia: a <Link href="/">Bengali restaurant near Belgachia Metro</Link>, a
+              <Link href="/">Baro Kuthi Rajbari</Link> is a <Link href="/rooms/">rajbari restaurant</Link> in Belgachia, near Belgachia Metro and a
               short drive from Shyambazar, Hatibagan and Lake Town. Come for a <Link href="/bengali-thali/">Bengali thali</Link> at lunch or dinner.
             </p>
             <div className="pg-inline-links pg-inline-links--start">

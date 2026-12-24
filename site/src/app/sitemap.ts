@@ -3,11 +3,27 @@ import { site } from '@/lib/content';
 
 export const dynamic = 'force-static';
 
-const ROUTES = ['/', '/story/', '/menu/', '/rooms/', '/occasions/', '/bengali-thali/', '/aiburobhat/', '/winter-menu/', '/gallery/', '/visit/'];
+/**
+ * Each page with the date its content last changed. Update a page's date when its text, prices or links change,
+ * and only then: Google ignores lastmod on a site where the dates are not true.
+ */
+const ROUTES: Record<string, string> = {
+  '/': '2026-12-25',
+  '/story/': '2026-12-22',
+  '/menu/': '2026-12-22',
+  '/rooms/': '2026-12-22',
+  '/occasions/': '2026-12-22',
+  '/bengali-thali/': '2026-12-22',
+  '/aiburobhat/': '2026-12-22',
+  '/winter-menu/': '2026-12-22',
+  '/gallery/': '2026-12-22',
+  '/visit/': '2026-12-25',
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map((path) => ({
+  return Object.entries(ROUTES).map(([path, lastModified]) => ({
     url: new URL(path, site.url).toString(),
+    lastModified,
     changeFrequency: path === '/menu/' || path === '/winter-menu/' ? 'monthly' : 'yearly',
     priority: path === '/' ? 1 : 0.8,
   }));
