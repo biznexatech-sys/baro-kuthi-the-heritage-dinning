@@ -41,8 +41,8 @@ export default function HomePage() {
             { src: v('/images/slide3.webp')!, alt: 'The rooftop terrace and courtyard from above at night' },
           ]}
           alpona
-          eyebrow="Est. 1823 · Belgachia, North Kolkata"
-          title="The Rajbari Table"
+          eyebrow="The Rajbari Table · Belgachia, North Kolkata"
+          title="Baro Kuthi Rajbari"
           lead="A Bengali restaurant in a zamindar’s house of 1823. Lunch from 12 noon, dinner from 7 pm."
           primaryAction={{ label: 'Call the House', href: site.phone.href }}
           secondaryAction={{ label: 'View the Menu', href: '/menu/' }}
