@@ -16,6 +16,7 @@ export const pages = {
   gallery: { href: '/gallery/', label: 'Baro Kuthi Rajbari Photos', crumb: 'Photos' },
   occasions: { href: '/occasions/', label: 'Birthdays and Private Dining', crumb: 'Occasions' },
   visit: { href: '/visit/', label: 'Location, Hours and Parking', crumb: 'Visit' },
+  blog: { href: '/blog/', label: 'Journal: Bengali Food and Traditions', crumb: 'Journal' },
 } satisfies Record<string, SitePage>;
 
 /** Footer "Explore the house" list, in reading order. */
@@ -30,4 +31,5 @@ export const exploreLinks: SitePage[] = [
   pages.gallery,
   pages.occasions,
   pages.visit,
+  pages.blog,
 ];
