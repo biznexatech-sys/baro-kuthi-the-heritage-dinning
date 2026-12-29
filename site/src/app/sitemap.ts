@@ -18,6 +18,8 @@ const ROUTES: Record<string, string> = {
   '/winter-menu/': '2026-12-22',
   '/gallery/': '2026-12-22',
   '/visit/': '2026-12-25',
+  '/blog/': '2026-12-29',
+  '/blog/what-is-aiburobhat/': '2026-12-29',
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
