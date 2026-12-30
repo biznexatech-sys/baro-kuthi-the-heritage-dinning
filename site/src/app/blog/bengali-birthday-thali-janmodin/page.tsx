@@ -49,11 +49,11 @@ const faqs = [
   },
   {
     q: 'What are the five bhaja on a birthday plate?',
-    a: 'Pancha bhaja means five fried items. The mix changes from home to home, but potato, aubergine, pumpkin, pointed gourd (potol) and bitter gourd are common.',
+    a: 'Panch bhaja means five fried items. The mix changes from home to home, but potato, aubergine, pumpkin, pointed gourd (potol) and bitter gourd are common.',
   },
   {
     q: 'What is on a Bengali birthday thali menu?',
-    a: 'Usually luchi or rice, pancha bhaja, shukto, dal, a vegetable dish, a fish head and a fish curry, sometimes mutton, chutney, payesh and sweets. Families change the list to suit the birthday person.',
+    a: 'Usually luchi or rice, panch bhaja, shukto, dal, a vegetable dish, a fish head and a fish curry, sometimes mutton, chutney, payesh and sweets. Families change the list to suit the birthday person.',
   },
   {
     q: 'What does Janmodin mean?',
@@ -146,13 +146,13 @@ export default function BengaliBirthdayThaliPage() {
           </ul>
 
           <h2>What goes on a Bengali birthday thali?</h2>
-          <p>The plate is bigger than an everyday meal, but it follows the same order, from bitter to sweet. A typical birthday thali menu has:</p>
+          <p>The plate is bigger than an everyday meal, and families fill it with their own favourites. A typical birthday thali menu has:</p>
           <ol>
             <li>
               <strong>Rice or luchi.</strong> White rice with a little ghee, and on many plates luchi or a sweet pulao.
             </li>
             <li>
-              <strong>Pancha bhaja.</strong> Five fried items, such as potato, aubergine, pumpkin, pointed gourd (potol) and bitter gourd.
+              <strong>Panch bhaja.</strong> Five fried items, such as potato, aubergine, pumpkin, pointed gourd (potol) and bitter gourd.
             </li>
             <li>
               <strong>Shukto and dal.</strong> A mild, slightly bitter shukto, then moong dal.

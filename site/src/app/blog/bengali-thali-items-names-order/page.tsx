@@ -62,11 +62,11 @@ const faqs = [
   },
   {
     q: 'What is the difference between a Bengali fish thali and a non veg thali?',
-    a: 'A fish thali adds a fish dish, such as katla kalia, shorshe ilish or a prawn curry, to the vegetarian spread. A non veg thali usually means chicken or mutton, most often kosha mangsho. Fish always comes before meat in the meal.',
+    a: 'A fish thali adds a fish dish, such as katla kalia, shorshe ilish or a prawn curry, to the vegetarian spread. A non veg thali usually means chicken or mutton, most often kosha mangsho. In most homes fish comes before meat in the meal.',
   },
   {
-    q: 'Why is a Bengali thali served in kansa?',
-    a: 'Kansa (bell metal) and brass are the old metals of Bengali kitchens. Many families keep a kansa thala and bati for festive meals, and serving in them makes a meal feel like an occasion.',
+    q: 'Is a Bengali thali served in kansa?',
+    a: 'Often, on special days. Kansa (bell metal) and brass are the old metals of Bengali kitchens. Many families keep a kansa thala and bati for festive meals, and serving in them makes a meal feel like an occasion.',
   },
 ];
 
@@ -148,7 +148,7 @@ export default function BengaliThaliItemsPage() {
             </li>
             <li>
               <strong>Bhaja (<span lang="bn">ভাজা</span>).</strong> Fried vegetables: begun bhaja (aubergine), aloo bhaja (potato), potol (pointed
-              gourd) or uchhe (bitter gourd). Five together are called pancha bhaja.
+              gourd) or uchhe (bitter gourd). Five together are called panch bhaja.
             </li>
             <li>
               <strong>Dal (<span lang="bn">ডাল</span>).</strong> Usually moong dal or masoor dal, eaten with rice and bhaja.
@@ -209,7 +209,7 @@ export default function BengaliThaliItemsPage() {
             </li>
           </ol>
           <p>
-            Everything is eaten with rice, a little at a time. You finish one item before you move to the next, so each taste stays clear.
+            Everything is eaten with rice, a little at a time. In many homes you finish one item before you move to the next, so each taste stays clear.
           </p>
 
           <h2>Bengali veg thali, fish thali and non veg thali</h2>
@@ -224,7 +224,7 @@ export default function BengaliThaliItemsPage() {
             </li>
             <li>
               <strong>Non veg thali (aamish, <span lang="bn">আমিষ</span>).</strong> Usually means chicken or mutton, most often kosha mangsho. On a
-              big day a thali may have both fish and meat, with the fish always first.
+              big day a thali may have both fish and meat, with the fish usually first.
             </li>
           </ul>
           <p>
