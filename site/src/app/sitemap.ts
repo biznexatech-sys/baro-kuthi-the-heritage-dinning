@@ -18,8 +18,10 @@ const ROUTES: Record<string, string> = {
   '/winter-menu/': '2026-12-22',
   '/gallery/': '2026-12-22',
   '/visit/': '2026-12-25',
-  '/blog/': '2026-12-29',
+  '/blog/': '2026-12-30',
   '/blog/what-is-aiburobhat/': '2026-12-29',
+  '/blog/bengali-thali-items-names-order/': '2026-12-30',
+  '/blog/bengali-birthday-thali-janmodin/': '2026-12-30',
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

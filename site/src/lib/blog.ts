@@ -16,6 +16,28 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'bengali-birthday-thali-janmodin',
+    title: 'Bengali Birthday Thali: What Goes on a Janmodin Plate',
+    description:
+      'What goes on a Bengali birthday thali: payesh, five bhaja, the fish head and the kansa plate, the customs around the meal, and a birthday thali menu.',
+    excerpt: 'The Bengali birthday meal: payesh, the five bhaja, the fish head, the blessing, and what goes on a Janmodin plate.',
+    published: '2026-12-30',
+    modified: '2026-12-30',
+    image: '/images/boroKuthi_bari.webp',
+    imageAlt: 'The house dressed for a celebration: a flower-decked gate and a vintage car at the door',
+  },
+  {
+    slug: 'bengali-thali-items-names-order',
+    title: 'Bengali Thali: Items, Names and the Order They Are Eaten',
+    description:
+      'A Bengali thali moves from bitter to sweet. The items and their Bengali names, the order they are eaten in, and how a veg, fish and non veg thali differ.',
+    excerpt: 'What is on a Bengali thali, the Bengali name of each item, and the order a Bengali meal is eaten in, from shukto to mishti doi.',
+    published: '2026-12-30',
+    modified: '2026-12-30',
+    image: '/images/dishes/the-rajbari-thali-aamish.webp',
+    imageAlt: 'A Rajbari thali with rice, dal, fish fry, bhetki paturi and Bengali sides on a brass plate',
+  },
+  {
     slug: 'what-is-aiburobhat',
     title: 'What Is Aiburobhat? Meaning, Rituals and Menu List',
     description:
